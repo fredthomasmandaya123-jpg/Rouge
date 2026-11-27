@@ -441,41 +441,15 @@ const state = {
 };
 
 // ============================================================================
-// 4. 4-ACT OPENING CUTSCENE & MODULAR LOGO OVERRIDE
-//    Act I:   Obsidian Pulse + Eager Preload of 4 Cutscene Frames (new Image())
-//    Act II:  Editorial Type Manifesto
-//    Act III: Rapid Nightlife Flash-Cut Sequence (120ms/frame)
-//    Act IV:  Logo-First Threshold Reveal
+// 4. "THE SPARK OF ROUGE" — 4-ACT 3.8s OPENING CUTSCENE & LOGO OVERRIDE
+//    Act I   (0.0s - 0.7s): Obsidian fresco + 1px pulsing crimson beam + eyebrow
+//    Act II  (0.7s - 2.1s): Left cocktail & right beer hands glide inward + smoke
+//    Act III (2.1s - 3.0s): Central ignition flare + ROUGE clip-path + light sweep
+//    Act IV  (3.0s - 3.8s): 48px hairline + description + CTAs + header awaken
 // ============================================================================
-const CUTSCENE_REEL = [
-  {
-    src: A.CUTSCENE_1,
-    caption: "01 // GLAMOUR & GLASSWARE",
-    glow: "radial-gradient(circle at 50% 50%, rgba(230, 164, 180, 0.36), transparent 68%)",
-    mode: "paper"
-  },
-  {
-    src: A.CUTSCENE_2,
-    caption: "02 // RAW FREE-FORM NIGHTLIFE",
-    glow: "radial-gradient(circle at 50% 50%, rgba(199, 255, 78, 0.22), transparent 68%)",
-    mode: "bw-zoom"
-  },
-  {
-    src: A.CUTSCENE_3,
-    caption: "03 // RARE SPIRITS SILHOUETTE",
-    glow: "radial-gradient(circle at 50% 50%, rgba(212, 155, 75, 0.38), transparent 68%)",
-    mode: "film"
-  },
-  {
-    src: A.CUTSCENE_4,
-    caption: "04 // SIGNATURE COCKTAIL PUNCH",
-    glow: "radial-gradient(circle at 50% 50%, rgba(217, 78, 40, 0.40), transparent 68%)",
-    mode: "film"
-  }
-];
-
 let cutsceneTimers = [];
 let cutsceneActive = false;
+let creationReady = false;
 
 function initLogoOverride() {
   const imgOverride = document.getElementById("heroLogoImg");
@@ -487,12 +461,11 @@ function initLogoOverride() {
   }
 }
 
-function preloadCutsceneFrames() {
-  CUTSCENE_REEL.forEach((frame) => {
-    const img = new Image();
-    img.decoding = "sync";
-    img.src = frame.src;
-  });
+function handleHandFallback(imgEl) {
+  if (!imgEl) return;
+  imgEl.classList.add("hidden");
+  const svgFallback = imgEl.parentElement && imgEl.parentElement.querySelector(".hand-svg-fallback");
+  if (svgFallback) svgFallback.classList.remove("hidden");
 }
 
 function clearCutsceneTimers() {
@@ -500,113 +473,107 @@ function clearCutsceneTimers() {
   cutsceneTimers = [];
 }
 
-function finishOpeningCutscene(instant = false) {
+function setHeroStage(stageClass) {
+  const hero = document.getElementById("threshold");
+  if (!hero) return;
+  hero.classList.remove("stage-act-1", "stage-act-2", "stage-act-3", "stage-act-4", "stage-ready");
+  if (stageClass) hero.classList.add(stageClass);
+}
+
+function finishOpeningCutscene() {
   clearCutsceneTimers();
   cutsceneActive = false;
-  const overlay = document.getElementById("openingCutscene");
-  if (!overlay) return;
-  if (instant) {
-    overlay.classList.add("done", "instant-hide");
-  } else {
-    overlay.classList.add("done");
+  creationReady = true;
+  setHeroStage("stage-ready");
+
+  const header = document.getElementById("siteHeader");
+  if (header) {
+    header.classList.remove("intro-hidden");
+    header.classList.add("intro-awake");
   }
-  overlay.setAttribute("aria-hidden", "true");
   document.body.classList.remove("cutscene-locked");
 }
 
 function runOpeningCutscene(forcePlay = false) {
-  const overlay = document.getElementById("openingCutscene");
-  if (!overlay) return;
+  const hero = document.getElementById("threshold");
+  const header = document.getElementById("siteHeader");
+  const flare = document.getElementById("ignitionFlare");
+  const sweep = document.getElementById("rougeLightSweep");
+  if (!hero) return;
 
-  // Respect prefers-reduced-motion unless manually replayed
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reducedMotion && !forcePlay) {
-    finishOpeningCutscene(true);
+    finishOpeningCutscene();
     return;
   }
 
   clearCutsceneTimers();
   cutsceneActive = true;
+  creationReady = false;
   document.body.classList.add("cutscene-locked");
-  overlay.classList.remove("done", "instant-hide");
-  overlay.setAttribute("aria-hidden", "false");
 
-  const actTag = document.getElementById("cutsceneActTag");
-  const act1 = document.getElementById("cutsceneAct1");
-  const act2 = document.getElementById("cutsceneAct2");
-  const act3 = document.getElementById("cutsceneAct3");
-  const bar = document.getElementById("cutsceneProgressFill");
-  const manifestoWord = document.getElementById("cutsceneManifestoWord");
-  const flashGlow = document.getElementById("cutsceneFlashGlow");
-  const flashCaption = document.getElementById("cutsceneFlashCaption");
-  const flashSlides = document.querySelectorAll(".cutscene-slide");
+  if (header) {
+    header.classList.remove("intro-awake");
+    header.classList.add("intro-hidden");
+  }
+  if (flare) flare.classList.remove("flash");
+  if (sweep) sweep.classList.remove("sweep");
 
-  // Reset states
-  act1.classList.add("active");
-  act2.classList.remove("active");
-  act3.classList.remove("active");
-  flashSlides.forEach((s) => s.classList.remove("active"));
-  if (bar) bar.style.width = "0%";
-  if (actTag) actTag.textContent = "ACT I // CALIBRATING VAULT";
-
-  // ACT I (0ms - 760ms): Preload 4 cutscene frames eagerly during obsidian pulse
-  preloadCutsceneFrames();
-  cutsceneTimers.push(
-    setTimeout(() => {
-      if (bar) bar.style.width = "100%";
-    }, 40)
-  );
-
-  // ACT II (760ms - 1480ms): High-contrast editorial manifesto beats
-  cutsceneTimers.push(
-    setTimeout(() => {
-      act1.classList.remove("active");
-      act2.classList.add("active");
-      if (actTag) actTag.textContent = "ACT II // HOUSE RULES";
-      if (manifestoWord) manifestoWord.textContent = "AFTER HOURS.";
-    }, 760)
-  );
-  cutsceneTimers.push(
-    setTimeout(() => {
-      if (manifestoWord) manifestoWord.textContent = "GOOD ICE.";
-    }, 1000)
-  );
-  cutsceneTimers.push(
-    setTimeout(() => {
-      if (manifestoWord) manifestoWord.textContent = "NO FLASH.";
-    }, 1240)
-  );
-
-  // ACT III (1480ms - 2080ms): Rapid Nightlife Flash-Cut Sequence (120ms/frame x 4 + brief hold)
-  const act3Start = 1480;
-  const frameDuration = 120; // exact 120ms/frame strobe spec
-
-  CUTSCENE_REEL.forEach((frame, idx) => {
-    cutsceneTimers.push(
-      setTimeout(() => {
-        if (idx === 0) {
-          act2.classList.remove("active");
-          act3.classList.add("active");
-          if (actTag) actTag.textContent = "ACT III // NIGHTLIFE PULSE";
-        }
-        flashSlides.forEach((s, i) => s.classList.toggle("active", i === idx));
-        if (flashGlow) flashGlow.style.background = frame.glow;
-        if (flashCaption) flashCaption.textContent = frame.caption;
-      }, act3Start + idx * frameDuration)
-    );
+  // Reset physics layer transforms before replay
+  ["rougeHandLeftPhysics", "rougeHandRightPhysics", "heroEmblem"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.transform = "";
+      el.style.opacity = "";
+    }
   });
 
-  // ACT IV (2040ms): Iris dissolve into Logo-First Threshold Hero
+  // ACT I (0.0s - 0.7s): The Pitch & Hairline
+  setHeroStage("stage-act-1");
+
+  // ACT II (0.7s - 2.1s): The Reaching Hands
   cutsceneTimers.push(
     setTimeout(() => {
-      if (actTag) actTag.textContent = "ACT IV // ENTER ROUGE";
-      finishOpeningCutscene(false);
-    }, act3Start + CUTSCENE_REEL.length * frameDuration + 140)
+      setHeroStage("stage-act-2");
+    }, 700)
+  );
+
+  // ACT III (2.1s - 3.0s): The ROUGE Ignition + Diagonal Specular Light Sweep
+  cutsceneTimers.push(
+    setTimeout(() => {
+      setHeroStage("stage-act-3");
+      if (flare) {
+        void flare.offsetWidth;
+        flare.classList.add("flash");
+      }
+      if (sweep) {
+        void sweep.offsetWidth;
+        sweep.classList.add("sweep");
+      }
+    }, 2100)
+  );
+
+  // ACT IV (3.0s - 3.8s): Description, Dual Pills & Header Awakening
+  cutsceneTimers.push(
+    setTimeout(() => {
+      setHeroStage("stage-act-4");
+      if (header) {
+        header.classList.remove("intro-hidden");
+        header.classList.add("intro-awake");
+      }
+    }, 3000)
+  );
+
+  // Unlock scrolling & engage live 3D parallax at 3.8s
+  cutsceneTimers.push(
+    setTimeout(() => {
+      finishOpeningCutscene();
+    }, 3800)
   );
 }
 
 function skipOpeningCutscene() {
-  finishOpeningCutscene(false);
+  finishOpeningCutscene();
 }
 
 function replayCutscene() {
@@ -616,17 +583,38 @@ function replayCutscene() {
 }
 
 // ============================================================================
-// 5. DARK LIQUID CAUSTIC CANVAS (THRESHOLD HERO BACKGROUND)
+// 5. ATMOSPHERIC SMOKE & CONDENSATION CANVAS (CAPPED AT 32 PARTICLES, 60FPS)
 // ============================================================================
-function initCausticCanvas() {
-  const canvas = document.getElementById("causticCanvas");
+function initSmokeCanvas() {
+  const canvas = document.getElementById("smokeCanvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
+  const MAX_PARTICLES = 32;
   let w = 0;
   let h = 0;
-  let t = 0;
+  const particles = [];
+
+  function spawnParticle(randomY = false) {
+    const x = Math.random() * (w || window.innerWidth);
+    const ratioX = x / Math.max(1, w || window.innerWidth);
+    // Warm crimson mist on left, amber lager condensation on right, alabaster center
+    let tint = "244, 240, 232";
+    if (ratioX < 0.36) tint = "200, 29, 53";
+    else if (ratioX > 0.64) tint = "212, 155, 75";
+
+    return {
+      x,
+      y: randomY ? Math.random() * (h || window.innerHeight) : (h || window.innerHeight) + 20 + Math.random() * 80,
+      vx: (Math.random() - 0.5) * 0.24,
+      vy: -(0.22 + Math.random() * 0.42),
+      r: 22 + Math.random() * 58,
+      alpha: 0.02 + Math.random() * 0.045,
+      tint,
+      phase: Math.random() * Math.PI * 2
+    };
+  }
 
   function resize() {
     w = canvas.width = canvas.offsetWidth || window.innerWidth;
@@ -635,42 +623,143 @@ function initCausticCanvas() {
   resize();
   window.addEventListener("resize", resize);
 
+  for (let i = 0; i < MAX_PARTICLES; i++) {
+    particles.push(spawnParticle(true));
+  }
+
   function frame() {
-    t += 0.0045;
     ctx.clearRect(0, 0, w, h);
 
-    const orbs = [
-      {
-        x: w * (0.5 + 0.22 * Math.sin(t * 0.9)),
-        y: h * (0.44 + 0.14 * Math.cos(t * 0.7)),
-        r: Math.max(w, h) * 0.42,
-        color: "rgba(217, 78, 40, 0.15)"
-      },
-      {
-        x: w * (0.48 + 0.26 * Math.cos(t * 0.65)),
-        y: h * (0.55 + 0.16 * Math.sin(t * 0.8)),
-        r: Math.max(w, h) * 0.38,
-        color: "rgba(212, 155, 75, 0.12)"
-      },
-      {
-        x: w * (0.52 + 0.18 * Math.sin(t * 1.1 + 2)),
-        y: h * (0.36 + 0.12 * Math.cos(t * 0.95 + 1)),
-        r: Math.max(w, h) * 0.3,
-        color: "rgba(230, 164, 180, 0.06)"
-      }
-    ];
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.phase += 0.008;
+      p.x += p.vx + Math.sin(p.phase) * 0.18;
+      p.y += p.vy;
 
-    for (const o of orbs) {
-      const grad = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
-      grad.addColorStop(0, o.color);
-      grad.addColorStop(1, "rgba(12, 11, 11, 0)");
+      if (p.y < -p.r * 1.5) {
+        particles[i] = spawnParticle(false);
+        continue;
+      }
+
+      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      grad.addColorStop(0, `rgba(${p.tint}, ${p.alpha})`);
+      grad.addColorStop(1, `rgba(${p.tint}, 0)`);
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+}
+
+// ============================================================================
+// 6. INTERACTIVE HERO PHYSICS: 3D MOUSE PARALLAX, SCROLL CURTAIN PARTING & HOVER TOAST
+// ============================================================================
+function initCreationPhysics() {
+  const hero = document.getElementById("threshold");
+  const leftPhys = document.getElementById("rougeHandLeftPhysics");
+  const rightPhys = document.getElementById("rougeHandRightPhysics");
+  const emblem = document.getElementById("heroEmblem");
+  const shopCta = document.getElementById("shopHeroCta");
+  if (!hero || !leftPhys || !rightPhys || !emblem) return;
+
+  const isDesktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let targetNx = 0;
+  let targetNy = 0;
+  let curNx = 0;
+  let curNy = 0;
+
+  let toastTarget = 0;
+  let toastCur = 0;
+
+  if (isDesktopPointer) {
+    window.addEventListener(
+      "mousemove",
+      (e) => {
+        targetNx = (e.clientX / window.innerWidth) * 2 - 1;
+        targetNy = (e.clientY / window.innerHeight) * 2 - 1;
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("mouseleave", () => {
+      targetNx = 0;
+      targetNy = 0;
+    });
+  }
+
+  // Hover "Toast" Micro-Response on SHOP COCKTAILS & BEER
+  if (shopCta) {
+    shopCta.addEventListener("mouseenter", () => {
+      if (!creationReady) return;
+      toastTarget = 1;
+      hero.classList.add("toast-active");
+    });
+    shopCta.addEventListener("mouseleave", () => {
+      toastTarget = 0;
+      hero.classList.remove("toast-active");
+    });
+    shopCta.addEventListener("focus", () => {
+      if (!creationReady) return;
+      toastTarget = 1;
+      hero.classList.add("toast-active");
+    });
+    shopCta.addEventListener("blur", () => {
+      toastTarget = 0;
+      hero.classList.remove("toast-active");
+    });
+  }
+
+  function tick() {
+    if (creationReady) {
+      // Smooth lerp = 0.08
+      curNx += (targetNx - curNx) * 0.08;
+      curNy += (targetNy - curNy) * 0.08;
+      toastCur += (toastTarget - toastCur) * 0.1;
+
+      const vh = window.innerHeight || 900;
+      const vw = window.innerWidth || 1440;
+      const mobile = vw < 768;
+
+      // Scroll-Driven "Curtain Parting" from 0vh to 85vh
+      const scrollRatio = Math.min(1, Math.max(0, window.scrollY / (vh * 0.85)));
+      const handOpacity = 1 - scrollRatio * 0.85; // 1 -> 0.15
+      const curtainShiftPx = (mobile ? 18 : 28) * (vw / 100) * scrollRatio;
+
+      // Hover "Toast" nudges both hands 14px closer toward ROUGE
+      const toastNudge = 14 * toastCur;
+
+      // 3D Mouse Parallax (desktop only)
+      const leftPx = (mobile ? 0 : curNx * 18) + toastNudge - curtainShiftPx;
+      const leftPy = mobile ? 0 : curNy * 10;
+      const leftRot = mobile ? 0 : curNx * 1.5;
+
+      const rightPx = (mobile ? 0 : -curNx * 16) - toastNudge + curtainShiftPx;
+      const rightPy = mobile ? 0 : curNy * 8;
+      const rightRot = mobile ? 0 : -curNx * 1.2;
+
+      leftPhys.style.transform = `translate3d(${leftPx.toFixed(2)}px, ${leftPy.toFixed(2)}px, 0) rotate(${leftRot.toFixed(2)}deg)`;
+      leftPhys.style.opacity = handOpacity.toFixed(3);
+
+      rightPhys.style.transform = `translate3d(${rightPx.toFixed(2)}px, ${rightPy.toFixed(2)}px, 0) rotate(${rightRot.toFixed(2)}deg)`;
+      rightPhys.style.opacity = handOpacity.toFixed(3);
+
+      // Center ROUGE logo: foreground parallax (±6px) + gentle scale (1 -> 0.86) on scroll
+      const logoPx = mobile ? 0 : curNx * 6;
+      const logoPy = (mobile ? 0 : curNy * 4) - scrollRatio * 24;
+      const logoScale = 1 - scrollRatio * 0.14;
+      const logoOpacity = Math.max(0.1, 1 - scrollRatio * 1.05);
+
+      emblem.style.transform = `translate3d(${logoPx.toFixed(2)}px, ${logoPy.toFixed(2)}px, 0) scale(${logoScale.toFixed(4)})`;
+      emblem.style.opacity = logoOpacity.toFixed(3);
+    }
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }
 
 // ============================================================================
@@ -739,19 +828,12 @@ function initCursorAndPhysics() {
 // ============================================================================
 function initScrollChoreography() {
   const header = document.getElementById("siteHeader");
-  const emblem = document.getElementById("heroEmblem");
 
   function onScroll() {
     const y = window.scrollY;
     const vh = window.innerHeight || 800;
 
     header.classList.toggle("scrolled", y > vh * 0.55);
-
-    if (emblem && y < vh) {
-      const ratio = Math.min(1, y / (vh * 0.85));
-      emblem.style.transform = `translateY(${ratio * -36}px) scale(${1 - ratio * 0.18})`;
-      emblem.style.opacity = String(Math.max(0.08, 1 - ratio * 1.15));
-    }
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -1248,6 +1330,29 @@ function openCellarTastingModal() {
   document.getElementById("conciergeModal").classList.remove("hidden");
 }
 
+function openSignInModal() {
+  const modal = document.getElementById("signInModal");
+  if (modal) modal.classList.remove("hidden");
+}
+
+function closeSignInModal() {
+  const modal = document.getElementById("signInModal");
+  if (modal) modal.classList.add("hidden");
+}
+
+function handleSignInSubmit(event) {
+  event.preventDefault();
+  const name = document.getElementById("signInName").value.trim();
+  const first = (name.split(/\s+/)[0] || "MEMBER").toUpperCase();
+  const label = document.getElementById("signInBtnLabel");
+  const btn = document.getElementById("openSignInBtn");
+  if (label) label.textContent = first;
+  if (btn) btn.classList.add("signed-in");
+  document.getElementById("signInForm").reset();
+  closeSignInModal();
+  showToast(`Welcome back to ROUGE Cebu, ${name}.`);
+}
+
 function closeConciergeModal() {
   document.getElementById("conciergeModal").classList.add("hidden");
 }
@@ -1356,8 +1461,9 @@ function escapeHtml(str) {
 
 document.addEventListener("DOMContentLoaded", () => {
   initLogoOverride();
+  initSmokeCanvas();
+  initCreationPhysics();
   runOpeningCutscene(false);
-  initCausticCanvas();
   renderPourRitual();
   renderVaultGrid();
   renderBarTab();
@@ -1371,6 +1477,7 @@ document.addEventListener("DOMContentLoaded", () => {
       toggleMenuOverlay(false);
       closeQuickView();
       closeConciergeModal();
+      closeSignInModal();
     }
   });
 });

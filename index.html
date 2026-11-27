@@ -3,104 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROUGE — Underground Sonic Club &amp; Craft Spirits Vault | Manila</title>
+  <title>ROUGE — Underground Cocktail Sanctuary &amp; Cold-Pour Vault | Cebu</title>
   <meta
     name="description"
-    content="ROUGE is an after-hours sonic club and craft spirits vault in Manila. Reserve a midnight table, or order our house-aged cocktails and rare bottles delivered straight to your door."
+    content="ROUGE is Cebu’s after-hours cocktail sanctuary and cold-pour vault. Reserve a midnight table or order house-crafted cocktails and chilled beers delivered straight to your door."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 3% Animated Film-Grain Noise Overlay -->
+  <!-- 3% Animated 35mm Film-Grain Noise Overlay -->
   <div class="film-grain" aria-hidden="true"></div>
-
-  <!-- ========================================================================
-       4-ACT CINEMATIC OPENING CUTSCENE (PRELOAD -> MANIFESTO -> 120MS FLASH -> THRESHOLD)
-       ======================================================================== -->
-  <div id="openingCutscene" class="cutscene-overlay" aria-label="ROUGE Manila Opening Sequence">
-    <!-- Heavily blurred lightweight JPEG ambient wash (filter: blur(48px) saturate(1.4)) -->
-    <div class="cutscene-ambient-blur" aria-hidden="true">
-      <img src="./Image_Websites_Assets/gin-bottle-thumb.jpg" alt="" loading="eager" />
-    </div>
-    <div id="cutsceneFlashGlow" class="cutscene-flash-glow" aria-hidden="true"></div>
-
-    <div class="cutscene-topbar">
-      <span id="cutsceneActTag" class="mono-xs muted">ACT I // CALIBRATING VAULT</span>
-      <span class="mono-xs muted">14°33'N 121°01'E &bull; MANILA</span>
-    </div>
-
-    <!-- ACT I: Obsidian Pulse + Preload Bar -->
-    <div id="cutsceneAct1" class="cutscene-act active">
-      <svg class="cutscene-monogram" width="44" height="44" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect x="2" y="2" width="28" height="28" stroke="#F4F0E8" stroke-width="1.2" />
-        <path d="M10 23V9H17.5C20.5 9 22 10.6 22 13.2C22 15.6 20.4 17 17.8 17.3L22.5 23M10 17.2H17.4" stroke="#F4F0E8" stroke-width="1.4" />
-        <circle cx="25" cy="7" r="2.2" fill="#D94E28" />
-      </svg>
-      <div class="cutscene-progress-track">
-        <div id="cutsceneProgressFill" class="cutscene-progress-fill"></div>
-      </div>
-      <span class="mono-xs muted">LOADING CELLAR REELS &bull; 35MM FILM GRAIN</span>
-    </div>
-
-    <!-- ACT II: Editorial Type Manifesto -->
-    <div id="cutsceneAct2" class="cutscene-act">
-      <span class="absinthe-tag mono-xs">TONIGHT // 22:00 &ndash; 04:00</span>
-      <div id="cutsceneManifestoWord" class="cutscene-manifesto-word">AFTER HOURS.</div>
-    </div>
-
-    <!-- ACT III: Rapid 120ms/frame Nightlife Flash-Cut Sequence (Eager Preloaded, Constrained 4:5 Frame) -->
-    <div id="cutsceneAct3" class="cutscene-act">
-      <div class="cutscene-frame film-photo-frame">
-        <div class="cutscene-slide cutscene-slide-paper">
-          <img src="./Image_Websites_Assets/pink-champagne.jpg" alt="Rose gold champagne pour" loading="eager" decoding="sync" />
-        </div>
-        <div class="cutscene-slide cutscene-slide-bw">
-          <img src="./Image_Websites_Assets/club-crowd-energy.jpg" alt="Raw free-form nightlife energy" loading="eager" decoding="sync" />
-        </div>
-        <div class="cutscene-slide">
-          <img src="./Image_Websites_Assets/quadro-whisky.jpg" alt="Rare spirits whisky silhouette" loading="eager" decoding="sync" />
-        </div>
-        <div class="cutscene-slide">
-          <img src="./Image_Websites_Assets/cosmopolitan.jpg" alt="Signature crimson cosmopolitan" loading="eager" decoding="sync" />
-        </div>
-      </div>
-      <span id="cutsceneFlashCaption" class="mono-xs cutscene-caption">01 // GLAMOUR &amp; GLASSWARE</span>
-    </div>
-
-    <button type="button" id="skipCutsceneBtn" class="cutscene-skip-btn mono-xs" onclick="skipOpeningCutscene()">
-      SKIP INTRO &rarr;
-    </button>
-  </div>
 
   <!-- Custom Desktop Magnetic Cursor -->
   <div id="customCursor" class="custom-cursor" aria-hidden="true">
     <span id="cursorLabel" class="cursor-label"></span>
   </div>
 
-  <!-- Whisper-Quiet Sticky Navigation Bar -->
-  <header id="siteHeader" class="site-header">
+  <!-- Whisper-Quiet Sticky Navigation Bar (Awakens in Act IV) -->
+  <header id="siteHeader" class="site-header intro-hidden">
     <div class="nav-inner">
       <a href="#threshold" class="header-brand" data-cursor="TOP" aria-label="ROUGE Home">
         <svg class="brand-monogram" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect x="2" y="2" width="28" height="28" stroke="currentColor" stroke-width="1.25" />
           <path d="M10 23V9H17.5C20.5 9 22 10.6 22 13.2C22 15.6 20.4 17 17.8 17.3L22.5 23M10 17.2H17.4" stroke="currentColor" stroke-width="1.4" />
-          <circle cx="25" cy="7" r="2" fill="#D94E28" />
+          <circle cx="25" cy="7" r="2" fill="#C81D35" />
         </svg>
-        <span id="dockedWordmark" class="docked-wordmark">ROUGE</span>
+        <span id="dockedWordmark" class="docked-wordmark serif-brand">ROUGE</span>
       </a>
 
       <div class="club-live-pill" aria-label="Live club status">
         <span class="absinthe-dot" aria-hidden="true"></span>
-        <span class="mono-xs">TONIGHT: DOORS 22:00 &bull; 21+</span>
+        <span class="mono-xs">TONIGHT: DOORS 22:00 &bull; 21+ &bull; CEBU</span>
       </div>
 
       <div class="header-right">
+        <button
+          type="button"
+          id="openSignInBtn"
+          class="nav-pill-btn nav-signin-btn"
+          onclick="openSignInModal()"
+          data-cursor="SIGN IN"
+          aria-label="Sign In"
+        >
+          <span id="signInBtnLabel" class="mono-xs">SIGN IN</span>
+        </button>
+
         <button
           type="button"
           id="openTabBtn"
@@ -154,29 +107,83 @@
             <span id="ambientSoundStatus">OFF &mdash; PLAY 118 BPM VINYL LOOP</span>
           </button>
           <button type="button" class="sound-toggle-btn" onclick="replayCutscene()">
-            REPLAY 4-ACT INTRO
+            REPLAY CREATION INTRO
           </button>
         </div>
-        <div class="mono-xs muted">42 CRIMSON ALLEY, MAKATI &bull; MANILA &bull; 22:00 &ndash; 04:00</div>
+        <div class="mono-xs muted">42 CRIMSON ALLEY, CEBU &bull; 22:00 &ndash; 04:00</div>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       SECTION 1: THE THRESHOLD (100dvh — LOGO + IMMEDIATE DESCRIPTION FIRST)
+       SECTION 1: "THE CREATION OF ROUGE" — 100dvh DARK RENAISSANCE THRESHOLD
+       4-Act Opening Cutscene (3.8s) -> Live 3D Parallax, Curtain Parting & Hover Toast
        ======================================================================== -->
-  <section id="threshold" class="threshold-hero">
-    <!-- Heavily blurred ambient bar wash (never stretched sharp across 100vw) -->
-    <div class="threshold-ambient-blur" aria-hidden="true">
-      <img src="./Image_Websites_Assets/rouge-bar-interior.jpg" alt="" loading="eager" />
-    </div>
-    <!-- Subtle Dark Liquid Caustic / Smoke Canvas -->
-    <canvas id="causticCanvas" class="caustic-canvas" aria-hidden="true"></canvas>
-    <div class="threshold-vignette" aria-hidden="true"></div>
+  <section id="threshold" class="threshold-hero creation-hero stage-act-1" aria-label="The Creation of ROUGE">
+    <!-- 4% Dark Plaster / Fresco Crackle Texture Layer -->
+    <div class="fresco-crackle" aria-hidden="true"></div>
 
-    <div class="threshold-center">
+    <!-- Dual Baroque Rim Lighting (Left Crimson + Right Amber Lager Gold + Center Aura) -->
+    <div class="rim-light rim-light-left" aria-hidden="true"></div>
+    <div class="rim-light rim-light-right" aria-hidden="true"></div>
+    <div class="rim-light rim-light-center" aria-hidden="true"></div>
+
+    <!-- Act I Central 1px Vertical Crimson Ignition Beam & Act III Ignition Flare -->
+    <div id="ignitionBeam" class="ignition-beam" aria-hidden="true"></div>
+    <div id="ignitionFlare" class="ignition-flare" aria-hidden="true"></div>
+
+    <!-- Midground Atmospheric Smoke / Condensation Particles Canvas (<= 35 particles, 60fps) -->
+    <canvas id="smokeCanvas" class="smoke-canvas" aria-hidden="true"></canvas>
+
+    <!-- Act I Monospace Eyebrow -->
+    <div id="creationEyebrow" class="creation-eyebrow mono-micro">
+      AFTER HOURS // COCKTAILS &bull; COLD BEER &bull; NIGHTCLUB
+    </div>
+
+    <!-- LEFT HAND: Reaching Inward Holding Glowing Crimson Craft Cocktail -->
+    <div id="rougeHandLeft" class="creation-hand creation-hand-left" aria-hidden="true">
+      <div id="rougeHandLeftPhysics" class="hand-physics-layer">
+        <img
+          src="./assets/hand-left-cocktail.png"
+          alt="Bare arm reaching from the left holding a glowing crimson cocktail in a crystal coupe"
+          class="hand-art-img blend-dark"
+          loading="eager"
+          decoding="sync"
+          onerror="handleHandFallback(this, 'left')"
+        />
+        <!-- Dark-Silhouette Inline SVG Fallback if PNG is missing -->
+        <svg class="hand-svg-fallback hidden" viewBox="0 0 640 420" fill="none">
+          <path d="M0 245 C115 242 215 230 330 198 C375 186 410 196 426 218 C438 234 422 252 388 258 C275 280 140 295 0 302 Z" fill="#181213" stroke="rgba(200,29,53,0.45)" stroke-width="1.5" />
+          <path d="M398 118 H504 C498 168 468 188 451 190 C434 188 404 168 398 118 Z" fill="rgba(200,29,53,0.55)" stroke="#F4F0E8" stroke-opacity="0.45" stroke-width="1.5" />
+          <line x1="451" y1="190" x2="451" y2="275" stroke="#F4F0E8" stroke-opacity="0.45" stroke-width="2" />
+          <ellipse cx="451" cy="278" rx="34" ry="7" stroke="#F4F0E8" stroke-opacity="0.4" stroke-width="1.5" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- RIGHT HAND: Reaching Inward Holding Ice-Cold Frosted Amber Craft Beer -->
+    <div id="rougeHandRight" class="creation-hand creation-hand-right" aria-hidden="true">
+      <div id="rougeHandRightPhysics" class="hand-physics-layer">
+        <img
+          src="./assets/hand-right-beer.png"
+          alt="Bare arm reaching from the right gripping an ice-cold frosted dark amber craft beer bottle"
+          class="hand-art-img blend-dark"
+          loading="eager"
+          decoding="sync"
+          onerror="handleHandFallback(this, 'right')"
+        />
+        <!-- Dark-Silhouette Inline SVG Fallback if PNG is missing -->
+        <svg class="hand-svg-fallback hidden" viewBox="0 0 640 420" fill="none">
+          <path d="M640 212 C520 214 420 210 310 196 C272 192 248 214 258 242 C266 264 298 272 346 268 C450 260 545 268 640 278 Z" fill="#17130F" stroke="rgba(212,155,75,0.45)" stroke-width="1.5" />
+          <rect x="172" y="165" width="150" height="58" rx="14" transform="rotate(24 247 194)" fill="rgba(212,155,75,0.28)" stroke="#D49B4B" stroke-opacity="0.6" stroke-width="1.5" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- CENTER CHARGED NEGATIVE SPACE: ROUGE SERIF WORDMARK, DESCRIPTION & DUAL ACTIONS -->
+    <div class="threshold-center creation-center">
       <!-- Integrated VIP Bouncer 21+ Confirmation Pill -->
-      <div class="bouncer-wrap reveal-seq-1">
+      <div class="bouncer-wrap creation-act4-item">
         <button
           type="button"
           id="ageVerifyPill"
@@ -186,73 +193,92 @@
           aria-pressed="true"
         >
           <span class="bouncer-dot" aria-hidden="true"></span>
-          <span id="ageVerifyText" class="mono-xs">21+ LEGAL DRINKING AGE CONFIRMED &bull; VELVET ROPE OPEN</span>
+          <span id="ageVerifyText" class="mono-micro">21+ LEGAL DRINKING AGE CONFIRMED &bull; VELVET ROPE OPEN</span>
         </button>
       </div>
 
-      <!-- Sculptural High-Contrast SVG Wordmark Emblem (+ modular LOGO_IMG_SRC override slot) -->
-      <div class="hero-emblem-wrap reveal-seq-2" id="heroEmblem">
-        <img id="heroLogoImg" class="hero-logo-img hidden" alt="ROUGE Manila" />
-        <svg id="heroWordmarkSvg" class="hero-wordmark-svg" viewBox="0 0 920 190" role="img" aria-label="ROUGE">
-          <defs>
-            <linearGradient id="alabasterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#F4F0E8" />
-              <stop offset="100%" stop-color="#BDB6AC" />
-            </linearGradient>
-          </defs>
-          <!-- Architectural framing marks -->
-          <line x1="12" y1="16" x2="54" y2="16" stroke="rgba(244,240,232,0.28)" stroke-width="1" />
-          <line x1="12" y1="16" x2="12" y2="42" stroke="rgba(244,240,232,0.28)" stroke-width="1" />
-          <line x1="908" y1="174" x2="866" y2="174" stroke="rgba(244,240,232,0.28)" stroke-width="1" />
-          <line x1="908" y1="174" x2="908" y2="148" stroke="rgba(244,240,232,0.28)" stroke-width="1" />
-          <!-- Emblem Wordmark -->
-          <text
-            x="460"
-            y="142"
-            text-anchor="middle"
-            fill="url(#alabasterGrad)"
-            font-family="'Syne', sans-serif"
-            font-weight="800"
-            font-size="146"
-            letter-spacing="22"
-          >ROUGE</text>
-          <!-- Vermilion Liquid Drop Accent -->
-          <circle cx="852" cy="48" r="7" fill="#D94E28" />
-        </svg>
-        <div class="mono-xs threshold-coords">
-          <span>14°33'N 121°01'E &mdash; MANILA</span>
-          <span>SONIC CLUB &amp; SPIRITS VAULT</span>
+      <!-- Aristocratic Editorial Serif ROUGE Wordmark (Act III Horizontal Clip-Path + Specular Light Sweep) -->
+      <div class="creation-emblem-wrap" id="heroEmblem">
+        <div class="rouge-reveal-mask" id="rougeRevealMask">
+          <img id="heroLogoImg" class="hero-logo-img hidden" alt="ROUGE" />
+          <svg id="heroWordmarkSvg" class="creation-wordmark-svg" viewBox="0 0 820 156" role="img" aria-label="ROUGE">
+            <defs>
+              <linearGradient id="rougeAlabasterEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F4F0E8" />
+                <stop offset="52%" stop-color="#EAE2D6" />
+                <stop offset="82%" stop-color="#F4F0E8" />
+                <stop offset="100%" stop-color="#D97A82" />
+              </linearGradient>
+            </defs>
+            <!-- Subtle crimson metallic rim echo -->
+            <text
+              x="412"
+              y="114"
+              text-anchor="middle"
+              fill="none"
+              stroke="rgba(200, 29, 53, 0.42)"
+              stroke-width="1.2"
+              font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif"
+              font-weight="600"
+              font-size="112"
+              letter-spacing="26"
+            >ROUGE</text>
+            <!-- Primary warm alabaster aristocratic serif letterforms -->
+            <text
+              x="410"
+              y="112"
+              text-anchor="middle"
+              fill="url(#rougeAlabasterEdge)"
+              font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif"
+              font-weight="600"
+              font-size="112"
+              letter-spacing="26"
+            >ROUGE</text>
+          </svg>
+          <!-- Single diagonal specular light sweep across letters in Act III -->
+          <div id="rougeLightSweep" class="rouge-light-sweep" aria-hidden="true"></div>
+        </div>
+        <div class="mono-micro creation-coords creation-act4-item">
+          <span>10°18'N 123°53'E &mdash; CEBU</span>
+          <span>COCKTAIL SANCTUARY &amp; COLD-POUR VAULT</span>
         </div>
       </div>
 
-      <!-- Expanding Hairline Divider -->
-      <div class="threshold-hairline reveal-seq-3" aria-hidden="true"></div>
+      <!-- Thin 48px Crimson Hairline (Act IV) -->
+      <div class="creation-hairline" aria-hidden="true"></div>
 
-      <!-- Immediate Crisp Editorial Website Description -->
-      <p class="threshold-description reveal-seq-4">
-        ROUGE is an after-hours sonic club and craft spirits vault in Manila. Reserve a midnight table, or order our house-aged cocktails and rare bottles delivered straight to your door.
-      </p>
+      <!-- Masked Website Description Slide-Up (Act IV) -->
+      <div class="creation-desc-mask">
+        <p class="creation-description">
+          ROUGE is Cebu&rsquo;s after-hours cocktail sanctuary and cold-pour vault. Reserve a midnight table or order house-crafted cocktails and chilled beers delivered straight to your door.
+        </p>
+      </div>
 
-      <!-- Dual High-Craft Action Triggers -->
-      <div class="threshold-actions reveal-seq-5">
-        <a href="#vault" class="btn-magnetic btn-vermilion" data-cursor="EXPLORE">
-          <span>ENTER &amp; SHOP SPIRITS</span>
+      <!-- Dual High-Craft Action Triggers (Act IV) -->
+      <div class="threshold-actions creation-act4-item">
+        <a href="#vault" id="shopHeroCta" class="btn-magnetic btn-rouge-crimson" data-cursor="TOAST">
+          <span>SHOP COCKTAILS &amp; BEER</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
         </a>
-        <a href="#velvet-rope" class="btn-magnetic btn-ghost" data-cursor="BOOK">
-          <span>BOOK A TABLE</span>
+        <a href="#velvet-rope" class="btn-magnetic btn-glass-hero" data-cursor="RESERVE">
+          <span>RESERVE TABLE</span>
         </a>
       </div>
     </div>
 
-    <!-- Minimal Animated Scroll Indicator -->
-    <a href="#pour-ritual" class="scroll-pour-cue reveal-seq-5" data-cursor="POUR">
-      <span class="mono-xs">SCROLL TO POUR</span>
+    <!-- Minimal Animated Scroll Indicator (Act IV) -->
+    <a href="#pour-ritual" class="scroll-pour-cue creation-act4-item" data-cursor="POUR">
+      <span class="mono-micro">SCROLL TO POUR</span>
       <span class="scroll-arrow" aria-hidden="true">&darr;</span>
     </a>
+
+    <!-- Whisper-Quiet Cutscene Bypass Trigger -->
+    <button type="button" id="skipIntroBtn" class="creation-skip-btn mono-micro" onclick="skipOpeningCutscene()">
+      SKIP INTRO [ESC]
+    </button>
   </section>
 
   <!-- ========================================================================
@@ -761,6 +787,28 @@
       <div id="quickViewContent" class="qv-layout">
         <!-- Populated dynamically -->
       </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MEMBER / KEYHOLDER SIGN-IN MODAL
+       ======================================================================== -->
+  <div id="signInModal" class="arch-modal hidden" role="dialog" aria-modal="true" aria-labelledby="signInTitle">
+    <div class="modal-backdrop" onclick="closeSignInModal()"></div>
+    <div class="modal-panel modal-panel-sm smoked-glass">
+      <button type="button" class="icon-close modal-close-pos" onclick="closeSignInModal()" aria-label="Close sign in">&times;</button>
+      <span class="mono-micro accent-vermilion">KEYHOLDER // MEMBER ACCESS</span>
+      <h3 id="signInTitle" class="modal-title">Enter the Vault</h3>
+      <p class="muted" style="font-size:0.9rem; margin:0 0 1.25rem;">
+        Sign in to access your private bottle locker, saved Cebu delivery address, and priority midnight table passes.
+      </p>
+      <form id="signInForm" class="concierge-form" onsubmit="handleSignInSubmit(event)">
+        <input type="text" id="signInName" class="arch-input" placeholder="Member Name" required />
+        <input type="email" id="signInEmail" class="arch-input" placeholder="Email Address" required />
+        <button type="submit" class="btn-magnetic btn-rouge-crimson" style="width:100%; justify-content:center;">
+          SIGN IN TO ROUGE
+        </button>
+      </form>
     </div>
   </div>
 

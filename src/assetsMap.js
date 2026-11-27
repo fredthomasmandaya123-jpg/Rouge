@@ -11,6 +11,10 @@
 window.LOGO_IMG_SRC = null;
 
 window.ROUGE_ASSETS = {
+  // "The Creation of ROUGE" Chiaroscuro Renaissance Hand Layers
+  HAND_LEFT_COCKTAIL: "./assets/hand-left-cocktail.png",
+  HAND_RIGHT_BEER: "./assets/hand-right-beer.png",
+
   // Blurred Ambient Backdrops (never stretched sharp across 100vw)
   HERO_BG: "./Image_Websites_Assets/rouge-bar-interior.jpg",
   AMBIENT_WASH_1: "./Image_Websites_Assets/gin-bottle-thumb.jpg", // 40.6 KB — strictly blurred wash or 64x80 thumb
