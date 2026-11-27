@@ -594,12 +594,16 @@ window.resetCreationHeroForPeephole = function resetCreationHeroForPeephole() {
   const header = document.getElementById("siteHeader");
   const flare = document.getElementById("ignitionFlare");
   const sweep = document.getElementById("rougeLightSweep");
+  const glassGlint = document.getElementById("glintGlassLeft");
+  const watchGlint = document.getElementById("glintWatchRight");
   if (header) {
     header.classList.remove("intro-awake");
     header.classList.add("intro-hidden");
   }
   if (flare) flare.classList.remove("flash");
   if (sweep) sweep.classList.remove("sweep");
+  if (glassGlint) glassGlint.classList.remove("spark");
+  if (watchGlint) watchGlint.classList.remove("spark");
   ["rougeHandLeftPhysics", "rougeHandRightPhysics", "heroEmblem"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -628,7 +632,7 @@ window.startCreationAct4Sequence = function startCreationAct4Sequence(timing = {
     }, handsAt)
   );
 
-  // 3.3s - 3.9s: Center spark + ROUGE clip-path + diagonal light glint
+  // 3.3s - 3.9s: Center spark + crystal glass & watch bezel micro glints + ROUGE clip-path + diagonal light glint
   cutsceneTimers.push(
     setTimeout(() => {
       setHeroStage("stage-act-3");
@@ -640,6 +644,15 @@ window.startCreationAct4Sequence = function startCreationAct4Sequence(timing = {
         void sweep.offsetWidth;
         sweep.classList.add("sweep");
       }
+      const glassGlint = document.getElementById("glintGlassLeft");
+      const watchGlint = document.getElementById("glintWatchRight");
+      [glassGlint, watchGlint].forEach((g) => {
+        if (g) {
+          g.classList.remove("spark");
+          void g.offsetWidth;
+          g.classList.add("spark");
+        }
+      });
     }, logoAt)
   );
 

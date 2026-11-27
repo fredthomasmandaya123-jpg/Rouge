@@ -11,9 +11,9 @@
 window.LOGO_IMG_SRC = null;
 
 window.ROUGE_ASSETS = {
-  // "The Creation of ROUGE" Chiaroscuro Renaissance Hand Layers
-  HAND_LEFT_COCKTAIL: "./assets/hand-left-cocktail.png",
-  HAND_RIGHT_BEER: "./assets/hand-right-beer.png",
+  // "The Creation of ROUGE" Modern Dark Renaissance Hand Layers
+  HAND_LEFT_COCKTAIL: "./assets/hand-left-woman-cocktail.png",
+  HAND_RIGHT_BEER: "./assets/hand-right-man-suit-beer.png",
 
   // Blurred Ambient Backdrops (never stretched sharp across 100vw)
   HERO_BG: "./Image_Websites_Assets/rouge-bar-interior.jpg",

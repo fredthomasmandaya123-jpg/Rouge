@@ -3940,3 +3940,52 @@ body.cutscene-locked {
     right: -8%;
   }
 }
+
+
+/* ============================================================================
+   ACT III & HOVER-TOAST MICRO SPECULAR GLINTS (CRYSTAL COUPE + LUXURY WATCH BEZEL)
+   ============================================================================ */
+.hand-physics-layer {
+  position: relative;
+}
+
+.specular-micro-glint {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+  background:
+    linear-gradient(90deg, transparent 44%, rgba(244, 240, 232, 0.95) 50%, transparent 56%),
+    linear-gradient(0deg, transparent 44%, rgba(244, 240, 232, 0.95) 50%, transparent 56%),
+    radial-gradient(circle, rgba(244, 240, 232, 0.92) 0%, rgba(212, 155, 75, 0.45) 35%, transparent 70%);
+}
+
+.glint-glass {
+  left: 70%;
+  top: 34%;
+  filter: drop-shadow(0 0 10px rgba(200, 29, 53, 0.75));
+}
+
+.glint-watch {
+  left: 59%;
+  top: 47%;
+  filter: drop-shadow(0 0 12px rgba(212, 155, 75, 0.85));
+}
+
+.specular-micro-glint.spark {
+  animation: microGlintFlash 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.creation-hero.toast-active .specular-micro-glint {
+  opacity: 0.9;
+  transform: translate(-50%, -50%) scale(1.05) rotate(28deg);
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes microGlintFlash {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.25) rotate(0deg); }
+  30% { opacity: 1; transform: translate(-50%, -50%) scale(1.22) rotate(32deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.55) rotate(68deg); }
+}

@@ -426,8 +426,8 @@ class RougeLiquidCanvas {
       A.CUTSCENE_2 || "./Image_Websites_Assets/club-crowd-energy.jpg",
       A.CUTSCENE_3 || "./Image_Websites_Assets/quadro-whisky.jpg",
       A.CUTSCENE_4 || "./Image_Websites_Assets/cosmopolitan.jpg",
-      A.HAND_LEFT_COCKTAIL || "./assets/hand-left-cocktail.png",
-      A.HAND_RIGHT_BEER || "./assets/hand-right-beer.png"
+      A.HAND_LEFT_COCKTAIL || "./assets/hand-left-woman-cocktail.png",
+      A.HAND_RIGHT_BEER || "./assets/hand-right-man-suit-beer.png"
     ];
   };
 
