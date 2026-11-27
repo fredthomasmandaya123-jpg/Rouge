@@ -20,6 +20,108 @@
   <!-- 3% Animated 35mm Film-Grain Noise Overlay -->
   <div class="film-grain" aria-hidden="true"></div>
 
+  <!-- ========================================================================
+       ADD-ON MODULE: "THE PEEPHOLE TO THE CREATION OF ROUGE" (z-index: 9999)
+       Option A Interactive VIP Door -> 4.5s 4-Act Cutscene -> Zero-Cut Hero Handoff
+       ======================================================================== -->
+  <div id="peepholeOverlay" class="peephole-overlay" aria-label="ROUGE Speakeasy Entrance">
+    <!-- Top Corner Persistent Sound Toggle -->
+    <button
+      type="button"
+      id="peepholeSoundBtn"
+      class="peephole-corner-pill peephole-sound-pill mono-micro"
+      aria-pressed="false"
+    >
+      SOUND: OFF
+    </button>
+
+    <!-- Bottom-Right Whisper-Quiet Skip Intro Pill -->
+    <button
+      type="button"
+      id="peepholeSkipBtn"
+      class="peephole-corner-pill peephole-skip-pill mono-micro"
+    >
+      SKIP INTRO [ESC]
+    </button>
+
+    <!-- Expanding Obsidian Fresco Shutter Frame (Reveals Liquid Canvas & Flash-Cuts) -->
+    <div id="peepholeAperture" class="peephole-aperture">
+      <!-- Act III: Bounded 4-Frame Rapid Strobe Montage (120ms/frame + 3% grain + inner vignette) -->
+      <div id="peepholeFlashWrap" class="peephole-flash-wrap film-photo-frame">
+        <div class="peephole-flash-slide peephole-slide-paper" style="background-color:#2A080D;">
+          <img
+            src="./Image_Websites_Assets/pink-champagne.jpg"
+            alt="Warm glamour pink champagne pour"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="peephole-flash-slide peephole-slide-bw" style="background-color:#151212;">
+          <img
+            src="./Image_Websites_Assets/club-crowd-energy.jpg"
+            alt="High-contrast nightlife crowd energy"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="peephole-flash-slide" style="background-color:#261A0E;">
+          <img
+            src="./Image_Websites_Assets/quadro-whisky.jpg"
+            alt="Moody rare spirits whisky silhouette in amber haze"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="peephole-flash-slide" style="background-color:#2D0A10;">
+          <img
+            src="./Image_Websites_Assets/cosmopolitan.jpg"
+            alt="Vivid crimson cosmopolitan cocktail highlight"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.display='none'"
+          />
+        </div>
+      </div>
+
+      <!-- Act II Bottom Precision Readout -->
+      <div id="peepholePourWrap" class="peephole-pour-wrap mono-micro">
+        <span id="peepholePourReadout">POURING ROUGE VAULT ...... 00%</span>
+      </div>
+    </div>
+
+    <!-- Act I: Speakeasy Timestamp Ticker & 1px Crimson-Gold Slit -->
+    <div class="peephole-act1-layer" aria-hidden="true">
+      <div id="peepholeTicker" class="peephole-ticker mono-micro">CEBU // AFTER HOURS &mdash; 21:57</div>
+      <div class="peephole-slit-glow"></div>
+      <div id="peepholeSlit" class="peephole-slit"></div>
+    </div>
+
+    <!-- Option A: Interactive VIP Door Trigger (21+ + Sound Ignition) -->
+    <div id="peepholeGate" class="peephole-gate">
+      <div class="fresco-crackle" aria-hidden="true"></div>
+      <div class="peephole-gate-inner">
+        <span class="mono-micro peephole-gate-eyebrow">CEBU // SPEAKEASY VAULT &bull; 42 CRIMSON ALLEY</span>
+        <div class="peephole-pulse-stage">
+          <div class="peephole-gate-hairline" aria-hidden="true"></div>
+          <span class="peephole-pulse-ring" aria-hidden="true"></span>
+          <button
+            type="button"
+            id="peepholeEnterSoundBtn"
+            class="peephole-enter-btn mono-micro"
+          >
+            [ PRESS TO ENTER ROUGE &bull; 21+ &bull; SOUND ON ]
+          </button>
+        </div>
+        <button type="button" id="peepholeEnterSilentBtn" class="peephole-silent-link mono-micro">
+          Enter silently
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Custom Desktop Magnetic Cursor -->
   <div id="customCursor" class="custom-cursor" aria-hidden="true">
     <span id="cursorLabel" class="cursor-label"></span>
@@ -152,6 +254,9 @@
        4-Act Opening Cutscene (3.8s) -> Live 3D Parallax, Curtain Parting & Hover Toast
        ======================================================================== -->
   <section id="threshold" class="threshold-hero creation-hero stage-act-1" aria-label="The Creation of ROUGE">
+    <!-- Real-Time HTML5 Liquid Caustic & Carbonation Canvas (Full Brightness in Peephole -> Dims to 0.22 in Act IV) -->
+    <canvas id="liquidCausticCanvas" class="liquid-caustic-canvas" aria-hidden="true"></canvas>
+
     <!-- 4% Dark Plaster / Fresco Crackle Texture Layer -->
     <div class="fresco-crackle" aria-hidden="true"></div>
 
@@ -790,8 +895,13 @@
       </div>
 
       <div class="footer-legal-bar mono-xs muted">
-        <span>&copy; 2026 ROUGE MANILA. ALL RIGHTS RESERVED.</span>
-        <span class="accent-vermilion">PLEASE DRINK RESPONSIBLY &bull; 21+ ONLY</span>
+        <span>&copy; 2026 ROUGE CEBU. ALL RIGHTS RESERVED.</span>
+        <div class="footer-legal-right">
+          <button type="button" id="footerReplayIntroBtn" class="footer-replay-btn mono-xs" onclick="replayPeepholeIntro(false)">
+            [ REPLAY INTRO ]
+          </button>
+          <span class="accent-vermilion">PLEASE DRINK RESPONSIBLY &bull; 21+ ONLY</span>
+        </div>
       </div>
     </div>
 
@@ -999,5 +1109,6 @@
 
   <script src="src/assetsMap.js"></script>
   <script src="app.js"></script>
+  <script src="src/peepholeCutscene.js"></script>
 </body>
 </html>

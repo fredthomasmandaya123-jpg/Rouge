@@ -577,10 +577,94 @@ function skipOpeningCutscene() {
 }
 
 function replayCutscene() {
+  if (typeof window.replayPeepholeIntro === "function") {
+    window.replayPeepholeIntro(false);
+    return;
+  }
   toggleMenuOverlay(false);
   window.scrollTo({ top: 0, behavior: "instant" });
   runOpeningCutscene(true);
 }
+
+// Handoff hooks invoked cleanly by src/peepholeCutscene.js for Act IV (2.6s -> 4.5s)
+window.resetCreationHeroForPeephole = function resetCreationHeroForPeephole() {
+  clearCutsceneTimers();
+  cutsceneActive = true;
+  creationReady = false;
+  const header = document.getElementById("siteHeader");
+  const flare = document.getElementById("ignitionFlare");
+  const sweep = document.getElementById("rougeLightSweep");
+  if (header) {
+    header.classList.remove("intro-awake");
+    header.classList.add("intro-hidden");
+  }
+  if (flare) flare.classList.remove("flash");
+  if (sweep) sweep.classList.remove("sweep");
+  ["rougeHandLeftPhysics", "rougeHandRightPhysics", "heroEmblem"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.transform = "";
+      el.style.opacity = "";
+    }
+  });
+  setHeroStage("stage-act-1");
+};
+
+window.startCreationAct4Sequence = function startCreationAct4Sequence(timing = {}) {
+  clearCutsceneTimers();
+  const handsAt = timing.handsAt ?? 0;
+  const logoAt = timing.logoAt ?? 700;
+  const uiAt = timing.uiAt ?? 1300;
+  const readyAt = timing.readyAt ?? 1900;
+
+  const header = document.getElementById("siteHeader");
+  const flare = document.getElementById("ignitionFlare");
+  const sweep = document.getElementById("rougeLightSweep");
+
+  // 2.6s - 3.5s: Reaching hands glide inward
+  cutsceneTimers.push(
+    setTimeout(() => {
+      setHeroStage("stage-act-2");
+    }, handsAt)
+  );
+
+  // 3.3s - 3.9s: Center spark + ROUGE clip-path + diagonal light glint
+  cutsceneTimers.push(
+    setTimeout(() => {
+      setHeroStage("stage-act-3");
+      if (flare) {
+        void flare.offsetWidth;
+        flare.classList.add("flash");
+      }
+      if (sweep) {
+        void sweep.offsetWidth;
+        sweep.classList.add("sweep");
+      }
+    }, logoAt)
+  );
+
+  // 3.9s - 4.5s: 48px crimson hairline + description + dual CTAs + top nav awakening
+  cutsceneTimers.push(
+    setTimeout(() => {
+      setHeroStage("stage-act-4");
+      if (header) {
+        header.classList.remove("intro-hidden");
+        header.classList.add("intro-awake");
+      }
+    }, uiAt)
+  );
+
+  // 4.5s: Unlock scroll & engage live 3D parallax
+  cutsceneTimers.push(
+    setTimeout(() => {
+      finishOpeningCutscene();
+    }, readyAt)
+  );
+};
+
+window.finishCreationHeroImmediately = function finishCreationHeroImmediately() {
+  finishOpeningCutscene();
+};
 
 // ============================================================================
 // 5. ATMOSPHERIC SMOKE & CONDENSATION CANVAS (CAPPED AT 32 PARTICLES, 60FPS)
@@ -627,7 +711,21 @@ function initSmokeCanvas() {
     particles.push(spawnParticle(true));
   }
 
+  let smokeVisible = true;
+  const heroSection = document.getElementById("threshold");
+  if (heroSection && "IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        smokeVisible = entries[0] ? entries[0].isIntersecting : true;
+        if (smokeVisible) requestAnimationFrame(frame);
+      },
+      { threshold: 0.02 }
+    );
+    obs.observe(heroSection);
+  }
+
   function frame() {
+    if (!smokeVisible) return;
     ctx.clearRect(0, 0, w, h);
 
     for (let i = 0; i < particles.length; i++) {
@@ -1454,7 +1552,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initLogoOverride();
   initSmokeCanvas();
   initCreationPhysics();
-  runOpeningCutscene(false);
+  // Peephole module orchestrates the VIP door & 4-act arrival if present
+  if (!document.getElementById("peepholeOverlay")) {
+    runOpeningCutscene(false);
+  }
   renderPourRitual();
   renderVaultGrid();
   renderBarTab();
