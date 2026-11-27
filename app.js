@@ -1,12 +1,18 @@
 // ============================================================================
 // ROUGE MANILA — UNDERGROUND SONIC CLUB & CRAFT SPIRITS VAULT
-// Liquid Caustic Canvas, Sticky Pour Ritual, 18-Item Anti-Grid Vault, Bar Tab
+// 4-Act Cutscene, Centralized Local Assets, Color-Matched Ambient Lighting,
+// 18-Item Anti-Grid Vault, Alabaster Cellar Tasting Card & Slide-Over Bar Tab
 // ============================================================================
 
+const A = window.ROUGE_ASSETS;
 const FREE_DELIVERY_THRESHOLD = 120;
 const DELIVERY_FEE = 14;
 
 // 1. SECTION 2: THE POUR RITUAL (3 SIGNATURE SENSORY SHOWCASES)
+// Color-matched ambient backlights:
+// - quadro-whisky.jpg   -> Warm Aged Amber (#D49B4B)
+// - cosmopolitan.jpg    -> Vermilion / Cranberry Glow (#D94E28)
+// - pink-champagne.jpg  -> Champagne Rose Gold (#E6A4B4)
 const RITUAL_DRINKS = [
   {
     id: "bc-01",
@@ -14,10 +20,13 @@ const RITUAL_DRINKS = [
     name: "Smoked Hinoki Old Fashioned",
     batch: "28.5% ABV • 500ML • BATCH 014",
     price: 48,
-    glow: "radial-gradient(circle at 50% 42%, rgba(212, 155, 75, 0.34), transparent 62%)",
+    glow: "radial-gradient(circle at 50% 42%, rgba(212, 155, 75, 0.42), transparent 64%)",
+    glowLabel: "AMBIENT // WARM AGED AMBER",
     gaugeColor: "#D49B4B",
-    image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=85",
-    story: "Japanese blended whisky rested twelve days over charred hinoki cypress and Okinawa black sugar. Opens with toasted cedar smoke and settles into velvet dark caramel across the palate.",
+    image: A.DRINK_1,
+    paperArt: false,
+    story:
+      "Japanese blended whisky rested twelve days over charred hinoki cypress and Okinawa black sugar. Opens with toasted cedar smoke and settles into velvet dark caramel across the palate.",
     glassware: "Heavy Crystal Rocks • 2-inch Clear Block",
     music: "Pairs with 114 BPM Tokyo jazz dub & low tungsten light",
     gauges: { smoky: 92, bitter: 58, citrus: 44, botanical: 48 }
@@ -25,35 +34,45 @@ const RITUAL_DRINKS = [
   {
     id: "bc-02",
     index: "02 / 03",
-    name: "Blood Orange Velvet Negroni",
+    name: "Crimson Velvet Cosmopolitan",
     batch: "24.5% ABV • 500ML • BATCH 021",
     price: 46,
-    glow: "radial-gradient(circle at 50% 42%, rgba(217, 78, 40, 0.34), transparent 62%)",
+    glow: "radial-gradient(circle at 50% 42%, rgba(217, 78, 40, 0.42), transparent 64%)",
+    glowLabel: "AMBIENT // VERMILION CRANBERRY",
     gaugeColor: "#D94E28",
-    image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=1000&q=85",
-    story: "Dry copper-pot gin, Sicilian blood orange oleo, cacao-nib sweet vermouth, and bitter crimson aperitivo. Silky tension between bright zesty acidity and dry herbal bitterness.",
-    glassware: "Chilled Double Old Fashioned • Flamed Orange Twist",
+    image: A.DRINK_2,
+    paperArt: false,
+    story:
+      "Small-batch wheat spirit infused with Sicilian blood orange oleo, cold-pressed wild cranberry reduction, and dry orange curacao. Razor-clean acidity wrapped in scarlet silk.",
+    glassware: "Frozen Nick & Nora Coupe • Expressed Lemon Coin",
     music: "Pairs with 118 BPM deep house & velvet basslines",
-    gauges: { smoky: 26, bitter: 88, citrus: 82, botanical: 76 }
+    gauges: { smoky: 18, bitter: 62, citrus: 92, botanical: 74 }
   },
   {
     id: "bc-03",
     index: "03 / 03",
-    name: "Electric Yuzu & Shiso Highball",
-    batch: "19.0% ABV • 500ML • BATCH 009",
-    price: 44,
-    glow: "radial-gradient(circle at 50% 42%, rgba(199, 255, 78, 0.22), transparent 62%)",
-    gaugeColor: "#C7FF4E",
-    image: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=1000&q=85",
-    story: "Cold-macerated Kochi yuzu peel, distilled red shiso leaf, and crisp barley shochu balanced for razor-clean high-carbonation pours. Aromatic, electric, and built for 02:00 AM clarity.",
-    glassware: "Frosted Thin-Wall Collins • Spear Ice & Shiso Leaf",
-    music: "Pairs with 124 BPM Shibuya vinyl grooves & no-flash strobe",
-    gauges: { smoky: 15, bitter: 38, citrus: 95, botanical: 90 }
+    name: "Rose Gold Champagne Spritz",
+    batch: "14.5% ABV • 750ML • BATCH 009",
+    price: 54,
+    glow: "radial-gradient(circle at 50% 42%, rgba(230, 164, 180, 0.40), transparent 64%)",
+    glowLabel: "AMBIENT // CHAMPAGNE ROSE GOLD",
+    gaugeColor: "#E6A4B4",
+    image: A.DRINK_3,
+    paperArt: true,
+    story:
+      "Premier Cru Brut Rosé layered over white peach eau-de-vie, wild strawberry distillate, and crushed pink peppercorn. Luminous, floral, and engineered for midnight toasts.",
+    glassware: "Hand-Blown Tulip Flute • Chilled to 4°C",
+    music: "Pairs with 124 BPM Shibuya vinyl grooves & rose tungsten",
+    gauges: { smoky: 10, bitter: 34, citrus: 88, botanical: 90 }
   }
 ];
 
 // 2. SECTION 3: THE SPIRITS VAULT — EXACTLY 18 ITEMS MATCHING TAB COUNTS
 // Counts: Bottled Cocktails [06], Rare Spirits [05], Club Packs [04], Zero-Proof [03] = 18 Total
+// Small-file guardrail:
+// - Featured wide cards use ONLY the heaviest local assets (138–155 KB)
+// - Lightweight assets (THUMB_GIN 41 KB, THUMB_MARTINI 60 KB) are strictly reserved for
+//   compact 64x80px Bar Tab thumbnails and heavily blurred ambient washes.
 const VAULT_PRODUCTS = [
   // BOTTLED COCKTAILS [06]
   {
@@ -66,173 +85,184 @@ const VAULT_PRODUCTS = [
     price: 48,
     wide: true,
     badge: "BARTENDER'S CUT",
-    image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1100&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=1100&q=85",
+    image: A.DRINK_1,       // quadro-whisky.jpg (155 KB)
+    hoverImage: A.DRINK_4,  // vinyl-tray-cocktails.jpg (95 KB)
+    thumb: A.DRINK_1,
     ritual: "Pour 85ml over a hand-carved crystal block. Express an orange zest strip and rest 20 seconds.",
     music: "114 BPM Tokyo dub jazz",
     gauges: { smoky: 92, bitter: 58, citrus: 44, botanical: 48 }
   },
   {
     id: "bc-02",
-    name: "Blood Orange Velvet Negroni",
+    name: "Crimson Velvet Cosmopolitan",
     category: "Bottled Cocktails",
-    tag: "GIN • BLOOD ORANGE • CACAO",
+    tag: "VODKA • CRANBERRY • BLOOD ORANGE",
     abv: "24.5% ABV",
     volume: "500ML • BATCH 021",
     price: 46,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&fit=crop&w=900&q=85",
-    ritual: "Serve chilled at 3°C over a single clear cube with a dehydrated blood orange wheel.",
+    image: A.DRINK_2,       // cosmopolitan.jpg (107 KB)
+    hoverImage: A.CLUB_5,   // crimson-table-toast.jpg (87 KB)
+    thumb: A.DRINK_2,
+    ritual: "Serve chilled at 3°C in a frozen stemmed coupe with a flamed lemon oil twist.",
     music: "118 BPM deep house",
-    gauges: { smoky: 26, bitter: 88, citrus: 82, botanical: 76 }
+    gauges: { smoky: 18, bitter: 62, citrus: 92, botanical: 74 }
   },
   {
     id: "bc-03",
-    name: "Electric Yuzu & Shiso Highball",
+    name: "Rose Gold Champagne Spritz",
     category: "Bottled Cocktails",
-    tag: "SHOCHU • KOCHI YUZU • SHISO",
-    abv: "19.0% ABV",
-    volume: "500ML • BATCH 009",
-    price: 44,
+    tag: "BRUT ROSÉ • WHITE PEACH • PEPPERCORN",
+    abv: "14.5% ABV",
+    volume: "750ML • BATCH 009",
+    price: 54,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1563223771-5fe4038fbfc9?auto=format&fit=crop&w=900&q=85",
-    ritual: "Top 70ml concentrate with chilled triple-filtered soda over a crystal spear.",
+    image: A.DRINK_3,       // pink-champagne.jpg (145 KB — alabaster matte)
+    hoverImage: A.DRINK_6,  // grapefruit-coupe-art.jpg (69 KB — alabaster matte)
+    thumb: A.DRINK_3,
+    ritual: "Chill to 4°C and pour into a tall tulip flute over one pink grapefruit twist.",
     music: "124 BPM Shibuya vinyl",
-    gauges: { smoky: 15, bitter: 38, citrus: 95, botanical: 90 }
+    gauges: { smoky: 10, bitter: 34, citrus: 88, botanical: 90 }
   },
   {
     id: "bc-04",
-    name: "Oaxaca Hibiscus Mezcalita",
+    name: "Blood Orange Velvet Negroni",
     category: "Bottled Cocktails",
-    tag: "MEZCAL • HIBISCUS • CHILI",
-    abv: "22.0% ABV",
+    tag: "GIN • BLOOD ORANGE • CACAO",
+    abv: "24.5% ABV",
     volume: "500ML • BATCH 011",
     price: 49,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
-    ritual: "Shake briskly with cracked ice and strain into a half-rimmed volcanic salt rocks glass.",
+    image: A.DRINK_4,       // vinyl-tray-cocktails.jpg (95 KB)
+    hoverImage: A.DRINK_2,  // cosmopolitan.jpg (107 KB)
+    thumb: A.THUMB_MARTINI, // 60 KB compact cart thumb
+    ritual: "Stir briefly over a clear 2-inch block and garnish with a dehydrated blood orange wheel.",
     music: "116 BPM percussive afro-house",
-    gauges: { smoky: 86, bitter: 45, citrus: 78, botanical: 62 }
+    gauges: { smoky: 26, bitter: 88, citrus: 82, botanical: 76 }
   },
   {
     id: "bc-05",
-    name: "Black Sesame Espresso Martini",
+    name: "Ruby Grapefruit Vesper Coupe",
     category: "Bottled Cocktails",
-    tag: "VODKA • RISTRETTO • SESAME",
-    abv: "21.5% ABV",
+    tag: "DRY GIN • LILLET • RUBY GRAPEFRUIT",
+    abv: "25.0% ABV",
     volume: "500ML • BATCH 018",
     price: 45,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1545438102-799c3991ffb2?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=85",
-    ritual: "Hard shake 90ml with ice for 12 seconds to lift toasted sesame micro-crema into a coupe.",
+    image: A.DRINK_6,       // grapefruit-coupe-art.jpg (69 KB — alabaster matte)
+    hoverImage: A.DRINK_3,  // pink-champagne.jpg (145 KB)
+    thumb: A.THUMB_MARTINI, // 60 KB compact cart thumb
+    ritual: "Serve freezer-chilled in a frosted coupe with a fresh pink grapefruit half-wheel.",
     music: "120 BPM Parisian nu-disco",
-    gauges: { smoky: 48, bitter: 76, citrus: 18, botanical: 34 }
+    gauges: { smoky: 12, bitter: 54, citrus: 94, botanical: 86 }
   },
   {
     id: "bc-06",
-    name: "Clarified Fig & Cognac Milk Punch",
+    name: "Midnight Cherry & Amaro Manhattan",
     category: "Bottled Cocktails",
-    tag: "COGNAC • BLACK FIG • OOLONG",
-    abv: "23.0% ABV",
+    tag: "RYE • AMARO • MARASCHINO",
+    abv: "27.0% ABV",
     volume: "500ML • BATCH 006",
     price: 56,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=85",
-    ritual: "Serve neat from the freezer in a stemmed Nick & Nora glass—crystal clear and weightless.",
+    image: A.CLUB_2,        // rouge-bar-interior.jpg (105 KB)
+    hoverImage: A.DRINK_1,  // quadro-whisky.jpg (155 KB)
+    thumb: A.DRINK_4,
+    ritual: "Pour neat from the cellar into a chilled Nick & Nora glass with two Luxardo cherries.",
     music: "105 BPM midnight ambient soul",
-    gauges: { smoky: 35, bitter: 42, citrus: 54, botanical: 74 }
+    gauges: { smoky: 58, bitter: 78, citrus: 34, botanical: 68 }
   },
 
   // RARE SPIRITS [05]
   {
     id: "rs-01",
+    name: "Premier Cru Rose Gold Champagne",
+    category: "Rare Spirits",
+    tag: "PINOT NOIR • WILD STRAWBERRY • BRIOChe",
+    abv: "12.5% ABV",
+    volume: "750ML • CUVÉE 042",
+    price: 145,
+    wide: true,
+    badge: "BARTENDER'S CUT",
+    image: A.DRINK_3,       // pink-champagne.jpg (145 KB — alabaster matte)
+    hoverImage: A.CLUB_1,   // club-crowd-energy.jpg (127 KB)
+    thumb: A.DRINK_3,
+    ritual: "Sabre or uncork chilled at 6°C into hand-blown flutes for table service.",
+    music: "Late-night modal jazz on vinyl",
+    gauges: { smoky: 8, bitter: 28, citrus: 84, botanical: 82 }
+  },
+  {
+    id: "rs-02",
+    name: "Charcoal-Mellowed Single Barrel Whiskey",
+    category: "Rare Spirits",
+    tag: "CHARRED OAK • VANILLA • TOASTED CORN",
+    abv: "47.0% ABV",
+    volume: "700ML • RICKHOUSE 08",
+    price: 92,
+    wide: false,
+    badge: "",
+    image: A.DRINK_5,       // whiskey-bottle-art.jpg (76 KB — alabaster matte)
+    hoverImage: A.DRINK_1,  // quadro-whisky.jpg (155 KB)
+    thumb: A.DRINK_5,
+    ritual: "Enjoy neat in a heavy crystal tumbler with two drops of cold spring water.",
+    music: "114 BPM analog dub & bass",
+    gauges: { smoky: 82, bitter: 44, citrus: 28, botanical: 52 }
+  },
+  {
+    id: "rs-03",
     name: "Atelier Mizunara Cask Single Malt",
     category: "Rare Spirits",
     tag: "JAPANESE OAK • SANDALWOOD • FIG",
     abv: "46.0% ABV",
-    volume: "700ML • CASK 042",
-    price: 145,
-    wide: true,
-    badge: "BARTENDER'S CUT",
-    image: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=1100&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1100&q=85",
-    ritual: "Enjoy neat in a Glencairn glass with two drops of cold spring water to open incense aromatics.",
-    music: "Late-night modal jazz on vinyl",
+    volume: "700ML • CASK 019",
+    price: 158,
+    wide: false,
+    badge: "",
+    image: A.DRINK_1,       // quadro-whisky.jpg (155 KB)
+    hoverImage: A.DRINK_5,  // whiskey-bottle-art.jpg (76 KB)
+    thumb: A.DRINK_1,
+    ritual: "Sip slowly over a single directional crystal cube as incense aromatics unfold.",
+    music: "112 BPM slow-burn downtempo",
     gauges: { smoky: 74, bitter: 40, citrus: 38, botanical: 68 }
   },
   {
-    id: "rs-02",
-    name: "Kyoto Copper-Pot Sansho Gin",
+    id: "rs-04",
+    name: "Kyoto Copper-Pot Botanical Dry Gin",
     category: "Rare Spirits",
-    tag: "JUNIPER • SANSHO • YUZU PEEL",
+    tag: "JUNIPER • CORIANDER • BLUE CITRUS",
     abv: "43.5% ABV",
     volume: "700ML • LOT 08",
     price: 78,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1563223771-5fe4038fbfc9?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=900&q=85",
+    image: A.DRINK_8,       // spirits-tasting-sheet.jpg (95 KB — alabaster matte)
+    hoverImage: A.DRINK_4,  // vinyl-tray-cocktails.jpg (95 KB)
+    thumb: A.THUMB_GIN,     // 41 KB strictly compact cart thumb
     ritual: "Build a bone-dry 5:1 Martini with frozen glassware and a lemon oil mist.",
     music: "118 BPM Berlin minimal",
     gauges: { smoky: 12, bitter: 52, citrus: 88, botanical: 96 }
   },
   {
-    id: "rs-03",
-    name: "Tobalá Wild Agave Mezcal",
+    id: "rs-05",
+    name: "Domaine Rouge Cellar White Reserve",
     category: "Rare Spirits",
-    tag: "WILD AGAVE • ROASTED PINE • MINERAL",
-    abv: "47.2% ABV",
-    volume: "750ML • 180 BOTTLES",
-    price: 118,
-    wide: false,
-    badge: "",
-    image: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=85",
-    ritual: "Sip slowly from a clay copita alongside charred blood orange slices.",
-    music: "112 BPM slow-burn downtempo",
-    gauges: { smoky: 95, bitter: 36, citrus: 62, botanical: 78 }
-  },
-  {
-    id: "rs-04",
-    name: "Domaine Rouge Natural Pinot Noir",
-    category: "Rare Spirits",
-    tag: "UNFILTERED • WILD CHERRY • EARTH",
+    tag: "UNFILTERED • WHITE PEACH • MINERAL",
     abv: "13.0% ABV",
     volume: "750ML • VINTAGE 2022",
-    price: 68,
+    price: 74,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=900&q=85",
-    ritual: "Serve slightly cellar-chilled (14°C) in a wide Burgundy bowl.",
+    image: A.WINE_WATERCOLOR, // wine-watercolor.jpg (99 KB — alabaster matte)
+    hoverImage: A.CLUB_2,     // rouge-bar-interior.jpg (105 KB)
+    thumb: A.WINE_WATERCOLOR,
+    ritual: "Serve cellar-chilled (10°C) in a wide Burgundy bowl alongside raw oysters.",
     music: "French soul & analog Rhodes",
-    gauges: { smoky: 28, bitter: 44, citrus: 32, botanical: 72 }
-  },
-  {
-    id: "rs-05",
-    name: "Single Barrel Cask Rum — 12 Yr",
-    category: "Rare Spirits",
-    tag: "MOLASSES • DARK CACAO • CLOVE",
-    abv: "51.0% ABV",
-    volume: "700ML • BARREL 19",
-    price: 108,
-    wide: false,
-    badge: "",
-    image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=900&q=85",
-    ritual: "Pour neat over a single slow-melt sphere after midnight.",
-    music: "Dub reggae & warm sub-bass",
-    gauges: { smoky: 76, bitter: 48, citrus: 30, botanical: 60 }
+    gauges: { smoky: 14, bitter: 32, citrus: 76, botanical: 84 }
   },
 
   // CLUB PACKS [04]
@@ -240,87 +270,92 @@ const VAULT_PRODUCTS = [
     id: "cp-01",
     name: "Midnight Table Pack (3 Bottles + Ice)",
     category: "Club Packs",
-    tag: "NEGRONI • OLD FASHIONED • YUZU",
-    abv: "24.0% AVG",
+    tag: "COSMO • OLD FASHIONED • CHAMPAGNE",
+    abv: "22.5% AVG",
     volume: "3 × 500ML + CRYSTAL ICE",
     price: 185,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&fit=crop&w=900&q=85",
+    image: A.CLUB_5,        // crimson-table-toast.jpg (87 KB)
+    hoverImage: A.CLUB_1,   // club-crowd-energy.jpg (127 KB)
+    thumb: A.CLUB_5,
     ritual: "Complete house hosting kit for 6–8 guests with insulated black thermal cooler & garnish tin.",
     music: "Full Friday night club soundtrack",
     gauges: { smoky: 75, bitter: 72, citrus: 80, botanical: 78 }
   },
   {
     id: "cp-02",
-    name: "Vinyl & Negroni Collector Vault",
+    name: "Sonic Archive Collector Vault (LP + Disc)",
     category: "Club Packs",
-    tag: "500ML NEGRONI • 180G HOUSE LP",
+    tag: "500ML COSMO • LIMITED ROOM PRESSING",
     abv: "24.5% ABV",
     volume: "LIMITED 100 COPIES",
-    price: 112,
+    price: 118,
     wide: true,
     badge: "BARTENDER'S CUT",
-    image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1100&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=1100&q=85",
-    ritual: "Drop the needle on Side A of ROUGE Vol. 04 while stirring two velvet negronis.",
-    music: "Includes numbered 180g pressing",
-    gauges: { smoky: 30, bitter: 88, citrus: 82, botanical: 76 }
+    image: A.CLUB_4,        // holographic-cd-case.jpg (138 KB)
+    hoverImage: A.CLUB_3,   // vinyl-gold-disc.jpg (106 KB)
+    thumb: A.CLUB_4,
+    ritual: "Drop the needle on Side A of ROUGE Vol. 04 while pouring two chilled cosmopolitans.",
+    music: "Includes numbered acrylic archive pressing",
+    gauges: { smoky: 30, bitter: 68, citrus: 86, botanical: 76 }
   },
   {
     id: "cp-03",
-    name: "Afterhours Tasting Flight (4 × 200ml)",
+    name: "Afterhours Chilled Bucket Pack (6 Bottles)",
     category: "Club Packs",
-    tag: "CURATED QUARTET • TASTING DECK",
-    abv: "23.5% AVG",
-    volume: "4 × 200ML WAX-SEALED",
-    price: 88,
+    tag: "CRAFT BREWS • GALVANIZED ICE PAIL",
+    abv: "6.2% AVG",
+    volume: "6 × 330ML + CRUSHED ICE",
+    price: 84,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1545438102-799c3991ffb2?auto=format&fit=crop&w=900&q=85",
-    ritual: "Four pocket-sized pours of our signature list with QR vinyl pairing cards.",
-    music: "4 curated room playlists",
-    gauges: { smoky: 68, bitter: 66, citrus: 72, botanical: 70 }
+    image: A.DRINK_7,       // chilled-ice-bucket.jpg (77 KB — alabaster matte)
+    hoverImage: A.CLUB_5,   // crimson-table-toast.jpg (87 KB)
+    thumb: A.DRINK_7,
+    ritual: "Delivered submerged in slow-melt crushed ice for instant midnight booth service.",
+    music: "120 BPM rooftop warm-up",
+    gauges: { smoky: 24, bitter: 58, citrus: 64, botanical: 54 }
   },
   {
     id: "cp-04",
-    name: "Host's Crystal Glassware & Ice Kit",
+    name: "Vinyl & Tasting Flight Index (4 × 200ml)",
     category: "Club Packs",
-    tag: "2 ROCKS GLASSES • 12 ICE BLOCKS",
-    abv: "ACCESSORY",
-    volume: "HAND-BLOWN CRYSTAL",
+    tag: "CURATED QUARTET • SOMMELIER DECK",
+    abv: "23.5% AVG",
+    volume: "4 × 200ML WAX-SEALED",
     price: 94,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
-    ritual: "Two weighted obsidian-base crystal tumblers paired with 12 clear directional ice cubes.",
-    music: "Built for quiet listening rooms",
-    gauges: { smoky: 0, bitter: 0, citrus: 0, botanical: 0 }
+    image: A.CLUB_3,        // vinyl-gold-disc.jpg (106 KB)
+    hoverImage: A.DRINK_8,  // spirits-tasting-sheet.jpg (95 KB)
+    thumb: A.CLUB_3,
+    ritual: "Four pocket-sized pours of our signature list with QR vinyl pairing cards.",
+    music: "4 curated room playlists",
+    gauges: { smoky: 68, bitter: 66, citrus: 72, botanical: 70 }
   },
 
   // ZERO-PROOF [03]
   {
     id: "zp-01",
-    name: "Smoked Gentian & Blood Orange Spritz",
+    name: "Pink Grapefruit & Gentian 0.0 Spritz",
     category: "Zero-Proof",
-    tag: "0.0% • GENTIAN ROOT • SMOKE",
+    tag: "0.0% • RUBY GRAPEFRUIT • GENTIAN",
     abv: "0.0% ABV",
     volume: "500ML • BOTANICAL",
     price: 34,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=900&q=85",
+    image: A.DRINK_6,       // grapefruit-coupe-art.jpg (69 KB — alabaster matte)
+    hoverImage: A.DRINK_2,  // cosmopolitan.jpg (107 KB)
+    thumb: A.THUMB_GIN,     // 41 KB strictly compact cart thumb
     ritual: "Complex aperitivo bite distilled without alcohol. Pour over clear ice with rosemary.",
     music: "118 BPM sunset warm-up",
-    gauges: { smoky: 42, bitter: 82, citrus: 86, botanical: 92 }
+    gauges: { smoky: 20, bitter: 78, citrus: 92, botanical: 90 }
   },
   {
     id: "zp-02",
-    name: "Hinoki & Bergamot Distilled Tonic",
+    name: "Botanical Juniper & Bergamot 0.0 Tonic",
     category: "Zero-Proof",
     tag: "0.0% • CYPRESS • BERGAMOT",
     abv: "0.0% ABV",
@@ -328,15 +363,16 @@ const VAULT_PRODUCTS = [
     price: 32,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1563223771-5fe4038fbfc9?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=900&q=85",
+    image: A.DRINK_8,       // spirits-tasting-sheet.jpg (95 KB — alabaster matte)
+    hoverImage: A.DRINK_7,  // chilled-ice-bucket.jpg (77 KB)
+    thumb: A.THUMB_GIN,     // 41 KB strictly compact cart thumb
     ritual: "Steam-distilled Japanese cedar and Calabrian bergamot—crisp, aromatic, and dry.",
     music: "Daytime vinyl & late-night driving",
     gauges: { smoky: 36, bitter: 45, citrus: 90, botanical: 96 }
   },
   {
     id: "zp-03",
-    name: "Roasted Oolong & Black Cherry Elixir",
+    name: "Smoked Cherry & White Tea 0.0 Elixir",
     category: "Zero-Proof",
     tag: "0.0% • OOLONG • TART CHERRY",
     abv: "0.0% ABV",
@@ -344,8 +380,9 @@ const VAULT_PRODUCTS = [
     price: 36,
     wide: false,
     badge: "",
-    image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=85",
-    hoverImage: "https://images.unsplash.com/photo-1545438102-799c3991ffb2?auto=format&fit=crop&w=900&q=85",
+    image: A.DRINK_4,       // vinyl-tray-cocktails.jpg (95 KB)
+    hoverImage: A.CLUB_5,   // crimson-table-toast.jpg (87 KB)
+    thumb: A.THUMB_MARTINI, // 60 KB compact cart thumb
     ritual: "Tannic, wine-like dark fruit complexity cold-steeped 24 hours in roasted Taiwanese oolong.",
     music: "110 BPM nocturnal soul",
     gauges: { smoky: 54, bitter: 64, citrus: 35, botanical: 84 }
@@ -359,7 +396,19 @@ const CRYSTAL_ICE_ITEM = {
   tag: "CLEAR SLOW-MELT • 2-INCH",
   abv: "0.0% ABV",
   price: 12,
-  image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=400&q=80"
+  image: A.DRINK_7,
+  thumb: A.THUMB_GIN // 41 KB compact 64x80 cart thumb
+};
+
+const CELLAR_FLIGHT_ITEM = {
+  id: "cellar-tasting-flight",
+  name: "Private Cellar 3-Pour Tasting Flight",
+  category: "Cellar Invitation",
+  tag: "CELLAR WHITE • HINOKI WHISKY • ROSE CHAMPAGNE",
+  abv: "18.5% AVG",
+  price: 110,
+  image: A.WINE_WATERCOLOR,
+  thumb: A.WINE_WATERCOLOR
 };
 
 // ============================================================================
@@ -378,7 +427,7 @@ const state = {
   ageVerified: true,
   activeCategory: "all",
   fulfillment: "delivery", // "delivery" | "pickup"
-  cart: safeRead("rouge_flagship_tab", []),
+  cart: safeRead("rouge_flagship_tab_v2", []),
   booking: {
     night: "FRI 28 NOV — Resident Night",
     party: "4 Guests",
@@ -392,7 +441,182 @@ const state = {
 };
 
 // ============================================================================
-// 4. DARK LIQUID CAUSTIC CANVAS (THRESHOLD HERO BACKGROUND)
+// 4. 4-ACT OPENING CUTSCENE & MODULAR LOGO OVERRIDE
+//    Act I:   Obsidian Pulse + Eager Preload of 4 Cutscene Frames (new Image())
+//    Act II:  Editorial Type Manifesto
+//    Act III: Rapid Nightlife Flash-Cut Sequence (120ms/frame)
+//    Act IV:  Logo-First Threshold Reveal
+// ============================================================================
+const CUTSCENE_REEL = [
+  {
+    src: A.CUTSCENE_1,
+    caption: "01 // GLAMOUR & GLASSWARE",
+    glow: "radial-gradient(circle at 50% 50%, rgba(230, 164, 180, 0.36), transparent 68%)",
+    mode: "paper"
+  },
+  {
+    src: A.CUTSCENE_2,
+    caption: "02 // RAW FREE-FORM NIGHTLIFE",
+    glow: "radial-gradient(circle at 50% 50%, rgba(199, 255, 78, 0.22), transparent 68%)",
+    mode: "bw-zoom"
+  },
+  {
+    src: A.CUTSCENE_3,
+    caption: "03 // RARE SPIRITS SILHOUETTE",
+    glow: "radial-gradient(circle at 50% 50%, rgba(212, 155, 75, 0.38), transparent 68%)",
+    mode: "film"
+  },
+  {
+    src: A.CUTSCENE_4,
+    caption: "04 // SIGNATURE COCKTAIL PUNCH",
+    glow: "radial-gradient(circle at 50% 50%, rgba(217, 78, 40, 0.40), transparent 68%)",
+    mode: "film"
+  }
+];
+
+let cutsceneTimers = [];
+let cutsceneActive = false;
+
+function initLogoOverride() {
+  const imgOverride = document.getElementById("heroLogoImg");
+  const svgEmblem = document.getElementById("heroWordmarkSvg");
+  if (window.LOGO_IMG_SRC && imgOverride && svgEmblem) {
+    imgOverride.src = window.LOGO_IMG_SRC;
+    imgOverride.classList.remove("hidden");
+    svgEmblem.classList.add("hidden");
+  }
+}
+
+function preloadCutsceneFrames() {
+  CUTSCENE_REEL.forEach((frame) => {
+    const img = new Image();
+    img.decoding = "sync";
+    img.src = frame.src;
+  });
+}
+
+function clearCutsceneTimers() {
+  cutsceneTimers.forEach((id) => clearTimeout(id));
+  cutsceneTimers = [];
+}
+
+function finishOpeningCutscene(instant = false) {
+  clearCutsceneTimers();
+  cutsceneActive = false;
+  const overlay = document.getElementById("openingCutscene");
+  if (!overlay) return;
+  if (instant) {
+    overlay.classList.add("done", "instant-hide");
+  } else {
+    overlay.classList.add("done");
+  }
+  overlay.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("cutscene-locked");
+}
+
+function runOpeningCutscene(forcePlay = false) {
+  const overlay = document.getElementById("openingCutscene");
+  if (!overlay) return;
+
+  // Respect prefers-reduced-motion unless manually replayed
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion && !forcePlay) {
+    finishOpeningCutscene(true);
+    return;
+  }
+
+  clearCutsceneTimers();
+  cutsceneActive = true;
+  document.body.classList.add("cutscene-locked");
+  overlay.classList.remove("done", "instant-hide");
+  overlay.setAttribute("aria-hidden", "false");
+
+  const actTag = document.getElementById("cutsceneActTag");
+  const act1 = document.getElementById("cutsceneAct1");
+  const act2 = document.getElementById("cutsceneAct2");
+  const act3 = document.getElementById("cutsceneAct3");
+  const bar = document.getElementById("cutsceneProgressFill");
+  const manifestoWord = document.getElementById("cutsceneManifestoWord");
+  const flashGlow = document.getElementById("cutsceneFlashGlow");
+  const flashCaption = document.getElementById("cutsceneFlashCaption");
+  const flashSlides = document.querySelectorAll(".cutscene-slide");
+
+  // Reset states
+  act1.classList.add("active");
+  act2.classList.remove("active");
+  act3.classList.remove("active");
+  flashSlides.forEach((s) => s.classList.remove("active"));
+  if (bar) bar.style.width = "0%";
+  if (actTag) actTag.textContent = "ACT I // CALIBRATING VAULT";
+
+  // ACT I (0ms - 760ms): Preload 4 cutscene frames eagerly during obsidian pulse
+  preloadCutsceneFrames();
+  cutsceneTimers.push(
+    setTimeout(() => {
+      if (bar) bar.style.width = "100%";
+    }, 40)
+  );
+
+  // ACT II (760ms - 1480ms): High-contrast editorial manifesto beats
+  cutsceneTimers.push(
+    setTimeout(() => {
+      act1.classList.remove("active");
+      act2.classList.add("active");
+      if (actTag) actTag.textContent = "ACT II // HOUSE RULES";
+      if (manifestoWord) manifestoWord.textContent = "AFTER HOURS.";
+    }, 760)
+  );
+  cutsceneTimers.push(
+    setTimeout(() => {
+      if (manifestoWord) manifestoWord.textContent = "GOOD ICE.";
+    }, 1000)
+  );
+  cutsceneTimers.push(
+    setTimeout(() => {
+      if (manifestoWord) manifestoWord.textContent = "NO FLASH.";
+    }, 1240)
+  );
+
+  // ACT III (1480ms - 2080ms): Rapid Nightlife Flash-Cut Sequence (120ms/frame x 4 + brief hold)
+  const act3Start = 1480;
+  const frameDuration = 120; // exact 120ms/frame strobe spec
+
+  CUTSCENE_REEL.forEach((frame, idx) => {
+    cutsceneTimers.push(
+      setTimeout(() => {
+        if (idx === 0) {
+          act2.classList.remove("active");
+          act3.classList.add("active");
+          if (actTag) actTag.textContent = "ACT III // NIGHTLIFE PULSE";
+        }
+        flashSlides.forEach((s, i) => s.classList.toggle("active", i === idx));
+        if (flashGlow) flashGlow.style.background = frame.glow;
+        if (flashCaption) flashCaption.textContent = frame.caption;
+      }, act3Start + idx * frameDuration)
+    );
+  });
+
+  // ACT IV (2040ms): Iris dissolve into Logo-First Threshold Hero
+  cutsceneTimers.push(
+    setTimeout(() => {
+      if (actTag) actTag.textContent = "ACT IV // ENTER ROUGE";
+      finishOpeningCutscene(false);
+    }, act3Start + CUTSCENE_REEL.length * frameDuration + 140)
+  );
+}
+
+function skipOpeningCutscene() {
+  finishOpeningCutscene(false);
+}
+
+function replayCutscene() {
+  toggleMenuOverlay(false);
+  window.scrollTo({ top: 0, behavior: "instant" });
+  runOpeningCutscene(true);
+}
+
+// ============================================================================
+// 5. DARK LIQUID CAUSTIC CANVAS (THRESHOLD HERO BACKGROUND)
 // ============================================================================
 function initCausticCanvas() {
   const canvas = document.getElementById("causticCanvas");
@@ -413,28 +637,26 @@ function initCausticCanvas() {
 
   function frame() {
     t += 0.0045;
-    ctx.fillStyle = "#0C0B0B";
-    ctx.fillRect(0, 0, w, h);
+    ctx.clearRect(0, 0, w, h);
 
-    // Three slow-moving obsidian liquid caustic orbs (vermilion, amber, smoke)
     const orbs = [
       {
         x: w * (0.5 + 0.22 * Math.sin(t * 0.9)),
         y: h * (0.44 + 0.14 * Math.cos(t * 0.7)),
         r: Math.max(w, h) * 0.42,
-        color: "rgba(217, 78, 40, 0.14)"
+        color: "rgba(217, 78, 40, 0.15)"
       },
       {
         x: w * (0.48 + 0.26 * Math.cos(t * 0.65)),
         y: h * (0.55 + 0.16 * Math.sin(t * 0.8)),
         r: Math.max(w, h) * 0.38,
-        color: "rgba(212, 155, 75, 0.11)"
+        color: "rgba(212, 155, 75, 0.12)"
       },
       {
         x: w * (0.52 + 0.18 * Math.sin(t * 1.1 + 2)),
         y: h * (0.36 + 0.12 * Math.cos(t * 0.95 + 1)),
         r: Math.max(w, h) * 0.3,
-        color: "rgba(244, 240, 232, 0.04)"
+        color: "rgba(230, 164, 180, 0.06)"
       }
     ];
 
@@ -452,7 +674,7 @@ function initCausticCanvas() {
 }
 
 // ============================================================================
-// 5. CUSTOM MAGNETIC CURSOR & 3D KEYHOLDER CARD TILT
+// 6. CUSTOM MAGNETIC CURSOR & 3D KEYHOLDER CARD TILT
 // ============================================================================
 function initCursorAndPhysics() {
   const cursor = document.getElementById("customCursor");
@@ -513,7 +735,7 @@ function initCursorAndPhysics() {
 }
 
 // ============================================================================
-// 6. SCROLL CHOREOGRAPHY (THRESHOLD DOCKING + REVEALS + RITUAL OBSERVER)
+// 7. SCROLL CHOREOGRAPHY (THRESHOLD DOCKING + REVEALS)
 // ============================================================================
 function initScrollChoreography() {
   const header = document.getElementById("siteHeader");
@@ -523,10 +745,8 @@ function initScrollChoreography() {
     const y = window.scrollY;
     const vh = window.innerHeight || 800;
 
-    // Dock wordmark into sticky header once past threshold
     header.classList.toggle("scrolled", y > vh * 0.55);
 
-    // Subtle scale/fade of centerpiece logo as user scrolls away from 100dvh threshold
     if (emblem && y < vh) {
       const ratio = Math.min(1, y / (vh * 0.85));
       emblem.style.transform = `translateY(${ratio * -36}px) scale(${1 - ratio * 0.18})`;
@@ -537,7 +757,6 @@ function initScrollChoreography() {
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Masked text line reveals
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -554,7 +773,7 @@ function initScrollChoreography() {
 }
 
 // ============================================================================
-// 7. SECTION 2: THE POUR RITUAL RENDERER & INTERSECTION SYNC
+// 8. SECTION 2: THE POUR RITUAL RENDERER & COLOR-MATCHED LIGHTING SYNC
 // ============================================================================
 function renderPourRitual() {
   const col = document.getElementById("ritualStepsCol");
@@ -565,7 +784,10 @@ function renderPourRitual() {
         data-ritual-idx="${idx}"
         onclick="activateRitualDrink(${idx})"
       >
-        <span class="mono-xs accent-amber">${escapeHtml(drink.index)} &mdash; SIGNATURE HOUSE RITUAL</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <span class="mono-xs" style="color:${drink.gaugeColor};">${escapeHtml(drink.index)} &mdash; SIGNATURE HOUSE RITUAL</span>
+          <span class="mono-xs muted">${escapeHtml(drink.glowLabel)}</span>
+        </div>
         <h3>${escapeHtml(drink.name)}</h3>
         <p class="ritual-sensory-copy">${escapeHtml(drink.story)}</p>
 
@@ -595,7 +817,6 @@ function renderPourRitual() {
     `
   ).join("");
 
-  // Sync sticky left showcase as user scrolls through right narrative cards
   const ritualObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -619,14 +840,22 @@ function activateRitualDrink(idx) {
 
   document.querySelectorAll(".ritual-step").forEach((el, i) => {
     el.classList.toggle("active", i === idx);
+    el.style.borderColor = i === idx ? drink.gaugeColor : "";
   });
 
   document.getElementById("ritualBatchTag").textContent = drink.batch;
   document.getElementById("ritualIndexTag").textContent = drink.index;
-  document.getElementById("ritualAmbientGlow").style.background = drink.glow;
+
+  const glowEl = document.getElementById("ritualAmbientGlow");
+  glowEl.style.background = drink.glow;
+
+  const frameEl = document.getElementById("ritualPhotoFrame");
+  if (frameEl) {
+    frameEl.classList.toggle("paper-matte", Boolean(drink.paperArt));
+  }
 
   const imgEl = document.getElementById("ritualStageImg");
-  if (imgEl.src !== drink.image) {
+  if (imgEl.getAttribute("src") !== drink.image) {
     imgEl.src = drink.image;
     imgEl.alt = drink.name;
   }
@@ -649,7 +878,7 @@ function activateRitualDrink(idx) {
 }
 
 // ============================================================================
-// 8. SECTION 3: THE SPIRITS VAULT (ANTI-GRID & QUICK-VIEW)
+// 9. SECTION 3: THE SPIRITS VAULT (ANTI-GRID & COLOR-MATCHED QUICK-VIEW)
 // ============================================================================
 function setVaultCategory(cat) {
   state.activeCategory = cat;
@@ -677,11 +906,22 @@ function renderVaultGrid() {
   grid.innerHTML = list
     .map((p) => {
       const wideClass = p.wide && state.activeCategory === "all" ? "featured-wide" : "";
+      const primaryMeta = window.getAssetMeta(p.image);
+      const hoverMeta = window.getAssetMeta(p.hoverImage);
+      const primaryClass = primaryMeta.paperArt ? "paper-art-img" : "";
+      const hoverClass = hoverMeta.paperArt ? "paper-art-img" : "";
+      const matteClass = primaryMeta.paperArt ? "paper-matte" : "";
+
       return `
         <article class="vault-card ${wideClass}">
-          <div class="vault-card-media" onclick="openQuickView('${p.id}')" data-cursor="POUR">
-            <img class="primary-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />
-            <img class="hover-img" src="${escapeHtml(p.hoverImage)}" alt="${escapeHtml(p.name)} pour view" loading="lazy" />
+          <div
+            class="vault-card-media film-photo-frame ${matteClass}"
+            style="--card-glow: ${primaryMeta.glowRgba};"
+            onclick="openQuickView('${p.id}')"
+            data-cursor="POUR"
+          >
+            <img class="primary-img ${primaryClass}" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+            <img class="hover-img ${hoverClass}" src="${escapeHtml(p.hoverImage)}" alt="${escapeHtml(p.name)} pour view" loading="lazy" />
 
             <div class="vault-media-badges">
               ${p.badge ? `<span class="cut-badge mono-xs">${escapeHtml(p.badge)}</span>` : `<span></span>`}
@@ -716,22 +956,28 @@ function openQuickView(productId) {
   const p = VAULT_PRODUCTS.find((item) => item.id === productId);
   if (!p) return;
 
+  const meta = window.getAssetMeta(p.image);
+  const glowEl = document.getElementById("qvAmbientGlow");
+  if (glowEl) {
+    glowEl.style.background = `radial-gradient(circle at 26% 45%, ${meta.glowRgba}, transparent 62%)`;
+  }
+
   const content = document.getElementById("quickViewContent");
   content.innerHTML = `
-    <div class="qv-photo">
+    <div class="qv-photo film-photo-frame ${meta.paperArt ? "paper-matte" : ""}">
       <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />
     </div>
     <div class="qv-details">
-      <span class="mono-xs accent-amber">${escapeHtml(p.category)} &bull; ${escapeHtml(p.abv)} &bull; ${escapeHtml(p.volume)}</span>
+      <span class="mono-xs" style="color:${meta.glowHex};">${escapeHtml(p.category)} &bull; ${escapeHtml(p.abv)} &bull; ${escapeHtml(p.volume)}</span>
       <h3 id="qvTitle">${escapeHtml(p.name)}</h3>
-      <p class="mono-xs muted" style="margin:0 0 1rem;">${escapeHtml(p.tag)}</p>
+      <p class="mono-xs muted" style="margin:0 0 1rem;">${escapeHtml(p.tag)} &mdash; LIGHTING: ${escapeHtml(meta.label.toUpperCase())}</p>
       <p style="font-size:0.94rem; color:rgba(244,240,232,0.85); margin:0 0 1.25rem;">${escapeHtml(p.ritual)}</p>
 
       <div class="flavor-gauges" style="margin-bottom:1.35rem;">
-        <div class="gauge-row"><span class="mono-xs">SMOKY</span><div class="gauge-track"><div class="gauge-fill" style="width:${p.gauges.smoky}%;"></div></div><span class="mono-xs muted">${p.gauges.smoky}</span></div>
-        <div class="gauge-row"><span class="mono-xs">BITTER</span><div class="gauge-track"><div class="gauge-fill" style="width:${p.gauges.bitter}%;"></div></div><span class="mono-xs muted">${p.gauges.bitter}</span></div>
-        <div class="gauge-row"><span class="mono-xs">CITRUS</span><div class="gauge-track"><div class="gauge-fill" style="width:${p.gauges.citrus}%;"></div></div><span class="mono-xs muted">${p.gauges.citrus}</span></div>
-        <div class="gauge-row"><span class="mono-xs">BOTANICAL</span><div class="gauge-track"><div class="gauge-fill" style="width:${p.gauges.botanical}%;"></div></div><span class="mono-xs muted">${p.gauges.botanical}</span></div>
+        <div class="gauge-row"><span class="mono-xs">SMOKY</span><div class="gauge-track"><div class="gauge-fill" style="width:${p.gauges.smoky}%; background:${meta.glowHex};"></div></div><span class="mono-xs muted">${p.gauges.smoky}</span></div>
+        <div class="gauge-row"><span class="mono-xs">BITTER</span><div class="gauge-track"><div class="gauge-fill" style="width:${p.gauges.bitter}%; background:${meta.glowHex};"></div></div><span class="mono-xs muted">${p.gauges.bitter}</span></div>
+        <div class="gauge-row"><span class="mono-xs">CITRUS</span><div class="gauge-track"><div class="gauge-fill" style="width:${p.gauges.citrus}%; background:${meta.glowHex};"></div></div><span class="mono-xs muted">${p.gauges.citrus}</span></div>
+        <div class="gauge-row"><span class="mono-xs">BOTANICAL</span><div class="gauge-track"><div class="gauge-fill" style="width:${p.gauges.botanical}%; background:${meta.glowHex};"></div></div><span class="mono-xs muted">${p.gauges.botanical}</span></div>
       </div>
 
       <p class="mono-xs muted" style="margin:0 0 1.4rem;">SONIC PAIRING: ${escapeHtml(p.music)}</p>
@@ -755,13 +1001,16 @@ function closeQuickView() {
 }
 
 // ============================================================================
-// 9. SECTION 6: SLIDE-OVER "BAR TAB" LEDGER CART
+// 10. SECTION 6: SLIDE-OVER "BAR TAB" LEDGER CART (COMPACT 64x80 THUMBS)
 // ============================================================================
+function resolveProductById(productId) {
+  if (productId === CRYSTAL_ICE_ITEM.id) return CRYSTAL_ICE_ITEM;
+  if (productId === CELLAR_FLIGHT_ITEM.id) return CELLAR_FLIGHT_ITEM;
+  return VAULT_PRODUCTS.find((p) => p.id === productId);
+}
+
 function addToBarTab(productId) {
-  const prod =
-    productId === CRYSTAL_ICE_ITEM.id
-      ? CRYSTAL_ICE_ITEM
-      : VAULT_PRODUCTS.find((p) => p.id === productId);
+  const prod = resolveProductById(productId);
   if (!prod) return;
 
   const existing = state.cart.find((c) => c.id === prod.id);
@@ -773,12 +1022,12 @@ function addToBarTab(productId) {
       name: prod.name,
       tag: prod.tag,
       price: prod.price,
-      image: prod.image,
+      image: prod.thumb || prod.image,
       qty: 1
     });
   }
 
-  localStorage.setItem("rouge_flagship_tab", JSON.stringify(state.cart));
+  localStorage.setItem("rouge_flagship_tab_v2", JSON.stringify(state.cart));
   renderBarTab();
   toggleBarTab(true);
   showToast(`Added ${prod.name} ($${prod.price}) to your Bar Tab.`);
@@ -788,6 +1037,10 @@ function addCrystalIceUpsell() {
   addToBarTab(CRYSTAL_ICE_ITEM.id);
 }
 
+function addCellarFlightToTab() {
+  addToBarTab(CELLAR_FLIGHT_ITEM.id);
+}
+
 function updateTabQty(itemId, delta) {
   const idx = state.cart.findIndex((c) => c.id === itemId);
   if (idx === -1) return;
@@ -795,7 +1048,7 @@ function updateTabQty(itemId, delta) {
   if (next <= 0) state.cart.splice(idx, 1);
   else state.cart[idx].qty = next;
 
-  localStorage.setItem("rouge_flagship_tab", JSON.stringify(state.cart));
+  localStorage.setItem("rouge_flagship_tab_v2", JSON.stringify(state.cart));
   renderBarTab();
 }
 
@@ -839,7 +1092,6 @@ function renderBarTab() {
     progressText.style.color = "";
   }
 
-  // Hide crystal ice upsell if already added
   const hasIce = state.cart.some((i) => i.id === CRYSTAL_ICE_ITEM.id);
   upsellBox.classList.toggle("hidden", hasIce);
 
@@ -849,10 +1101,13 @@ function renderBarTab() {
   }
 
   listEl.innerHTML = state.cart
-    .map(
-      (item) => `
+    .map((item) => {
+      const meta = window.getAssetMeta(item.image);
+      return `
       <div class="tab-line-item">
-        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" />
+        <div class="tab-thumb-wrap ${meta.paperArt ? "tab-thumb-paper" : ""}">
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" width="64" height="80" />
+        </div>
         <div class="tab-item-info">
           <div class="tab-item-top">
             <strong>${escapeHtml(item.name)}</strong>
@@ -866,8 +1121,8 @@ function renderBarTab() {
           </div>
         </div>
       </div>
-    `
-    )
+    `;
+    })
     .join("");
 }
 
@@ -893,14 +1148,14 @@ function handleTabCheckout(event) {
     state.fulfillment === "pickup" ? "chilled at your ROUGE Manila table tonight" : "dispatched via 60-min chilled courier";
 
   state.cart = [];
-  localStorage.removeItem("rouge_flagship_tab");
+  localStorage.removeItem("rouge_flagship_tab_v2");
   renderBarTab();
   toggleBarTab(false);
   showToast(`Bar Tab ${refCode} settled — ${modeText}.`);
 }
 
 // ============================================================================
-// 10. SECTION 5: VELVET ROPE TABLE BOOKING, GUESTLIST & LOCKER MODALS
+// 11. SECTION 5: VELVET ROPE TABLE BOOKING, GUESTLIST & LOCKER MODALS
 // ============================================================================
 function selectBookingChip(group, btnEl) {
   const parent = btnEl.parentElement;
@@ -940,16 +1195,22 @@ function handleTableReservation(event) {
   const name = document.getElementById("bookingName").value.trim();
   const code = "ROUGE-VIP-" + Math.random().toString(36).slice(2, 6).toUpperCase();
 
-  // If user pre-selected bottles, queue them into the Bar Tab set to table pickup
   if (state.booking.bottles.length > 0) {
     setFulfillmentMode("pickup");
     state.booking.bottles.forEach((id) => {
       const prod = VAULT_PRODUCTS.find((p) => p.id === id);
       if (prod && !state.cart.some((c) => c.id === prod.id)) {
-        state.cart.push({ id: prod.id, name: prod.name, tag: prod.tag, price: prod.price, image: prod.image, qty: 1 });
+        state.cart.push({
+          id: prod.id,
+          name: prod.name,
+          tag: prod.tag,
+          price: prod.price,
+          image: prod.thumb || prod.image,
+          qty: 1
+        });
       }
     });
-    localStorage.setItem("rouge_flagship_tab", JSON.stringify(state.cart));
+    localStorage.setItem("rouge_flagship_tab_v2", JSON.stringify(state.cart));
     renderBarTab();
   }
 
@@ -961,7 +1222,8 @@ function openGuestlistModal(eventTitle) {
   state.conciergeContext = eventTitle;
   document.getElementById("conciergeEyebrow").textContent = "GUESTLIST // NO-CAMERA FLOOR";
   document.getElementById("conciergeTitle").textContent = eventTitle;
-  document.getElementById("conciergeDesc").textContent = "Guestlist closes at 23:30 sharp. Entry remains subject to room capacity and 21+ verification at the velvet rope.";
+  document.getElementById("conciergeDesc").textContent =
+    "Guestlist closes at 23:30 sharp. Entry remains subject to room capacity and 21+ verification at the velvet rope.";
   document.getElementById("conciergeSubmitBtn").textContent = "CONFIRM GUESTLIST SPOT";
   document.getElementById("conciergeModal").classList.remove("hidden");
 }
@@ -970,8 +1232,19 @@ function openLockerModal() {
   state.conciergeContext = "Keyholder Private Locker Application";
   document.getElementById("conciergeEyebrow").textContent = "KEYHOLDER // CHARRED OAK CELLAR";
   document.getElementById("conciergeTitle").textContent = "Apply for a Private Bottle Locker";
-  document.getElementById("conciergeDesc").textContent = "Only 60 lockers exist in the Manila vault. Our concierge reviews applications weekly.";
+  document.getElementById("conciergeDesc").textContent =
+    "Only 60 lockers exist in the Manila vault. Our concierge reviews applications weekly.";
   document.getElementById("conciergeSubmitBtn").textContent = "SUBMIT LOCKER APPLICATION";
+  document.getElementById("conciergeModal").classList.remove("hidden");
+}
+
+function openCellarTastingModal() {
+  state.conciergeContext = "Private Cellar Tasting Table";
+  document.getElementById("conciergeEyebrow").textContent = "PRIVATE CELLAR // SOMMELIER INVITATION";
+  document.getElementById("conciergeTitle").textContent = "Request Private Cellar Tasting";
+  document.getElementById("conciergeDesc").textContent =
+    "Seated 3-pour candlelight tasting inside the charred oak cellar (Thu–Sun, 21:00 or 23:00 seating).";
+  document.getElementById("conciergeSubmitBtn").textContent = "REQUEST CELLAR SEATING";
   document.getElementById("conciergeModal").classList.remove("hidden");
 }
 
@@ -995,7 +1268,7 @@ function handleNewsletterSubmit(event) {
 }
 
 // ============================================================================
-// 11. THRESHOLD 21+ PILL, MENU OVERLAY & OPTIONAL 118 BPM VINYL AMBIENCE
+// 12. THRESHOLD 21+ PILL, MENU OVERLAY & OPTIONAL 118 BPM VINYL AMBIENCE
 // ============================================================================
 function toggleAgePill() {
   state.ageVerified = !state.ageVerified;
@@ -1061,7 +1334,7 @@ function toggleAmbientVinyl() {
 }
 
 // ============================================================================
-// 12. UTILITIES & BOOTSTRAP
+// 13. UTILITIES & BOOTSTRAP
 // ============================================================================
 function showToast(message) {
   const stack = document.getElementById("toastStack");
@@ -1082,6 +1355,8 @@ function escapeHtml(str) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  initLogoOverride();
+  runOpeningCutscene(false);
   initCausticCanvas();
   renderPourRitual();
   renderVaultGrid();
@@ -1091,6 +1366,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (cutsceneActive) skipOpeningCutscene();
       toggleBarTab(false);
       toggleMenuOverlay(false);
       closeQuickView();

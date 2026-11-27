@@ -2,20 +2,17 @@
 
 Flagship web experience for **ROUGE**, an after-hours vinyl listening bar, underground nightclub, and craft cocktail & rare spirits vault at **42 Crimson Alley, Legazpi Village, Makati, Manila**.
 
-## Architecture & Sections
+## Local Asset Integration & Architecture
 
-1. **The Threshold (`100dvh`)** — Full-viewport obsidian canvas (`#0C0B0B`) with real-time liquid-caustic `<canvas>` motion, sculptural SVG wordmark emblem, expanding architectural hairline, immediate brand description, integrated 21+ VIP bouncer pill, dual CTAs (`ENTER & SHOP SPIRITS` / `BOOK A TABLE`), and sticky header docking on scroll.
-2. **The Pour Ritual** — Sticky split-screen sensory storytelling pairing rim-lit studio photography, dynamic ambient radial glow, batch telemetry, and hairline flavor-profile gauges (`SMOKY`, `BITTER`, `CITRUS`, `BOTANICAL`) across 3 signature house drinks.
-3. **The Spirits & Bottled Cocktail Vault** — 18 curated SKUs across `ALL [18]`, `BOTTLED COCKTAILS [06]`, `RARE SPIRITS [05]`, `CLUB PACKS [04]`, and `ZERO-PROOF [03]`, with `DELIVERY` / `PICK UP AT CLUB` fulfillment toggle, anti-grid 2-col wide "Bartender's Cut" feature cards, image crossfade on hover, and obsidian Quick-View tasting modal.
-4. **The Club & Tonight's Pulse** — Edge-to-edge kinetic marquee ticker (`NO FLASH • GOOD ICE • LATE HOURS`), asymmetric B&W flash nightlife gallery, live programming cards, guestlist modal, and direct table booking links.
-5. **The Velvet Rope** — Interactive Table & Bottle Pre-Order selector (night, party size, zone, pre-chilled bottles) paired with a 3D tilt-on-hover metallic **Keyholder Membership** card and locker application flow.
-6. **Slide-Over "Bar Tab" Drawer** — Upscale receipt ledger with monospace line items, quantity steppers, `$120` free delivery + thermal ice-pack progress meter, `$12` Hand-Carved Crystal Ice Cubes upsell, and `LOCAL 60-MIN DELIVERY` vs `CHILLED AT MY TABLE TONIGHT` toggle.
-7. **Architectural Footer** — 4-column index, single-line `GET SECRET DROPS →` newsletter form, `PLEASE DRINK RESPONSIBLY • 21+ ONLY`, and full-bleed `ROUGE` display wordmark.
+- **Normalized Asset Hygiene (`Image_Websites_Assets/`)**: All 16 local images are slugged into clean kebab-case filenames (`quadro-whisky.jpg`, `pink-champagne.jpg`, `cosmopolitan.jpg`, `club-crowd-energy.jpg`, `wine-watercolor.jpg`, `rouge-bar-interior.jpg`, `vinyl-gold-disc.jpg`, `holographic-cd-case.jpg`, etc.) and mapped in a single centralized registry at [`src/assetsMap.js`](src/assetsMap.js) with descriptive keys (`HERO_BG`, `CUTSCENE_1..4`, `DRINK_1..8`, `CLUB_1..5`, `WINE_WATERCOLOR`, `THUMB_GIN`, `THUMB_MARTINI`) and a modular `LOGO_IMG_SRC` override hook.
+- **Low-Res Protection & 35mm Film Masking**: No image is stretched sharp across `100vw`. Cards use crisp `4:5` portrait and `16:10` editorial frames (`object-fit: cover`), subtle `3.5%–4%` SVG fractal-noise film grain, and `inset 0 0 60px rgba(12,11,11,0.75)` inner dark vignettes. Lightweight JPEGs (`gin-bottle-thumb.jpg`, `cheetah-martini-thumb.jpg`) are restricted to compact `64×80px` Bar Tab thumbnails and heavily blurred (`filter: blur(48px) saturate(1.4)`) ambient washes.
+- **Color-Matched Ambient Lighting**: Pour Ritual and the Product Quick-View modal dynamically shift their radial backlight per drink (`quadro-whisky.jpg` → `#D49B4B` Warm Aged Amber, `cosmopolitan.jpg` → `#D94E28` Vermilion Cranberry, `pink-champagne.jpg` → `#E6A4B4` Champagne Rose Gold).
+- **Warm Alabaster (`#F4F0E8`) Editorial Tasting Menu Card**: Renders `wine-watercolor.jpg` with `mix-blend-mode: multiply` on `#F4F0E8` archival paper for a Sol Reader-style mid-page contrast break with zero visible white edges.
+- **4-Act Opening Cutscene → Logo-First Threshold**: Eagerly preloads all 4 Act III flash-cut frames (`120ms/frame`) during Act I, transitions through Act II manifesto typography and Act III strobe cuts (`pink-champagne.jpg`, `club-crowd-energy.jpg` high-contrast B&W zoom, `quadro-whisky.jpg`, `cosmopolitan.jpg`), and dissolves smoothly into the Act IV `ROUGE` SVG emblem + description Threshold (skippable via `SKIP INTRO` / `Escape` and replayable from the menu).
 
 ## Tech Stack
 
-- Vanilla HTML5, CSS3 (custom properties, `overflow-x: clip`, frosted smoked-glass surfaces, 3% film-grain overlay, custom magnetic cursor), and ES6+ JavaScript.
-- Zero build dependencies — serve `index.html` from any static server or open locally.
+- Vanilla HTML5, CSS3, ES6+ JavaScript, and 100% local image assets (`zero external image dependencies`).
 
 ## Local Preview
 

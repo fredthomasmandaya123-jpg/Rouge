@@ -20,6 +20,64 @@
   <!-- 3% Animated Film-Grain Noise Overlay -->
   <div class="film-grain" aria-hidden="true"></div>
 
+  <!-- ========================================================================
+       4-ACT CINEMATIC OPENING CUTSCENE (PRELOAD -> MANIFESTO -> 120MS FLASH -> THRESHOLD)
+       ======================================================================== -->
+  <div id="openingCutscene" class="cutscene-overlay" aria-label="ROUGE Manila Opening Sequence">
+    <!-- Heavily blurred lightweight JPEG ambient wash (filter: blur(48px) saturate(1.4)) -->
+    <div class="cutscene-ambient-blur" aria-hidden="true">
+      <img src="./Image_Websites_Assets/gin-bottle-thumb.jpg" alt="" loading="eager" />
+    </div>
+    <div id="cutsceneFlashGlow" class="cutscene-flash-glow" aria-hidden="true"></div>
+
+    <div class="cutscene-topbar">
+      <span id="cutsceneActTag" class="mono-xs muted">ACT I // CALIBRATING VAULT</span>
+      <span class="mono-xs muted">14°33'N 121°01'E &bull; MANILA</span>
+    </div>
+
+    <!-- ACT I: Obsidian Pulse + Preload Bar -->
+    <div id="cutsceneAct1" class="cutscene-act active">
+      <svg class="cutscene-monogram" width="44" height="44" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" stroke="#F4F0E8" stroke-width="1.2" />
+        <path d="M10 23V9H17.5C20.5 9 22 10.6 22 13.2C22 15.6 20.4 17 17.8 17.3L22.5 23M10 17.2H17.4" stroke="#F4F0E8" stroke-width="1.4" />
+        <circle cx="25" cy="7" r="2.2" fill="#D94E28" />
+      </svg>
+      <div class="cutscene-progress-track">
+        <div id="cutsceneProgressFill" class="cutscene-progress-fill"></div>
+      </div>
+      <span class="mono-xs muted">LOADING CELLAR REELS &bull; 35MM FILM GRAIN</span>
+    </div>
+
+    <!-- ACT II: Editorial Type Manifesto -->
+    <div id="cutsceneAct2" class="cutscene-act">
+      <span class="absinthe-tag mono-xs">TONIGHT // 22:00 &ndash; 04:00</span>
+      <div id="cutsceneManifestoWord" class="cutscene-manifesto-word">AFTER HOURS.</div>
+    </div>
+
+    <!-- ACT III: Rapid 120ms/frame Nightlife Flash-Cut Sequence (Eager Preloaded, Constrained 4:5 Frame) -->
+    <div id="cutsceneAct3" class="cutscene-act">
+      <div class="cutscene-frame film-photo-frame">
+        <div class="cutscene-slide cutscene-slide-paper">
+          <img src="./Image_Websites_Assets/pink-champagne.jpg" alt="Rose gold champagne pour" loading="eager" decoding="sync" />
+        </div>
+        <div class="cutscene-slide cutscene-slide-bw">
+          <img src="./Image_Websites_Assets/club-crowd-energy.jpg" alt="Raw free-form nightlife energy" loading="eager" decoding="sync" />
+        </div>
+        <div class="cutscene-slide">
+          <img src="./Image_Websites_Assets/quadro-whisky.jpg" alt="Rare spirits whisky silhouette" loading="eager" decoding="sync" />
+        </div>
+        <div class="cutscene-slide">
+          <img src="./Image_Websites_Assets/cosmopolitan.jpg" alt="Signature crimson cosmopolitan" loading="eager" decoding="sync" />
+        </div>
+      </div>
+      <span id="cutsceneFlashCaption" class="mono-xs cutscene-caption">01 // GLAMOUR &amp; GLASSWARE</span>
+    </div>
+
+    <button type="button" id="skipCutsceneBtn" class="cutscene-skip-btn mono-xs" onclick="skipOpeningCutscene()">
+      SKIP INTRO &rarr;
+    </button>
+  </div>
+
   <!-- Custom Desktop Magnetic Cursor -->
   <div id="customCursor" class="custom-cursor" aria-hidden="true">
     <span id="cursorLabel" class="cursor-label"></span>
@@ -84,15 +142,19 @@
         <a href="#threshold" onclick="toggleMenuOverlay(false)" data-cursor="ENTER"><span>01</span> The Threshold</a>
         <a href="#pour-ritual" onclick="toggleMenuOverlay(false)" data-cursor="POUR"><span>02</span> The Pour Ritual</a>
         <a href="#vault" onclick="toggleMenuOverlay(false)" data-cursor="SHOP"><span>03</span> The Spirits Vault</a>
-        <a href="#pulse" onclick="toggleMenuOverlay(false)" data-cursor="PULSE"><span>04</span> Tonight's Pulse</a>
-        <a href="#velvet-rope" onclick="toggleMenuOverlay(false)" data-cursor="VIP"><span>05</span> The Velvet Rope</a>
+        <a href="#cellar-invitation" onclick="toggleMenuOverlay(false)" data-cursor="TASTE"><span>04</span> Cellar Tasting</a>
+        <a href="#pulse" onclick="toggleMenuOverlay(false)" data-cursor="PULSE"><span>05</span> Tonight's Pulse</a>
+        <a href="#velvet-rope" onclick="toggleMenuOverlay(false)" data-cursor="VIP"><span>06</span> The Velvet Rope</a>
       </nav>
 
       <div class="menu-overlay-footer">
-        <div>
+        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
           <span class="mono-xs muted">ROOM SOUND</span>
           <button type="button" id="ambientSoundBtn" class="sound-toggle-btn" onclick="toggleAmbientVinyl()">
             <span id="ambientSoundStatus">OFF &mdash; PLAY 118 BPM VINYL LOOP</span>
+          </button>
+          <button type="button" class="sound-toggle-btn" onclick="replayCutscene()">
+            REPLAY 4-ACT INTRO
           </button>
         </div>
         <div class="mono-xs muted">42 CRIMSON ALLEY, MAKATI &bull; MANILA &bull; 22:00 &ndash; 04:00</div>
@@ -104,6 +166,10 @@
        SECTION 1: THE THRESHOLD (100dvh — LOGO + IMMEDIATE DESCRIPTION FIRST)
        ======================================================================== -->
   <section id="threshold" class="threshold-hero">
+    <!-- Heavily blurred ambient bar wash (never stretched sharp across 100vw) -->
+    <div class="threshold-ambient-blur" aria-hidden="true">
+      <img src="./Image_Websites_Assets/rouge-bar-interior.jpg" alt="" loading="eager" />
+    </div>
     <!-- Subtle Dark Liquid Caustic / Smoke Canvas -->
     <canvas id="causticCanvas" class="caustic-canvas" aria-hidden="true"></canvas>
     <div class="threshold-vignette" aria-hidden="true"></div>
@@ -124,9 +190,10 @@
         </button>
       </div>
 
-      <!-- Sculptural High-Contrast SVG Wordmark Emblem -->
+      <!-- Sculptural High-Contrast SVG Wordmark Emblem (+ modular LOGO_IMG_SRC override slot) -->
       <div class="hero-emblem-wrap reveal-seq-2" id="heroEmblem">
-        <svg class="hero-wordmark-svg" viewBox="0 0 920 190" role="img" aria-label="ROUGE">
+        <img id="heroLogoImg" class="hero-logo-img hidden" alt="ROUGE Manila" />
+        <svg id="heroWordmarkSvg" class="hero-wordmark-svg" viewBox="0 0 920 190" role="img" aria-label="ROUGE">
           <defs>
             <linearGradient id="alabasterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#F4F0E8" />
@@ -209,10 +276,10 @@
               <span id="ritualIndexTag" class="mono-xs muted">01 / 03</span>
             </div>
 
-            <div class="ritual-photo-frame" data-cursor="POUR">
+            <div id="ritualPhotoFrame" class="ritual-photo-frame film-photo-frame" data-cursor="POUR">
               <img
                 id="ritualStageImg"
-                src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=85"
+                src="./Image_Websites_Assets/quadro-whisky.jpg"
                 alt="Smoked Hinoki Old Fashioned"
               />
             </div>
@@ -314,6 +381,78 @@
   </section>
 
   <!-- ========================================================================
+       SOL READER CONTRAST BREAK: WARM ALABASTER EDITORIAL TASTING MENU & CELLAR INVITATION
+       Uses wine-watercolor.jpg with mix-blend-mode: multiply on #F4F0E8 paper
+       ======================================================================== -->
+  <section id="cellar-invitation" class="section alabaster-section">
+    <div class="container">
+      <div class="alabaster-card">
+        <div class="alabaster-art-col">
+          <div class="alabaster-art-meta mono-xs">
+            <span>CELLAR ARCHIVE // PLATE 04</span>
+            <span>MANILA VAULT</span>
+          </div>
+          <div class="alabaster-watercolor-stage">
+            <img
+              src="./Image_Websites_Assets/wine-watercolor.jpg"
+              alt="Watercolor illustration of white wine bottle and glass"
+              class="wine-watercolor-multiply"
+              loading="lazy"
+            />
+          </div>
+          <div class="alabaster-art-caption mono-xs">
+            <span>DOMAINE ROUGE &bull; VINTAGE 2022</span>
+            <span>CHILLED TO 10°C</span>
+          </div>
+        </div>
+
+        <div class="alabaster-copy-col">
+          <span class="mono-xs alabaster-kicker">PRIVATE CELLAR INVITATION // LIMITED SEATING</span>
+          <h2 class="alabaster-title">
+            The Sommelier&rsquo;s<br /><span class="serif-italic">Tasting Menu.</span>
+          </h2>
+          <p class="alabaster-lead">
+            Step behind the velvet curtain before midnight for a candlelight three-pour study of our house-aged bottles, Premier Cru rosé, and unfiltered single-vineyard cellar whites.
+          </p>
+
+          <div class="alabaster-menu-list">
+            <div class="alabaster-course">
+              <div>
+                <span class="mono-xs alabaster-muted">POUR 01 &mdash; CELLAR WHITE</span>
+                <strong>Domaine Rouge Unfiltered White Reserve</strong>
+              </div>
+              <span class="mono-xs">13.0% ABV &bull; 120ML</span>
+            </div>
+            <div class="alabaster-course">
+              <div>
+                <span class="mono-xs alabaster-muted">POUR 02 &mdash; HOUSE-AGED SPIRIT</span>
+                <strong>Smoked Hinoki Cypress Old Fashioned</strong>
+              </div>
+              <span class="mono-xs">28.5% ABV &bull; 65ML</span>
+            </div>
+            <div class="alabaster-course">
+              <div>
+                <span class="mono-xs alabaster-muted">POUR 03 &mdash; MIDNIGHT FINALE</span>
+                <strong>Rose Gold Premier Cru Champagne Spritz</strong>
+              </div>
+              <span class="mono-xs">14.5% ABV &bull; 110ML</span>
+            </div>
+          </div>
+
+          <div class="alabaster-actions">
+            <button type="button" class="btn-magnetic btn-obsidian" onclick="openCellarTastingModal()" data-cursor="TASTE">
+              REQUEST CELLAR SEATING
+            </button>
+            <button type="button" class="btn-magnetic btn-alabaster-outline" onclick="addCellarFlightToTab()" data-cursor="ADD +">
+              ADD CELLAR FLIGHT &mdash; $110
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
        SECTION 4: THE CLUB & TONIGHT'S PULSE (HEAR THE YOUTH CULTURE BLOCK)
        ======================================================================== -->
   <section id="pulse" class="section pulse-section">
@@ -341,13 +480,13 @@
       <!-- Asymmetric Editorial Grid: Flash-Lit B&W Nightlife Photos + Event Cards -->
       <div class="pulse-asymmetric-grid">
         <!-- Left Tall Flash Nightlife Photo -->
-        <figure class="pulse-photo pulse-photo-tall parallax-card" data-cursor="PULSE">
+        <figure class="pulse-photo pulse-photo-tall film-photo-frame parallax-card" data-cursor="PULSE">
           <img
-            src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=85"
-            alt="Underground club crowd under low tungsten light"
+            src="./Image_Websites_Assets/club-crowd-energy.jpg"
+            alt="Underground club crowd celebrating around a champagne tower"
             loading="lazy"
           />
-          <figcaption class="mono-xs">MAIN FLOOR // 01:40 AM &mdash; ANALOG SYSTEM</figcaption>
+          <figcaption class="mono-xs">MAIN FLOOR // 01:40 AM &mdash; RAW ENERGY</figcaption>
         </figure>
 
         <!-- Center Event Column -->
@@ -397,21 +536,21 @@
 
         <!-- Right Stacked Nightlife Shots -->
         <div class="pulse-right-media">
-          <figure class="pulse-photo parallax-card" data-cursor="VINYL">
+          <figure class="pulse-photo film-photo-frame parallax-card" data-cursor="VINYL">
             <img
-              src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=85"
-              alt="DJ booth turntable needle in dark club"
+              src="./Image_Websites_Assets/vinyl-gold-disc.jpg"
+              alt="Glowing gold and crimson vinyl record in dark booth"
               loading="lazy"
             />
-            <figcaption class="mono-xs">BOOTH // ROTARY MIXER</figcaption>
+            <figcaption class="mono-xs">BOOTH // ROTARY VINYL</figcaption>
           </figure>
-          <figure class="pulse-photo parallax-card" data-cursor="POUR">
+          <figure class="pulse-photo film-photo-frame parallax-card" data-cursor="POUR">
             <img
-              src="https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&fit=crop&w=900&q=85"
-              alt="Crystal cocktail glassware glowing on obsidian bar"
+              src="./Image_Websites_Assets/rouge-bar-interior.jpg"
+              alt="Dimly-lit obsidian cocktail bar interior at ROUGE Manila"
               loading="lazy"
             />
-            <figcaption class="mono-xs">BAR // CLARIFIED NEGRONI</figcaption>
+            <figcaption class="mono-xs">BAR // 42 CRIMSON ALLEY</figcaption>
           </figure>
         </div>
       </div>
@@ -477,10 +616,10 @@
                 SMOKED OLD FASHIONED ($48)
               </button>
               <button type="button" class="arch-chip" data-bottle-id="bc-02" onclick="togglePreorderBottle(this)">
-                BLOOD ORANGE NEGRONI ($46)
+                CRIMSON VELVET COSMO ($46)
               </button>
               <button type="button" class="arch-chip" data-bottle-id="rs-01" onclick="togglePreorderBottle(this)">
-                MIZUNARA SINGLE MALT ($145)
+                ROSE GOLD CHAMPAGNE ($145)
               </button>
               <button type="button" class="arch-chip" data-bottle-id="cp-01" onclick="togglePreorderBottle(this)">
                 MIDNIGHT TABLE PACK ($185)
@@ -616,7 +755,8 @@
        ======================================================================== -->
   <div id="quickViewModal" class="arch-modal hidden" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
     <div class="modal-backdrop" onclick="closeQuickView()"></div>
-    <div class="modal-panel smoked-glass">
+    <div class="modal-panel smoked-glass qv-modal-panel">
+      <div id="qvAmbientGlow" class="qv-ambient-glow" aria-hidden="true"></div>
       <button type="button" class="icon-close modal-close-pos" onclick="closeQuickView()" aria-label="Close tasting notes">&times;</button>
       <div id="quickViewContent" class="qv-layout">
         <!-- Populated dynamically -->
@@ -727,6 +867,7 @@
   <!-- Toast Notifications -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
+  <script src="src/assetsMap.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
