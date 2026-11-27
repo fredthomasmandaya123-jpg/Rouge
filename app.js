@@ -1331,26 +1331,15 @@ function openCellarTastingModal() {
 }
 
 function openSignInModal() {
-  const modal = document.getElementById("signInModal");
-  if (modal) modal.classList.remove("hidden");
+  if (typeof window.vrOpenAuth === "function") {
+    window.vrOpenAuth("login");
+  }
 }
 
 function closeSignInModal() {
-  const modal = document.getElementById("signInModal");
-  if (modal) modal.classList.add("hidden");
-}
-
-function handleSignInSubmit(event) {
-  event.preventDefault();
-  const name = document.getElementById("signInName").value.trim();
-  const first = (name.split(/\s+/)[0] || "MEMBER").toUpperCase();
-  const label = document.getElementById("signInBtnLabel");
-  const btn = document.getElementById("openSignInBtn");
-  if (label) label.textContent = first;
-  if (btn) btn.classList.add("signed-in");
-  document.getElementById("signInForm").reset();
-  closeSignInModal();
-  showToast(`Welcome back to ROUGE Cebu, ${name}.`);
+  if (typeof window.vrCloseAuth === "function") {
+    window.vrCloseAuth();
+  }
 }
 
 function closeConciergeModal() {
@@ -1387,7 +1376,9 @@ function toggleAgePill() {
 }
 
 function toggleMenuOverlay(open) {
-  document.getElementById("menuOverlay").classList.toggle("hidden", !open);
+  if (typeof window.vrToggleMenu === "function") {
+    window.vrToggleMenu(open);
+  }
 }
 
 let soundCtx = null;
@@ -1481,3 +1472,228 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+
+// ============================================================================
+// 14. FIXED ARCHITECTURAL MENU DRAWER & VELVET-ROPE KEYHOLDER AUTH MODULE
+//     Pre-wired with Supabase-ready async OAuth/email hooks + Demo VIP Login
+// ============================================================================
+(() => {
+  function initVelvetRopeAuthAndMenu() {
+    const menuOverlay = document.getElementById("vrMenuOverlay");
+    const menuTrigger = document.getElementById("vrMenuTrigger");
+    const menuClose = document.getElementById("vrMenuClose");
+    const menuLinks = document.querySelectorAll(".vr-menu-link");
+
+    const authBackdrop = document.getElementById("vrAuthBackdrop");
+    const authTrigger = document.getElementById("vrAuthTrigger");
+    const menuAuthBtn = document.getElementById("vrMenuAuthBtn");
+    const authClose = document.getElementById("vrAuthClose");
+    const authForm = document.getElementById("vrAuthForm");
+    const authError = document.getElementById("vrAuthError");
+    const authTabs = document.querySelectorAll(".vr-tab");
+    const nameField = document.getElementById("vrNameField");
+    const ageRow = document.getElementById("vrAgeRow");
+    const submitBtn = document.getElementById("vrSubmitBtn");
+    const authTitle = document.getElementById("vrAuthTitle");
+    const passInput = document.getElementById("vrPassword");
+    const togglePass = document.getElementById("vrTogglePass");
+    const demoLoginBtn = document.getElementById("vrDemoLogin");
+    const toastEl = document.getElementById("vrToast");
+
+    if (!menuOverlay || !menuTrigger || !authBackdrop || !authTrigger) return;
+
+    let authMode = "login";
+    let currentUser = safeRead("vr_member", null);
+
+    function vrShowToast(message) {
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add("is-visible");
+      clearTimeout(toastEl._timer);
+      toastEl._timer = setTimeout(() => toastEl.classList.remove("is-visible"), 3200);
+    }
+
+    function setError(msg) {
+      authError.textContent = msg || "";
+      authError.classList.toggle("is-visible", Boolean(msg));
+    }
+
+    function syncBodyLock() {
+      const locked =
+        menuOverlay.classList.contains("is-open") ||
+        authBackdrop.classList.contains("is-open") ||
+        document.body.classList.contains("cutscene-locked");
+      document.body.style.overflow = locked ? "hidden" : "";
+    }
+
+    // --- MENU CONTROLS ---
+    function toggleMenu(open) {
+      menuOverlay.classList.toggle("is-open", open);
+      menuOverlay.setAttribute("aria-hidden", String(!open));
+      menuTrigger.setAttribute("aria-expanded", String(open));
+      menuTrigger.textContent = open ? "CLOSE" : "MENU";
+      syncBodyLock();
+    }
+
+    menuTrigger.addEventListener("click", () => toggleMenu(!menuOverlay.classList.contains("is-open")));
+    menuClose.addEventListener("click", () => toggleMenu(false));
+    menuOverlay.addEventListener("click", (e) => {
+      if (e.target === menuOverlay) toggleMenu(false);
+    });
+    menuLinks.forEach((link) => link.addEventListener("click", () => toggleMenu(false)));
+
+    // --- AUTH MODAL CONTROLS ---
+    function openAuth(mode = "login") {
+      toggleMenu(false);
+      setAuthMode(mode);
+      setError("");
+      authBackdrop.classList.add("is-open");
+      authBackdrop.setAttribute("aria-hidden", "false");
+      syncBodyLock();
+      setTimeout(() => {
+        const emailEl = document.getElementById("vrEmail");
+        if (emailEl) emailEl.focus();
+      }, 80);
+    }
+
+    function closeAuth() {
+      authBackdrop.classList.remove("is-open");
+      authBackdrop.setAttribute("aria-hidden", "true");
+      syncBodyLock();
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      authTabs.forEach((t) => {
+        const active = t.dataset.mode === mode;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      const isSignup = mode === "signup";
+      nameField.style.display = isSignup ? "block" : "none";
+      ageRow.style.display = isSignup ? "flex" : "none";
+      authTitle.textContent = isSignup ? "Claim Your Key" : "Enter The Vault";
+      submitBtn.textContent = isSignup ? "CREATE KEYHOLDER ACCOUNT" : "UNLOCK ACCESS";
+      setError("");
+    }
+
+    function renderSessionUI() {
+      const heading = document.getElementById("vrMenuAuthHeading");
+      const copy = document.getElementById("vrMenuAuthCopy");
+      if (currentUser) {
+        authTrigger.className = "vr-btn-member";
+        authTrigger.innerHTML = `<span class="vr-status-dot"></span><span>${escapeHtml(currentUser.name.split(" ")[0])}</span>`;
+        heading.textContent = `Welcome back, ${currentUser.name}`;
+        copy.textContent = `Signed in as ${currentUser.email}. Your Bar Tab and Cebu table bookings are synced.`;
+        menuAuthBtn.textContent = "SIGN OUT";
+      } else {
+        authTrigger.className = "vr-btn-ghost";
+        authTrigger.textContent = "SIGN IN";
+        heading.textContent = "Unlock Private Locker & Fast Delivery";
+        copy.textContent =
+          "Sign in to save your Bar Tab, pre-chill bottles for your midnight table, and claim limited batch drops.";
+        menuAuthBtn.textContent = "SIGN IN / JOIN VAULT";
+      }
+    }
+
+    function setLoggedIn(user) {
+      currentUser = user;
+      try {
+        localStorage.setItem("vr_member", JSON.stringify(user));
+      } catch {}
+      renderSessionUI();
+      closeAuth();
+      vrShowToast(`KEYHOLDER ACTIVE — WELCOME, ${user.name.toUpperCase()}`);
+    }
+
+    function signOut() {
+      currentUser = null;
+      try {
+        localStorage.removeItem("vr_member");
+      } catch {}
+      renderSessionUI();
+      toggleMenu(false);
+      vrShowToast("SIGNED OUT OF THE VAULT");
+    }
+
+    authTrigger.addEventListener("click", () => (currentUser ? toggleMenu(true) : openAuth("login")));
+    menuAuthBtn.addEventListener("click", () => (currentUser ? signOut() : openAuth("login")));
+    authClose.addEventListener("click", closeAuth);
+    authBackdrop.addEventListener("click", (e) => {
+      if (e.target === authBackdrop) closeAuth();
+    });
+
+    authTabs.forEach((tab) => tab.addEventListener("click", () => setAuthMode(tab.dataset.mode)));
+
+    togglePass.addEventListener("click", () => {
+      const isHidden = passInput.type === "password";
+      passInput.type = isHidden ? "text" : "password";
+      togglePass.textContent = isHidden ? "HIDE" : "SHOW";
+    });
+
+    // Modular OAuth hook (automatically uses window.supabaseClient if configured, else instant session)
+    document.querySelectorAll("[data-oauth]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const provider = btn.dataset.oauth;
+        if (window.supabaseClient && window.supabaseClient.auth) {
+          const { error } = await window.supabaseClient.auth.signInWithOAuth({
+            provider,
+            options: { redirectTo: window.location.origin + window.location.pathname }
+          });
+          if (error) return setError(error.message);
+          return;
+        }
+        setLoggedIn({ name: `${provider.toUpperCase()} VIP`, email: `guest@${provider}.com`, provider });
+      });
+    });
+
+    demoLoginBtn.addEventListener("click", () => {
+      setLoggedIn({ name: "VIP Keyholder", email: "vip@clubvault.com", provider: "demo" });
+    });
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("vrEmail").value.trim();
+      const password = passInput.value;
+      const fullName = document.getElementById("vrFullName").value.trim();
+      const ageChecked = document.getElementById("vrAgeCheck").checked;
+
+      if (!email || !email.includes("@")) return setError("Enter a valid email address.");
+      if (password.length < 6) return setError("Password must be at least 6 characters.");
+      if (authMode === "signup" && !fullName) return setError("Enter your name to claim vault access.");
+      if (authMode === "signup" && !ageChecked) return setError("Please confirm you are 21+ to create an account.");
+
+      if (window.supabaseClient && window.supabaseClient.auth) {
+        const authRes =
+          authMode === "signup"
+            ? await window.supabaseClient.auth.signUp({ email, password, options: { data: { full_name: fullName } } })
+            : await window.supabaseClient.auth.signInWithPassword({ email, password });
+        if (authRes.error) return setError(authRes.error.message);
+      }
+
+      setLoggedIn({ name: fullName || email.split("@")[0], email, provider: "email" });
+      authForm.reset();
+    });
+
+    // Global ESC close
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAuth();
+        toggleMenu(false);
+      }
+    });
+
+    window.vrToggleMenu = toggleMenu;
+    window.vrOpenAuth = openAuth;
+    window.vrCloseAuth = closeAuth;
+
+    renderSessionUI();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initVelvetRopeAuthAndMenu);
+  } else {
+    initVelvetRopeAuthAndMenu();
+  }
+})();

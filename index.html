@@ -42,76 +42,108 @@
         <span class="mono-xs">TONIGHT: DOORS 22:00 &bull; 21+ &bull; CEBU</span>
       </div>
 
-      <div class="header-right">
-        <button
-          type="button"
-          id="openSignInBtn"
-          class="nav-pill-btn nav-signin-btn"
-          onclick="openSignInModal()"
-          data-cursor="SIGN IN"
-          aria-label="Sign In"
-        >
-          <span id="signInBtnLabel" class="mono-xs">SIGN IN</span>
-        </button>
+      <div class="header-right vr-nav-actions">
+        <button id="vrAuthTrigger" class="vr-btn-ghost" type="button" aria-label="Sign In">SIGN IN</button>
 
         <button
           type="button"
           id="openTabBtn"
-          class="nav-pill-btn"
+          class="vr-btn-ghost"
           onclick="toggleBarTab(true)"
           data-cursor="TAB"
           aria-label="Open Bar Tab"
         >
-          <span class="mono-xs">BAR TAB (<span id="headerTabCount">0</span>)</span>
+          <span>BAR TAB (<span id="headerTabCount">0</span>)</span>
         </button>
 
         <button
+          id="vrMenuTrigger"
+          class="vr-btn-ghost"
           type="button"
-          id="openMenuBtn"
-          class="nav-menu-btn"
-          onclick="toggleMenuOverlay(true)"
-          data-cursor="MENU"
-          aria-label="Open Menu"
+          aria-expanded="false"
+          aria-controls="vrMenuOverlay"
+          aria-label="Toggle Menu"
         >
-          <span class="mono-xs">MENU</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-            <line x1="3" y1="8" x2="21" y2="8"></line>
-            <line x1="3" y1="16" x2="21" y2="16"></line>
-          </svg>
+          MENU
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Full-Screen Architectural Menu Overlay -->
-  <div id="menuOverlay" class="menu-overlay hidden" role="dialog" aria-modal="true" aria-label="Site Navigation">
-    <div class="menu-overlay-inner">
-      <div class="menu-overlay-top">
-        <span class="mono-xs muted">INDEX // ROUGE MANILA</span>
-        <button type="button" class="icon-close" onclick="toggleMenuOverlay(false)" aria-label="Close menu">&times;</button>
+  <!-- FIXED FULLSCREEN ARCHITECTURAL MENU DRAWER (HEIGHT-CAPPED TYPOGRAPHY) -->
+  <div id="vrMenuOverlay" class="vr-menu-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site Navigation">
+    <div class="vr-menu-shell">
+      <div class="vr-menu-header">
+        <span class="vr-eyebrow">NAVIGATION // ROUGE CEBU &bull; AFTER HOURS</span>
+        <button id="vrMenuClose" class="vr-close-btn" type="button" aria-label="Close Menu">&#10005;</button>
       </div>
 
-      <nav class="menu-big-links">
-        <a href="#threshold" onclick="toggleMenuOverlay(false)" data-cursor="ENTER"><span>01</span> The Threshold</a>
-        <a href="#pour-ritual" onclick="toggleMenuOverlay(false)" data-cursor="POUR"><span>02</span> The Pour Ritual</a>
-        <a href="#vault" onclick="toggleMenuOverlay(false)" data-cursor="SHOP"><span>03</span> The Spirits Vault</a>
-        <a href="#cellar-invitation" onclick="toggleMenuOverlay(false)" data-cursor="TASTE"><span>04</span> Cellar Tasting</a>
-        <a href="#pulse" onclick="toggleMenuOverlay(false)" data-cursor="PULSE"><span>05</span> Tonight's Pulse</a>
-        <a href="#velvet-rope" onclick="toggleMenuOverlay(false)" data-cursor="VIP"><span>06</span> The Velvet Rope</a>
+      <nav aria-label="Primary">
+        <ul class="vr-menu-list">
+          <li class="vr-menu-item">
+            <a class="vr-menu-link" href="#threshold">
+              <span class="vr-menu-link-main"><span class="vr-menu-num">01</span><span class="vr-menu-label">The Threshold</span></span>
+              <span class="vr-menu-meta">HOME</span>
+            </a>
+          </li>
+          <li class="vr-menu-item">
+            <a class="vr-menu-link" href="#pour-ritual">
+              <span class="vr-menu-link-main"><span class="vr-menu-num">02</span><span class="vr-menu-label">The Pour Ritual</span></span>
+              <span class="vr-menu-meta">SIGNATURE</span>
+            </a>
+          </li>
+          <li class="vr-menu-item">
+            <a class="vr-menu-link" href="#vault">
+              <span class="vr-menu-link-main"><span class="vr-menu-num">03</span><span class="vr-menu-label">Cocktails &amp; Spirits Vault</span></span>
+              <span class="vr-menu-meta">SHOP 18</span>
+            </a>
+          </li>
+          <li class="vr-menu-item">
+            <a class="vr-menu-link" href="#cellar-invitation">
+              <span class="vr-menu-link-main"><span class="vr-menu-num">04</span><span class="vr-menu-label">Private Cellar Menu</span></span>
+              <span class="vr-menu-meta">SOMMELIER</span>
+            </a>
+          </li>
+          <li class="vr-menu-item">
+            <a class="vr-menu-link" href="#pulse">
+              <span class="vr-menu-link-main"><span class="vr-menu-num">05</span><span class="vr-menu-label">Tonight's Pulse &amp; Lineup</span></span>
+              <span class="vr-menu-meta">DOORS 22:00</span>
+            </a>
+          </li>
+          <li class="vr-menu-item">
+            <a class="vr-menu-link" href="#velvet-rope">
+              <span class="vr-menu-link-main"><span class="vr-menu-num">06</span><span class="vr-menu-label">VIP Tables &amp; Cellar</span></span>
+              <span class="vr-menu-meta">RESERVE</span>
+            </a>
+          </li>
+        </ul>
       </nav>
 
-      <div class="menu-overlay-footer">
-        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
-          <span class="mono-xs muted">ROOM SOUND</span>
-          <button type="button" id="ambientSoundBtn" class="sound-toggle-btn" onclick="toggleAmbientVinyl()">
-            <span id="ambientSoundStatus">OFF &mdash; PLAY 118 BPM VINYL LOOP</span>
-          </button>
-          <button type="button" class="sound-toggle-btn" onclick="replayCutscene()">
-            REPLAY CREATION INTRO
-          </button>
+      <aside class="vr-menu-aside">
+        <span class="vr-eyebrow" id="vrMenuAuthEyebrow">KEYHOLDER ACCESS &bull; 21+</span>
+        <h3 id="vrMenuAuthHeading">Unlock Private Locker &amp; Fast Delivery</h3>
+        <p id="vrMenuAuthCopy">Sign in to save your Bar Tab, pre-chill bottles for your midnight table, and claim limited batch drops.</p>
+        <button id="vrMenuAuthBtn" class="vr-btn-primary" type="button">SIGN IN / JOIN VAULT</button>
+
+        <div class="vr-aside-meta">
+          <div class="vr-aside-row">
+            <span class="vr-eyebrow">TONIGHT'S HOURS</span>
+            <span class="vr-aside-val">THU &ndash; SUN &bull; 22:00 &ndash; 04:00</span>
+          </div>
+          <div class="vr-aside-row">
+            <span class="vr-eyebrow">SANCTUARY</span>
+            <span class="vr-aside-val">42 CRIMSON ALLEY, CEBU</span>
+          </div>
+          <div class="vr-aside-tools">
+            <button type="button" id="ambientSoundBtn" class="vr-tool-btn" onclick="toggleAmbientVinyl()">
+              <span id="ambientSoundStatus">OFF &mdash; 118 BPM VINYL</span>
+            </button>
+            <button type="button" class="vr-tool-btn" onclick="replayCutscene()">
+              REPLAY INTRO
+            </button>
+          </div>
         </div>
-        <div class="mono-xs muted">42 CRIMSON ALLEY, CEBU &bull; 22:00 &ndash; 04:00</div>
-      </div>
+      </aside>
     </div>
   </div>
 
@@ -791,26 +823,76 @@
   </div>
 
   <!-- ========================================================================
-       MEMBER / KEYHOLDER SIGN-IN MODAL
+       VELVET-ROPE LOGIN / REGISTER MODAL (SUPABASE-READY + DEMO VIP LOGIN)
        ======================================================================== -->
-  <div id="signInModal" class="arch-modal hidden" role="dialog" aria-modal="true" aria-labelledby="signInTitle">
-    <div class="modal-backdrop" onclick="closeSignInModal()"></div>
-    <div class="modal-panel modal-panel-sm smoked-glass">
-      <button type="button" class="icon-close modal-close-pos" onclick="closeSignInModal()" aria-label="Close sign in">&times;</button>
-      <span class="mono-micro accent-vermilion">KEYHOLDER // MEMBER ACCESS</span>
-      <h3 id="signInTitle" class="modal-title">Enter the Vault</h3>
-      <p class="muted" style="font-size:0.9rem; margin:0 0 1.25rem;">
-        Sign in to access your private bottle locker, saved Cebu delivery address, and priority midnight table passes.
-      </p>
-      <form id="signInForm" class="concierge-form" onsubmit="handleSignInSubmit(event)">
-        <input type="text" id="signInName" class="arch-input" placeholder="Member Name" required />
-        <input type="email" id="signInEmail" class="arch-input" placeholder="Email Address" required />
-        <button type="submit" class="btn-magnetic btn-rouge-crimson" style="width:100%; justify-content:center;">
-          SIGN IN TO ROUGE
+  <div id="vrAuthBackdrop" class="vr-auth-backdrop" aria-hidden="true">
+    <div class="vr-auth-modal" role="dialog" aria-modal="true" aria-labelledby="vrAuthTitle">
+      <div class="vr-auth-glow" aria-hidden="true"></div>
+
+      <div class="vr-auth-top">
+        <div>
+          <span class="vr-eyebrow">VELVET ROPE // MEMBER ACCESS</span>
+          <h2 id="vrAuthTitle" class="vr-auth-title">Enter The Vault</h2>
+        </div>
+        <button id="vrAuthClose" class="vr-close-btn" type="button" aria-label="Close Sign In">&#10005;</button>
+      </div>
+
+      <div class="vr-auth-tabs" role="tablist">
+        <button class="vr-tab is-active" data-mode="login" type="button" role="tab" aria-selected="true">Sign In</button>
+        <button class="vr-tab" data-mode="signup" type="button" role="tab" aria-selected="false">Join Vault</button>
+      </div>
+
+      <div class="vr-oauth-grid">
+        <button class="vr-oauth-btn" data-oauth="google" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.8-5.4 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.3 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12S6.7 21.6 12 21.6c6.9 0 9.6-4.8 9.6-7.3 0-.5-.1-.9-.1-1.3H12z"/>
+          </svg>
+          <span>Google</span>
         </button>
+        <button class="vr-oauth-btn" data-oauth="facebook" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
+            <path d="M22 12.07C22 6.5 17.52 2 12 2S2 6.5 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z"/>
+          </svg>
+          <span>Facebook</span>
+        </button>
+      </div>
+
+      <div class="vr-divider">OR WITH EMAIL</div>
+
+      <div id="vrAuthError" class="vr-auth-error" role="alert"></div>
+
+      <form id="vrAuthForm" novalidate>
+        <div class="vr-field" id="vrNameField" style="display: none;">
+          <label for="vrFullName">Full Name</label>
+          <input id="vrFullName" class="vr-input" type="text" placeholder="Elena Vance" autocomplete="name" />
+        </div>
+
+        <div class="vr-field">
+          <label for="vrEmail">Email Address</label>
+          <input id="vrEmail" class="vr-input" type="email" placeholder="guest@clubvault.com" autocomplete="email" required />
+        </div>
+
+        <div class="vr-field">
+          <label for="vrPassword">Password</label>
+          <div class="vr-input-wrap">
+            <input id="vrPassword" class="vr-input" type="password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" autocomplete="current-password" required />
+            <button id="vrTogglePass" class="vr-toggle-pass" type="button">SHOW</button>
+          </div>
+        </div>
+
+        <label id="vrAgeRow" class="vr-check-row" style="display: none;">
+          <input id="vrAgeCheck" type="checkbox" />
+          <span>I confirm I am of legal drinking age (21+).</span>
+        </label>
+
+        <button id="vrSubmitBtn" class="vr-btn-primary" type="submit">UNLOCK ACCESS</button>
       </form>
+
+      <button id="vrDemoLogin" class="vr-demo-link" type="button">Instant Demo VIP Login (Test Account)</button>
     </div>
   </div>
+
+  <div id="vrToast" class="vr-toast" role="status" aria-live="polite"></div>
 
   <!-- ========================================================================
        GUESTLIST / KEYHOLDER LOCKER MODAL
