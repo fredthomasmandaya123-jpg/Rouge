@@ -1,284 +1,371 @@
 // ============================================================================
-// ROUGE — VINYL LISTENING BAR, CAFÉ & CRAFT COCKTAIL HOUSE
-// Interactive Day/Night Ambiance, Web Audio Vinyl Deck, Bottle Shop & Bookings
+// ROUGE MANILA — UNDERGROUND SONIC CLUB & CRAFT SPIRITS VAULT
+// Liquid Caustic Canvas, Sticky Pour Ritual, 18-Item Anti-Grid Vault, Bar Tab
 // ============================================================================
 
-const FREE_DELIVERY_THRESHOLD = 4500;
-const COURIER_FEE = 250;
+const FREE_DELIVERY_THRESHOLD = 120;
+const DELIVERY_FEE = 14;
 
-// 1. CURATED VINYL TRACKS (WITH WARM WEB AUDIO CHORD VOICINGS)
-const VINYL_TRACKS = [
+// 1. SECTION 2: THE POUR RITUAL (3 SIGNATURE SENSORY SHOWCASES)
+const RITUAL_DRINKS = [
   {
-    id: "rg-01",
-    code: "RG-01",
-    title: "Midnight Shinjuku Jazz",
-    artist: "Side A — Rouge House Trio (Tokyo Pressing)",
-    duration: "04:18",
-    mood: "night",
-    // Warm minor 9th chord frequencies (Hz)
-    chords: [
-      [146.83, 220.0, 261.63, 329.63, 392.0], // Dm9
-      [196.0, 246.94, 293.66, 349.23, 440.0], // G13
-      [130.81, 196.0, 246.94, 293.66, 329.63], // Cmaj9
-      [110.0, 196.0, 246.94, 261.63, 329.63]  // Am9
-    ]
+    id: "bc-01",
+    index: "01 / 03",
+    name: "Smoked Hinoki Old Fashioned",
+    batch: "28.5% ABV • 500ML • BATCH 014",
+    price: 48,
+    glow: "radial-gradient(circle at 50% 42%, rgba(212, 155, 75, 0.34), transparent 62%)",
+    gaugeColor: "#D49B4B",
+    image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=85",
+    story: "Japanese blended whisky rested twelve days over charred hinoki cypress and Okinawa black sugar. Opens with toasted cedar smoke and settles into velvet dark caramel across the palate.",
+    glassware: "Heavy Crystal Rocks • 2-inch Clear Block",
+    music: "Pairs with 114 BPM Tokyo jazz dub & low tungsten light",
+    gauges: { smoky: 92, bitter: 58, citrus: 44, botanical: 48 }
   },
   {
-    id: "rg-02",
-    code: "RG-02",
-    title: "Velvet Negroni Dub",
-    artist: "Side B — Atelier 42 Collective (Paris LP)",
-    duration: "05:02",
-    mood: "night",
-    chords: [
-      [116.54, 174.61, 207.65, 261.63, 311.13], // Bbm9
-      [155.56, 207.65, 233.08, 293.66, 349.23], // Eb9
-      [103.83, 155.56, 196.0, 233.08, 261.63],  // Abmaj9
-      [130.81, 185.0, 220.0, 261.63, 311.13]    // Cm9
-    ]
+    id: "bc-02",
+    index: "02 / 03",
+    name: "Blood Orange Velvet Negroni",
+    batch: "24.5% ABV • 500ML • BATCH 021",
+    price: 46,
+    glow: "radial-gradient(circle at 50% 42%, rgba(217, 78, 40, 0.34), transparent 62%)",
+    gaugeColor: "#D94E28",
+    image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=1000&q=85",
+    story: "Dry copper-pot gin, Sicilian blood orange oleo, cacao-nib sweet vermouth, and bitter crimson aperitivo. Silky tension between bright zesty acidity and dry herbal bitterness.",
+    glassware: "Chilled Double Old Fashioned • Flamed Orange Twist",
+    music: "Pairs with 118 BPM deep house & velvet basslines",
+    gauges: { smoky: 26, bitter: 88, citrus: 82, botanical: 76 }
   },
   {
-    id: "rg-03",
-    code: "RG-03",
-    title: "Morning Pour-Over Rhodes",
-    artist: "Side A — Café Lumière Quartet (Day Edition)",
-    duration: "03:46",
-    mood: "day",
-    chords: [
-      [174.61, 220.0, 261.63, 329.63, 392.0], // Fmaj9
-      [164.81, 196.0, 246.94, 293.66, 349.23], // Em7
-      [146.83, 220.0, 261.63, 329.63, 392.0], // Dm9
-      [130.81, 196.0, 246.94, 293.66, 392.0]  // Cmaj9
-    ]
-  },
-  {
-    id: "rg-04",
-    code: "RG-04",
-    title: "Crimson City Pop 1984",
-    artist: "Side B — Shibuya Afterhours (180g Vinyl)",
-    duration: "04:41",
-    mood: "night",
-    chords: [
-      [164.81, 246.94, 293.66, 369.99, 440.0], // Em9
-      [146.83, 220.0, 261.63, 329.63, 392.0],  // Dm9
-      [130.81, 196.0, 246.94, 329.63, 392.0],  // Cmaj9
-      [123.47, 185.0, 220.0, 293.66, 369.99]   // Bm7
-    ]
+    id: "bc-03",
+    index: "03 / 03",
+    name: "Electric Yuzu & Shiso Highball",
+    batch: "19.0% ABV • 500ML • BATCH 009",
+    price: 44,
+    glow: "radial-gradient(circle at 50% 42%, rgba(199, 255, 78, 0.22), transparent 62%)",
+    gaugeColor: "#C7FF4E",
+    image: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=1000&q=85",
+    story: "Cold-macerated Kochi yuzu peel, distilled red shiso leaf, and crisp barley shochu balanced for razor-clean high-carbonation pours. Aromatic, electric, and built for 02:00 AM clarity.",
+    glassware: "Frosted Thin-Wall Collins • Spear Ice & Shiso Leaf",
+    music: "Pairs with 124 BPM Shibuya vinyl grooves & no-flash strobe",
+    gauges: { smoky: 15, bitter: 38, citrus: 95, botanical: 90 }
   }
 ];
 
-// 2. CRAFT COCKTAILS, RARE SPIRITS & NATURAL WINE CATALOG (PRICED IN ₱)
-const BOTTLE_CATALOG = [
+// 2. SECTION 3: THE SPIRITS VAULT — EXACTLY 18 ITEMS MATCHING TAB COUNTS
+// Counts: Bottled Cocktails [06], Rare Spirits [05], Club Packs [04], Zero-Proof [03] = 18 Total
+const VAULT_PRODUCTS = [
+  // BOTTLED COCKTAILS [06]
   {
-    id: "btl-smoked-negroni",
-    name: "Rouge Smoked Negroni",
+    id: "bc-01",
+    name: "Smoked Hinoki Old Fashioned",
     category: "Bottled Cocktails",
-    abv: 26,
-    flavor: "Bitter-Sweet • Cherry Wood",
-    notes: "Small-batch gin, aged red vermouth, bitter aperitivo, and cold-smoked cherry wood finish. Pour directly over a crystal ice cube.",
-    badge: "HOUSE SIGNATURE",
-    image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=900&q=80",
-    variants: [
-      { label: "250ml (3 Pours)", price: 1150 },
-      { label: "500ml (6 Pours)", price: 2150 },
-      { label: "750ml Wax-Sealed", price: 2990 }
-    ]
+    tag: "WHISKY • HINOKI • BLACK SUGAR",
+    abv: "28.5% ABV",
+    volume: "500ML • BATCH 014",
+    price: 48,
+    wide: true,
+    badge: "BARTENDER'S CUT",
+    image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1100&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=1100&q=85",
+    ritual: "Pour 85ml over a hand-carved crystal block. Express an orange zest strip and rest 20 seconds.",
+    music: "114 BPM Tokyo dub jazz",
+    gauges: { smoky: 92, bitter: 58, citrus: 44, botanical: 48 }
   },
   {
-    id: "btl-hinoki-old-fashioned",
-    name: "Kyoto Hinoki Old Fashioned",
+    id: "bc-02",
+    name: "Blood Orange Velvet Negroni",
     category: "Bottled Cocktails",
-    abv: 32,
-    flavor: "Smoky • Cedar & Dark Sugar",
-    notes: "Japanese blended whisky stirred with Okinawa kokuto black sugar, hinoki cypress bitters, and charred orange peel.",
-    badge: "BESTSELLER",
-    image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80",
-    variants: [
-      { label: "250ml (3 Pours)", price: 1350 },
-      { label: "500ml (6 Pours)", price: 2490 },
-      { label: "750ml Wax-Sealed", price: 3450 }
-    ]
+    tag: "GIN • BLOOD ORANGE • CACAO",
+    abv: "24.5% ABV",
+    volume: "500ML • BATCH 021",
+    price: 46,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&fit=crop&w=900&q=85",
+    ritual: "Serve chilled at 3°C over a single clear cube with a dehydrated blood orange wheel.",
+    music: "118 BPM deep house",
+    gauges: { smoky: 26, bitter: 88, citrus: 82, botanical: 76 }
   },
   {
-    id: "btl-espresso-martini",
-    name: "Midnight Velvet Espresso Martini",
+    id: "bc-03",
+    name: "Electric Yuzu & Shiso Highball",
     category: "Bottled Cocktails",
-    abv: 21,
-    flavor: "Rich • Roasted Espresso & Cacao",
-    notes: "Cold-brewed single-origin Ethiopian espresso from our daytime café blended with artisanal vodka, dark cacao liqueur, and Madagascar vanilla.",
-    badge: "CAFÉ × BAR",
-    image: "https://images.unsplash.com/photo-1545438102-799c3991ffb2?auto=format&fit=crop&w=900&q=80",
-    variants: [
-      { label: "250ml (3 Pours)", price: 1050 },
-      { label: "500ml (6 Pours)", price: 1950 },
-      { label: "750ml Wax-Sealed", price: 2790 }
-    ]
+    tag: "SHOCHU • KOCHI YUZU • SHISO",
+    abv: "19.0% ABV",
+    volume: "500ML • BATCH 009",
+    price: 44,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1563223771-5fe4038fbfc9?auto=format&fit=crop&w=900&q=85",
+    ritual: "Top 70ml concentrate with chilled triple-filtered soda over a crystal spear.",
+    music: "124 BPM Shibuya vinyl",
+    gauges: { smoky: 15, bitter: 38, citrus: 95, botanical: 90 }
   },
   {
-    id: "btl-yuzu-highball",
-    name: "Yuzu & Shiso Botanical Gin",
-    category: "Spirits & Whisky",
-    abv: 43,
-    flavor: "Crisp • Kochi Yuzu & Red Shiso",
-    notes: "Craft copper-pot distilled dry gin infused with fresh Japanese yuzu zest, red shiso leaf, and sansho peppercorn.",
-    badge: "LIMITED BATCH",
-    image: "https://images.unsplash.com/photo-1563223771-5fe4038fbfc9?auto=format&fit=crop&w=900&q=80",
-    variants: [
-      { label: "500ml Bottle", price: 2890 },
-      { label: "750ml Collector", price: 3950 }
-    ]
+    id: "bc-04",
+    name: "Oaxaca Hibiscus Mezcalita",
+    category: "Bottled Cocktails",
+    tag: "MEZCAL • HIBISCUS • CHILI",
+    abv: "22.0% ABV",
+    volume: "500ML • BATCH 011",
+    price: 49,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
+    ritual: "Shake briskly with cracked ice and strain into a half-rimmed volcanic salt rocks glass.",
+    music: "116 BPM percussive afro-house",
+    gauges: { smoky: 86, bitter: 45, citrus: 78, botanical: 62 }
   },
   {
-    id: "btl-mizunara-whisky",
-    name: "Atelier Cask Single Malt Whisky",
-    category: "Spirits & Whisky",
-    abv: 46,
-    flavor: "Oak • Sandalwood & Dried Fig",
-    notes: "Finished in rare Mizunara oak casks for warm incense spice, honeyed pear, and a velvety lingering finish built for late-night vinyl.",
-    badge: "RARE ALLOCATION",
-    image: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=900&q=80",
-    variants: [
-      { label: "700ml Bottle", price: 5490 },
-      { label: "700ml + 2 Rocks Glasses", price: 6690 }
-    ]
+    id: "bc-05",
+    name: "Black Sesame Espresso Martini",
+    category: "Bottled Cocktails",
+    tag: "VODKA • RISTRETTO • SESAME",
+    abv: "21.5% ABV",
+    volume: "500ML • BATCH 018",
+    price: 45,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1545438102-799c3991ffb2?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=85",
+    ritual: "Hard shake 90ml with ice for 12 seconds to lift toasted sesame micro-crema into a coupe.",
+    music: "120 BPM Parisian nu-disco",
+    gauges: { smoky: 48, bitter: 76, citrus: 18, botanical: 34 }
   },
   {
-    id: "btl-crimson-pinot",
+    id: "bc-06",
+    name: "Clarified Fig & Cognac Milk Punch",
+    category: "Bottled Cocktails",
+    tag: "COGNAC • BLACK FIG • OOLONG",
+    abv: "23.0% ABV",
+    volume: "500ML • BATCH 006",
+    price: 56,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=85",
+    ritual: "Serve neat from the freezer in a stemmed Nick & Nora glass—crystal clear and weightless.",
+    music: "105 BPM midnight ambient soul",
+    gauges: { smoky: 35, bitter: 42, citrus: 54, botanical: 74 }
+  },
+
+  // RARE SPIRITS [05]
+  {
+    id: "rs-01",
+    name: "Atelier Mizunara Cask Single Malt",
+    category: "Rare Spirits",
+    tag: "JAPANESE OAK • SANDALWOOD • FIG",
+    abv: "46.0% ABV",
+    volume: "700ML • CASK 042",
+    price: 145,
+    wide: true,
+    badge: "BARTENDER'S CUT",
+    image: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=1100&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1100&q=85",
+    ritual: "Enjoy neat in a Glencairn glass with two drops of cold spring water to open incense aromatics.",
+    music: "Late-night modal jazz on vinyl",
+    gauges: { smoky: 74, bitter: 40, citrus: 38, botanical: 68 }
+  },
+  {
+    id: "rs-02",
+    name: "Kyoto Copper-Pot Sansho Gin",
+    category: "Rare Spirits",
+    tag: "JUNIPER • SANSHO • YUZU PEEL",
+    abv: "43.5% ABV",
+    volume: "700ML • LOT 08",
+    price: 78,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1563223771-5fe4038fbfc9?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=900&q=85",
+    ritual: "Build a bone-dry 5:1 Martini with frozen glassware and a lemon oil mist.",
+    music: "118 BPM Berlin minimal",
+    gauges: { smoky: 12, bitter: 52, citrus: 88, botanical: 96 }
+  },
+  {
+    id: "rs-03",
+    name: "Tobalá Wild Agave Mezcal",
+    category: "Rare Spirits",
+    tag: "WILD AGAVE • ROASTED PINE • MINERAL",
+    abv: "47.2% ABV",
+    volume: "750ML • 180 BOTTLES",
+    price: 118,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=85",
+    ritual: "Sip slowly from a clay copita alongside charred blood orange slices.",
+    music: "112 BPM slow-burn downtempo",
+    gauges: { smoky: 95, bitter: 36, citrus: 62, botanical: 78 }
+  },
+  {
+    id: "rs-04",
     name: "Domaine Rouge Natural Pinot Noir",
-    category: "Natural Wine",
-    abv: 13,
-    flavor: "Silky • Wild Cherry & Earth",
-    notes: "Unfiltered low-intervention Burgundy-style Pinot Noir bursting with dark raspberry, crushed rose petal, and crisp minerality.",
-    badge: "SOMMELIER PICK",
-    image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80",
-    variants: [
-      { label: "750ml Bottle", price: 2650 },
-      { label: "Case of 3 Bottles", price: 7490 }
-    ]
+    category: "Rare Spirits",
+    tag: "UNFILTERED • WILD CHERRY • EARTH",
+    abv: "13.0% ABV",
+    volume: "750ML • VINTAGE 2022",
+    price: 68,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=900&q=85",
+    ritual: "Serve slightly cellar-chilled (14°C) in a wide Burgundy bowl.",
+    music: "French soul & analog Rhodes",
+    gauges: { smoky: 28, bitter: 44, citrus: 32, botanical: 72 }
   },
   {
-    id: "btl-tasting-flight",
-    name: "Afterhours Cocktail Tasting Flight",
-    category: "Tasting Sets",
-    abv: 26,
-    flavor: "Curated Trio • 3 × 200ml",
-    notes: "Includes 200ml wax-sealed bottles of Smoked Negroni, Kyoto Hinoki Old Fashioned, and Midnight Espresso Martini plus tasting notes card.",
-    badge: "GIFT BOX",
-    image: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=900&q=80",
-    variants: [
-      { label: "Trio Gift Box", price: 3190 },
-      { label: "Trio + Vinyl Liner Notes", price: 3690 }
-    ]
+    id: "rs-05",
+    name: "Single Barrel Cask Rum — 12 Yr",
+    category: "Rare Spirits",
+    tag: "MOLASSES • DARK CACAO • CLOVE",
+    abv: "51.0% ABV",
+    volume: "700ML • BARREL 19",
+    price: 108,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=900&q=85",
+    ritual: "Pour neat over a single slow-melt sphere after midnight.",
+    music: "Dub reggae & warm sub-bass",
+    gauges: { smoky: 76, bitter: 48, citrus: 30, botanical: 60 }
+  },
+
+  // CLUB PACKS [04]
+  {
+    id: "cp-01",
+    name: "Midnight Table Pack (3 Bottles + Ice)",
+    category: "Club Packs",
+    tag: "NEGRONI • OLD FASHIONED • YUZU",
+    abv: "24.0% AVG",
+    volume: "3 × 500ML + CRYSTAL ICE",
+    price: 185,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&fit=crop&w=900&q=85",
+    ritual: "Complete house hosting kit for 6–8 guests with insulated black thermal cooler & garnish tin.",
+    music: "Full Friday night club soundtrack",
+    gauges: { smoky: 75, bitter: 72, citrus: 80, botanical: 78 }
   },
   {
-    id: "btl-vinyl-collectors",
-    name: "Vinyl & Negroni Collector Box",
-    category: "Tasting Sets",
-    abv: 26,
-    flavor: "500ml Cocktail + 180g House LP",
-    notes: "Our 500ml Rouge Smoked Negroni paired with a numbered 180g pressing of 'Midnight Shinjuku Jazz' and a crystal mixing glass.",
-    badge: "DROP 04",
-    image: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=80",
-    variants: [
-      { label: "Collector Edition", price: 4890 }
-    ]
+    id: "cp-02",
+    name: "Vinyl & Negroni Collector Vault",
+    category: "Club Packs",
+    tag: "500ML NEGRONI • 180G HOUSE LP",
+    abv: "24.5% ABV",
+    volume: "LIMITED 100 COPIES",
+    price: 112,
+    wide: true,
+    badge: "BARTENDER'S CUT",
+    image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1100&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=1100&q=85",
+    ritual: "Drop the needle on Side A of ROUGE Vol. 04 while stirring two velvet negronis.",
+    music: "Includes numbered 180g pressing",
+    gauges: { smoky: 30, bitter: 88, citrus: 82, botanical: 76 }
+  },
+  {
+    id: "cp-03",
+    name: "Afterhours Tasting Flight (4 × 200ml)",
+    category: "Club Packs",
+    tag: "CURATED QUARTET • TASTING DECK",
+    abv: "23.5% AVG",
+    volume: "4 × 200ML WAX-SEALED",
+    price: 88,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1545438102-799c3991ffb2?auto=format&fit=crop&w=900&q=85",
+    ritual: "Four pocket-sized pours of our signature list with QR vinyl pairing cards.",
+    music: "4 curated room playlists",
+    gauges: { smoky: 68, bitter: 66, citrus: 72, botanical: 70 }
+  },
+  {
+    id: "cp-04",
+    name: "Host's Crystal Glassware & Ice Kit",
+    category: "Club Packs",
+    tag: "2 ROCKS GLASSES • 12 ICE BLOCKS",
+    abv: "ACCESSORY",
+    volume: "HAND-BLOWN CRYSTAL",
+    price: 94,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
+    ritual: "Two weighted obsidian-base crystal tumblers paired with 12 clear directional ice cubes.",
+    music: "Built for quiet listening rooms",
+    gauges: { smoky: 0, bitter: 0, citrus: 0, botanical: 0 }
+  },
+
+  // ZERO-PROOF [03]
+  {
+    id: "zp-01",
+    name: "Smoked Gentian & Blood Orange Spritz",
+    category: "Zero-Proof",
+    tag: "0.0% • GENTIAN ROOT • SMOKE",
+    abv: "0.0% ABV",
+    volume: "500ML • BOTANICAL",
+    price: 34,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=900&q=85",
+    ritual: "Complex aperitivo bite distilled without alcohol. Pour over clear ice with rosemary.",
+    music: "118 BPM sunset warm-up",
+    gauges: { smoky: 42, bitter: 82, citrus: 86, botanical: 92 }
+  },
+  {
+    id: "zp-02",
+    name: "Hinoki & Bergamot Distilled Tonic",
+    category: "Zero-Proof",
+    tag: "0.0% • CYPRESS • BERGAMOT",
+    abv: "0.0% ABV",
+    volume: "500ML • BOTANICAL",
+    price: 32,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1563223771-5fe4038fbfc9?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=900&q=85",
+    ritual: "Steam-distilled Japanese cedar and Calabrian bergamot—crisp, aromatic, and dry.",
+    music: "Daytime vinyl & late-night driving",
+    gauges: { smoky: 36, bitter: 45, citrus: 90, botanical: 96 }
+  },
+  {
+    id: "zp-03",
+    name: "Roasted Oolong & Black Cherry Elixir",
+    category: "Zero-Proof",
+    tag: "0.0% • OOLONG • TART CHERRY",
+    abv: "0.0% ABV",
+    volume: "500ML • BOTANICAL",
+    price: 36,
+    wide: false,
+    badge: "",
+    image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1545438102-799c3991ffb2?auto=format&fit=crop&w=900&q=85",
+    ritual: "Tannic, wine-like dark fruit complexity cold-steeped 24 hours in roasted Taiwanese oolong.",
+    music: "110 BPM nocturnal soul",
+    gauges: { smoky: 54, bitter: 64, citrus: 35, botanical: 84 }
   }
 ];
 
-// 3. IN-HOUSE LOUNGE MENU (TRANSFORMS BETWEEN DAY CAFÉ & NIGHT BAR)
-const LOUNGE_MENUS = {
-  night: [
-    {
-      name: "Clarified Crimson Negroni",
-      desc: "Gin, bitter aperitivo, sweet vermouth milk-clarified with hibiscus and blood orange oil.",
-      price: "₱580"
-    },
-    {
-      name: "Shinjuku Hinoki Highball",
-      desc: "Japanese whisky, triple-filtered soda at 2°C, cedar mist, and lemon twist.",
-      price: "₱520"
-    },
-    {
-      name: "Black Sesame Espresso Martini",
-      desc: "Toasted black sesame vodka, single-origin ristretto, dark cacao, sea salt foam.",
-      price: "₱560"
-    },
-    {
-      name: "Smoked Plum Boulevardier",
-      desc: "Bourbon, umeshu plum wine, Campari, smoked under a glass cloche tableside.",
-      price: "₱620"
-    },
-    {
-      name: "Sake & White Peach Spritz",
-      desc: "Junmai Daiginjo sake, white peach purée, yuzu tonic, chilled coupe.",
-      price: "₱490"
-    },
-    {
-      name: "Mizunara Cask Flight (3 × 30ml)",
-      desc: "Guided tasting of three small-batch Japanese and Scottish single malts.",
-      price: "₱1,450"
-    }
-  ],
-  day: [
-    {
-      name: "Ethiopian Yirgacheffe Pour-Over",
-      desc: "Hand-poured V60 with jasmine blossom, bergamot, and bright peach notes.",
-      price: "₱260"
-    },
-    {
-      name: "Kyoto Dirty Matcha Latte",
-      desc: "Ceremonial Uji matcha layered over oat milk and a double house ristretto.",
-      price: "₱290"
-    },
-    {
-      name: "Crimson Orange Espresso Tonic",
-      desc: "Double espresso pulled over chilled botanical tonic and dehydrated blood orange.",
-      price: "₱275"
-    },
-    {
-      name: "Black Sesame Kouign-Amann",
-      desc: "Caramelized Breton pastry laminated with roasted black sesame butter.",
-      price: "₱240"
-    },
-    {
-      name: "Yuzu & Ricotta Brioche Toast",
-      desc: "Thick-cut milk bread, whipped honey ricotta, candied yuzu peel.",
-      price: "₱340"
-    },
-    {
-      name: "Cold-Brewed Café Flight",
-      desc: "18-hour Kyoto slow drip paired with sparkling cascara tea.",
-      price: "₱320"
-    }
-  ],
-  bites: [
-    {
-      name: "Wagyu Katsu Sando",
-      desc: "Crispy panko A4 wagyu striploin, house tonkatsu glaze, toasted shokupan.",
-      price: "₱890"
-    },
-    {
-      name: "Truffle Parmesan Pommes Frites",
-      desc: "Hand-cut shoestring fries, black truffle oil, aged Reggiano, yuzu kosho aioli.",
-      price: "₱420"
-    },
-    {
-      name: "Miso-Glazed Camembert & Sourdough",
-      desc: "Warm baked wheel with white miso honey, figs, and charred country bread.",
-      price: "₱640"
-    },
-    {
-      name: "Smoked Duck & Pickled Plum Crostini",
-      desc: "Tea-smoked duck breast, sour cherry jam, micro shiso.",
-      price: "₱540"
-    }
-  ]
+const CRYSTAL_ICE_ITEM = {
+  id: "upsell-crystal-ice",
+  name: "Hand-Carved Crystal Ice Cubes (6 Blocks)",
+  category: "Bartender Essential",
+  tag: "CLEAR SLOW-MELT • 2-INCH",
+  abv: "0.0% ABV",
+  price: 12,
+  image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=400&q=80"
 };
 
 // ============================================================================
-// 4. APPLICATION STATE
+// 3. STATE MANAGEMENT
 // ============================================================================
-function safeReadJSON(key, fallback) {
+function safeRead(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : fallback;
@@ -288,318 +375,336 @@ function safeReadJSON(key, fallback) {
 }
 
 const state = {
-  theme: localStorage.getItem("rouge_lounge_theme") || "night",
+  ageVerified: true,
   activeCategory: "all",
-  searchQuery: "",
-  sortBy: "featured",
-  selectedVariants: {},
-  activeMenuTab: (localStorage.getItem("rouge_lounge_theme") || "night") === "day" ? "day" : "night",
-  cart: safeReadJSON("rouge_lounge_cart", []),
-  reservations: safeReadJSON("rouge_lounge_reservations", []),
-  orders: safeReadJSON("rouge_lounge_orders", []),
-  currentTrackIndex: 0,
-  isPlaying: false,
-  volume: 0.45
+  fulfillment: "delivery", // "delivery" | "pickup"
+  cart: safeRead("rouge_flagship_tab", []),
+  booking: {
+    night: "FRI 28 NOV — Resident Night",
+    party: "4 Guests",
+    zone: "BOOTH",
+    minSpend: 380,
+    bottles: []
+  },
+  activeRitualIdx: 0,
+  conciergeContext: "Guestlist",
+  soundPlaying: false
 };
 
 // ============================================================================
-// 5. WEB AUDIO API WARM HI-FI VINYL SYNTHESIZER (100% RELIABLE, ZERO DEAD URLs)
+// 4. DARK LIQUID CAUSTIC CANVAS (THRESHOLD HERO BACKGROUND)
 // ============================================================================
-let audioCtx = null;
-let masterGain = null;
-let crackleNode = null;
-let chordTimer = null;
-let chordStep = 0;
+function initCausticCanvas() {
+  const canvas = document.getElementById("causticCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
 
-function ensureAudioContext() {
-  if (!audioCtx) {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return null;
-    audioCtx = new Ctx();
-    masterGain = audioCtx.createGain();
-    masterGain.gain.value = state.volume * 0.22;
-    masterGain.connect(audioCtx.destination);
+  let w = 0;
+  let h = 0;
+  let t = 0;
+
+  function resize() {
+    w = canvas.width = canvas.offsetWidth || window.innerWidth;
+    h = canvas.height = canvas.offsetHeight || window.innerHeight;
   }
-  if (audioCtx.state === "suspended") {
-    audioCtx.resume();
+  resize();
+  window.addEventListener("resize", resize);
+
+  function frame() {
+    t += 0.0045;
+    ctx.fillStyle = "#0C0B0B";
+    ctx.fillRect(0, 0, w, h);
+
+    // Three slow-moving obsidian liquid caustic orbs (vermilion, amber, smoke)
+    const orbs = [
+      {
+        x: w * (0.5 + 0.22 * Math.sin(t * 0.9)),
+        y: h * (0.44 + 0.14 * Math.cos(t * 0.7)),
+        r: Math.max(w, h) * 0.42,
+        color: "rgba(217, 78, 40, 0.14)"
+      },
+      {
+        x: w * (0.48 + 0.26 * Math.cos(t * 0.65)),
+        y: h * (0.55 + 0.16 * Math.sin(t * 0.8)),
+        r: Math.max(w, h) * 0.38,
+        color: "rgba(212, 155, 75, 0.11)"
+      },
+      {
+        x: w * (0.52 + 0.18 * Math.sin(t * 1.1 + 2)),
+        y: h * (0.36 + 0.12 * Math.cos(t * 0.95 + 1)),
+        r: Math.max(w, h) * 0.3,
+        color: "rgba(244, 240, 232, 0.04)"
+      }
+    ];
+
+    for (const o of orbs) {
+      const grad = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+      grad.addColorStop(0, o.color);
+      grad.addColorStop(1, "rgba(12, 11, 11, 0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    requestAnimationFrame(frame);
   }
-  return audioCtx;
+  requestAnimationFrame(frame);
 }
 
-function startVinylCrackle() {
-  if (!audioCtx || crackleNode) return;
-  const bufferSize = audioCtx.sampleRate * 2;
-  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-  const data = buffer.getChannelData(0);
+// ============================================================================
+// 5. CUSTOM MAGNETIC CURSOR & 3D KEYHOLDER CARD TILT
+// ============================================================================
+function initCursorAndPhysics() {
+  const cursor = document.getElementById("customCursor");
+  const label = document.getElementById("cursorLabel");
+  if (cursor && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let mouseX = -100;
+    let mouseY = -100;
+    let curX = -100;
+    let curY = -100;
 
-  for (let i = 0; i < bufferSize; i++) {
-    // Gentle warm vinyl dust crackle
-    const pop = Math.random() > 0.9985 ? (Math.random() * 0.35 - 0.175) : 0;
-    const hiss = (Math.random() * 2 - 1) * 0.008;
-    data[i] = hiss + pop;
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursor.classList.add("visible");
+
+      const target = e.target.closest("[data-cursor]");
+      if (target) {
+        cursor.classList.add("expanded");
+        label.textContent = target.getAttribute("data-cursor");
+      } else {
+        cursor.classList.remove("expanded");
+        label.textContent = "";
+      }
+    });
+
+    document.addEventListener("mouseleave", () => cursor.classList.remove("visible"));
+
+    function loop() {
+      curX += (mouseX - curX) * 0.18;
+      curY += (mouseY - curY) * 0.18;
+      cursor.style.left = `${curX}px`;
+      cursor.style.top = `${curY}px`;
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
   }
 
-  const noise = audioCtx.createBufferSource();
-  noise.buffer = buffer;
-  noise.loop = true;
+  // 3D Tilt on Keyholder Membership Card
+  const card = document.getElementById("keyholderCard");
+  const glare = document.getElementById("keyholderGlare");
+  if (card) {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rotY = (px - 0.5) * 16;
+      const rotX = (0.5 - py) * 14;
+      card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      if (glare) {
+        glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(244, 240, 232, 0.22), transparent 55%)`;
+      }
+    });
 
-  const filter = audioCtx.createBiquadFilter();
-  filter.type = "bandpass";
-  filter.frequency.value = 1800;
-
-  const crackleGain = audioCtx.createGain();
-  crackleGain.gain.value = 0.28;
-
-  noise.connect(filter);
-  filter.connect(crackleGain);
-  crackleGain.connect(masterGain);
-  noise.start();
-  crackleNode = noise;
-}
-
-function stopVinylCrackle() {
-  if (crackleNode) {
-    try { crackleNode.stop(); } catch {}
-    crackleNode.disconnect();
-    crackleNode = null;
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+    });
   }
 }
 
-function playWarmChord(freqs) {
-  if (!audioCtx || !masterGain) return;
-  const now = audioCtx.currentTime;
-  const chordLen = 2.6;
+// ============================================================================
+// 6. SCROLL CHOREOGRAPHY (THRESHOLD DOCKING + REVEALS + RITUAL OBSERVER)
+// ============================================================================
+function initScrollChoreography() {
+  const header = document.getElementById("siteHeader");
+  const emblem = document.getElementById("heroEmblem");
 
-  freqs.forEach((freq, idx) => {
-    const osc = audioCtx.createOscillator();
-    const noteGain = audioCtx.createGain();
-    const lowpass = audioCtx.createBiquadFilter();
+  function onScroll() {
+    const y = window.scrollY;
+    const vh = window.innerHeight || 800;
 
-    osc.type = idx % 2 === 0 ? "triangle" : "sine";
-    osc.frequency.setValueAtTime(freq, now);
+    // Dock wordmark into sticky header once past threshold
+    header.classList.toggle("scrolled", y > vh * 0.55);
 
-    lowpass.type = "lowpass";
-    lowpass.frequency.setValueAtTime(920, now);
+    // Subtle scale/fade of centerpiece logo as user scrolls away from 100dvh threshold
+    if (emblem && y < vh) {
+      const ratio = Math.min(1, y / (vh * 0.85));
+      emblem.style.transform = `translateY(${ratio * -36}px) scale(${1 - ratio * 0.18})`;
+      emblem.style.opacity = String(Math.max(0.08, 1 - ratio * 1.15));
+    }
+  }
 
-    noteGain.gain.setValueAtTime(0.0001, now);
-    noteGain.gain.exponentialRampToValueAtTime(0.11 / freqs.length, now + 0.14);
-    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + chordLen);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-    osc.connect(lowpass);
-    lowpass.connect(noteGain);
-    noteGain.connect(masterGain);
+  // Masked text line reveals
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
 
-    osc.start(now + idx * 0.045);
-    osc.stop(now + chordLen + 0.1);
+  document.querySelectorAll(".mask-reveal").forEach((el) => revealObserver.observe(el));
+}
+
+// ============================================================================
+// 7. SECTION 2: THE POUR RITUAL RENDERER & INTERSECTION SYNC
+// ============================================================================
+function renderPourRitual() {
+  const col = document.getElementById("ritualStepsCol");
+  col.innerHTML = RITUAL_DRINKS.map(
+    (drink, idx) => `
+      <article
+        class="ritual-step ${idx === 0 ? "active" : ""}"
+        data-ritual-idx="${idx}"
+        onclick="activateRitualDrink(${idx})"
+      >
+        <span class="mono-xs accent-amber">${escapeHtml(drink.index)} &mdash; SIGNATURE HOUSE RITUAL</span>
+        <h3>${escapeHtml(drink.name)}</h3>
+        <p class="ritual-sensory-copy">${escapeHtml(drink.story)}</p>
+
+        <div class="ritual-specs-grid">
+          <div class="ritual-spec">
+            <span class="mono-xs muted">GLASSWARE &amp; ICE</span>
+            <strong>${escapeHtml(drink.glassware)}</strong>
+          </div>
+          <div class="ritual-spec">
+            <span class="mono-xs muted">SONIC PAIRING</span>
+            <strong>${escapeHtml(drink.music)}</strong>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <span class="mono-xs muted">${escapeHtml(drink.batch)}</span>
+          <button
+            type="button"
+            class="btn-magnetic btn-vermilion"
+            onclick="event.stopPropagation(); addToBarTab('${drink.id}')"
+            data-cursor="ADD +"
+          >
+            ADD TO BAR TAB &mdash; $${drink.price}
+          </button>
+        </div>
+      </article>
+    `
+  ).join("");
+
+  // Sync sticky left showcase as user scrolls through right narrative cards
+  const ritualObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const idx = Number(entry.target.getAttribute("data-ritual-idx"));
+          activateRitualDrink(idx);
+        }
+      });
+    },
+    { rootMargin: "-35% 0px -35% 0px", threshold: 0.1 }
+  );
+
+  document.querySelectorAll(".ritual-step").forEach((step) => ritualObserver.observe(step));
+  activateRitualDrink(0);
+}
+
+function activateRitualDrink(idx) {
+  const drink = RITUAL_DRINKS[idx];
+  if (!drink) return;
+  state.activeRitualIdx = idx;
+
+  document.querySelectorAll(".ritual-step").forEach((el, i) => {
+    el.classList.toggle("active", i === idx);
+  });
+
+  document.getElementById("ritualBatchTag").textContent = drink.batch;
+  document.getElementById("ritualIndexTag").textContent = drink.index;
+  document.getElementById("ritualAmbientGlow").style.background = drink.glow;
+
+  const imgEl = document.getElementById("ritualStageImg");
+  if (imgEl.src !== drink.image) {
+    imgEl.src = drink.image;
+    imgEl.alt = drink.name;
+  }
+
+  const gaugeMap = [
+    ["Smoky", drink.gauges.smoky],
+    ["Bitter", drink.gauges.bitter],
+    ["Citrus", drink.gauges.citrus],
+    ["Botanical", drink.gauges.botanical]
+  ];
+  gaugeMap.forEach(([key, val]) => {
+    const fill = document.getElementById(`gauge${key}`);
+    const num = document.getElementById(`gauge${key}Val`);
+    if (fill) {
+      fill.style.width = `${val}%`;
+      fill.style.background = drink.gaugeColor;
+    }
+    if (num) num.textContent = String(val);
   });
 }
 
-function startAudioLoop() {
-  const ctx = ensureAudioContext();
-  if (!ctx) return;
-  startVinylCrackle();
-  stopChordTimer();
-
-  const playNext = () => {
-    const track = VINYL_TRACKS[state.currentTrackIndex];
-    const chord = track.chords[chordStep % track.chords.length];
-    playWarmChord(chord);
-    chordStep += 1;
-  };
-
-  playNext();
-  chordTimer = setInterval(playNext, 2650);
-}
-
-function stopChordTimer() {
-  if (chordTimer) {
-    clearInterval(chordTimer);
-    chordTimer = null;
-  }
-}
-
-function toggleVinylPlayback(forcePlay = null) {
-  const nextState = forcePlay !== null ? forcePlay : !state.isPlaying;
-  state.isPlaying = nextState;
-
-  const disc = document.getElementById("vinylDisc");
-  const arm = document.getElementById("tonearm");
-  const eq = document.getElementById("eqBars");
-  const icon = document.getElementById("playPauseIcon");
-
-  disc.classList.toggle("spinning", state.isPlaying);
-  arm.classList.toggle("engaged", state.isPlaying);
-  eq.classList.toggle("playing", state.isPlaying);
-  icon.innerHTML = state.isPlaying ? "&#10074;&#10074;" : "&#9654;";
-
-  if (state.isPlaying) {
-    startAudioLoop();
-    const track = VINYL_TRACKS[state.currentTrackIndex];
-    showToast(`Now spinning: ${track.title}`);
-  } else {
-    stopChordTimer();
-    stopVinylCrackle();
-  }
-}
-
-function selectTrack(index, autoPlay = true) {
-  state.currentTrackIndex = (index + VINYL_TRACKS.length) % VINYL_TRACKS.length;
-  chordStep = 0;
-  renderTurntable();
-  if (autoPlay) {
-    toggleVinylPlayback(true);
-  }
-}
-
-function nextTrack() {
-  selectTrack(state.currentTrackIndex + 1, true);
-}
-
-function prevTrack() {
-  selectTrack(state.currentTrackIndex - 1, true);
-}
-
-function updateVinylVolume(val) {
-  state.volume = Number(val) / 100;
-  if (masterGain && audioCtx) {
-    masterGain.gain.setTargetAtTime(state.volume * 0.22, audioCtx.currentTime, 0.05);
-  }
-}
-
-function renderTurntable() {
-  const track = VINYL_TRACKS[state.currentTrackIndex];
-  document.getElementById("nowPlayingTitle").textContent = track.title;
-  document.getElementById("nowPlayingArtist").textContent = track.artist;
-  document.getElementById("vinylLabelCode").textContent = track.code;
-
-  const listEl = document.getElementById("trackList");
-  listEl.innerHTML = VINYL_TRACKS.map(
-    (t, idx) => `
-      <button
-        type="button"
-        class="track-item ${idx === state.currentTrackIndex ? "active" : ""}"
-        onclick="selectTrack(${idx}, true)"
-      >
-        <span><strong>${escapeHtml(t.code)}</strong> &middot; ${escapeHtml(t.title)}</span>
-        <small>${escapeHtml(t.duration)}</small>
-      </button>
-    `
-  ).join("");
-}
-
 // ============================================================================
-// 6. DAY CAFÉ / NIGHT BAR AMBIANCE TOGGLE
+// 8. SECTION 3: THE SPIRITS VAULT (ANTI-GRID & QUICK-VIEW)
 // ============================================================================
-function applyAmbianceTheme(theme) {
-  state.theme = theme;
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("rouge_lounge_theme", theme);
-
-  const isDay = theme === "day";
-  document.getElementById("modeIcon").innerHTML = isDay ? "&#9728;" : "&#9790;";
-  document.getElementById("modeLabel").textContent = isDay ? "Day Café" : "Night Bar";
-  document.getElementById("heroStatusText").textContent = isDay
-    ? "DAYLIGHT CAFÉ • SINGLE-ORIGIN ESPRESSO & AMBIENT VINYL"
-    : "NIGHT SESSION • ANALOG VINYL & CRAFT COCKTAILS";
-  document.getElementById("heroTitle").textContent = isDay
-    ? "Sunlit Espresso & Analog Vinyl Mornings."
-    : "Velvet Acoustics & Small-Batch Spirits.";
-  document.getElementById("heroSubtitle").textContent = isDay
-    ? "Start slow with hand-poured Ethiopian V60, ceremonial Uji matcha, and soft daytime jazz records—or stock your home bar with our wax-sealed bottled cocktails for tonight."
-    : "A Tokyo-meets-Paris hi-fi listening lounge pouring single-origin espresso by sunlight and smoked negronis, rare Japanese whiskies, and late-night vinyl sets after dusk. Order our bottled house cocktails straight to your door or reserve an acoustic booth.";
-
-  switchLoungeMenu(isDay ? "day" : "night");
+function setVaultCategory(cat) {
+  state.activeCategory = cat;
+  document.querySelectorAll(".vault-tab").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.cat === cat);
+  });
+  renderVaultGrid();
 }
 
-function toggleAmbianceMode() {
-  const next = state.theme === "night" ? "day" : "night";
-  applyAmbianceTheme(next);
-  showToast(
-    next === "day"
-      ? "Switched to Day Café Mode — Espresso menu & sunlit palette active."
-      : "Switched to Night Bar Mode — Late-night cocktail program active."
-  );
+function setFulfillmentMode(mode) {
+  state.fulfillment = mode;
+  document.querySelectorAll("[data-fulfill]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.fulfill === mode);
+  });
+  renderBarTab();
 }
 
-// ============================================================================
-// 7. BOTTLE SHOP CATALOG, VARIANT SELECTION & CART
-// ============================================================================
-function renderBottles() {
-  const grid = document.getElementById("bottleGrid");
-  let list = [...BOTTLE_CATALOG];
-
-  if (state.activeCategory !== "all") {
-    list = list.filter((b) => b.category === state.activeCategory);
-  }
-  if (state.searchQuery) {
-    const q = state.searchQuery.toLowerCase();
-    list = list.filter(
-      (b) =>
-        b.name.toLowerCase().includes(q) ||
-        b.category.toLowerCase().includes(q) ||
-        b.flavor.toLowerCase().includes(q) ||
-        b.notes.toLowerCase().includes(q)
-    );
-  }
-
-  if (state.sortBy === "price-asc") {
-    list.sort((a, b) => a.variants[0].price - b.variants[0].price);
-  } else if (state.sortBy === "price-desc") {
-    list.sort((a, b) => b.variants[0].price - a.variants[0].price);
-  } else if (state.sortBy === "abv-desc") {
-    list.sort((a, b) => b.abv - a.abv);
-  }
-
-  if (list.length === 0) {
-    grid.innerHTML = `<p class="muted" style="grid-column:1 / -1; text-align:center; padding:3rem 1rem;">No bottles match your search. Try "Negroni", "Whisky", or "Pinot".</p>`;
-    return;
-  }
+function renderVaultGrid() {
+  const grid = document.getElementById("vaultGrid");
+  const list =
+    state.activeCategory === "all"
+      ? VAULT_PRODUCTS
+      : VAULT_PRODUCTS.filter((p) => p.category === state.activeCategory);
 
   grid.innerHTML = list
-    .map((item) => {
-      const selectedIdx = state.selectedVariants[item.id] ?? 0;
-      const activeVariant = item.variants[selectedIdx] || item.variants[0];
-
+    .map((p) => {
+      const wideClass = p.wide && state.activeCategory === "all" ? "featured-wide" : "";
       return `
-        <article class="bottle-card">
-          <div class="bottle-media">
-            <img
-              src="${escapeHtml(item.image)}"
-              alt="${escapeHtml(item.name)}"
-              loading="lazy"
-              onerror="this.onerror=null;this.src='https://placehold.co/900x675/15141c/f5f1eb?text=ROUGE+SPIRITS';"
-            />
-            <div class="bottle-badges">
-              <span class="pill-crimson">${escapeHtml(item.badge)}</span>
-              <span class="pill-abv">${item.abv}% ABV</span>
+        <article class="vault-card ${wideClass}">
+          <div class="vault-card-media" onclick="openQuickView('${p.id}')" data-cursor="POUR">
+            <img class="primary-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+            <img class="hover-img" src="${escapeHtml(p.hoverImage)}" alt="${escapeHtml(p.name)} pour view" loading="lazy" />
+
+            <div class="vault-media-badges">
+              ${p.badge ? `<span class="cut-badge mono-xs">${escapeHtml(p.badge)}</span>` : `<span></span>`}
+              <span class="abv-badge mono-xs">${escapeHtml(p.abv)}</span>
+            </div>
+
+            <div class="vault-hover-actions" onclick="event.stopPropagation()">
+              <button type="button" class="btn-quick-add" onclick="addToBarTab('${p.id}')" data-cursor="ADD +">
+                QUICK ADD +
+              </button>
+              <button type="button" class="btn-tasting" onclick="openQuickView('${p.id}')" data-cursor="NOTES">
+                TASTING NOTES
+              </button>
             </div>
           </div>
-          <div class="bottle-body">
-            <div class="bottle-meta-row">
-              <span>${escapeHtml(item.category)}</span>
-              <span>${escapeHtml(item.flavor)}</span>
-            </div>
-            <h3>${escapeHtml(item.name)}</h3>
-            <p class="bottle-notes">${escapeHtml(item.notes)}</p>
-            <p class="bottle-price">₱${activeVariant.price.toLocaleString()}</p>
 
-            <div class="size-pills" role="group" aria-label="Choose bottle size for ${escapeHtml(item.name)}">
-              ${item.variants
-                .map(
-                  (v, idx) => `
-                  <button
-                    type="button"
-                    class="size-pill ${idx === selectedIdx ? "active" : ""}"
-                    onclick="selectBottleVariant('${item.id}', ${idx})"
-                  >${escapeHtml(v.label)}</button>
-                `
-                )
-                .join("")}
+          <div class="vault-card-body">
+            <div class="vault-card-top">
+              <h3>${escapeHtml(p.name)}</h3>
+              <span class="vault-price">$${p.price}</span>
             </div>
-
-            <button type="button" class="btn btn-primary btn-full" onclick="addBottleToCart('${item.id}')">
-              Add to Cellar Bag
-            </button>
+            <span class="vault-tasting-tag mono-xs">${escapeHtml(p.tag)}</span>
+            <span class="mono-xs muted" style="font-size:0.65rem;">${escapeHtml(p.volume)}</span>
           </div>
         </article>
       `;
@@ -607,105 +712,157 @@ function renderBottles() {
     .join("");
 }
 
-function selectBottleVariant(bottleId, variantIdx) {
-  state.selectedVariants[bottleId] = variantIdx;
-  renderBottles();
+function openQuickView(productId) {
+  const p = VAULT_PRODUCTS.find((item) => item.id === productId);
+  if (!p) return;
+
+  const content = document.getElementById("quickViewContent");
+  content.innerHTML = `
+    <div class="qv-photo">
+      <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />
+    </div>
+    <div class="qv-details">
+      <span class="mono-xs accent-amber">${escapeHtml(p.category)} &bull; ${escapeHtml(p.abv)} &bull; ${escapeHtml(p.volume)}</span>
+      <h3 id="qvTitle">${escapeHtml(p.name)}</h3>
+      <p class="mono-xs muted" style="margin:0 0 1rem;">${escapeHtml(p.tag)}</p>
+      <p style="font-size:0.94rem; color:rgba(244,240,232,0.85); margin:0 0 1.25rem;">${escapeHtml(p.ritual)}</p>
+
+      <div class="flavor-gauges" style="margin-bottom:1.35rem;">
+        <div class="gauge-row"><span class="mono-xs">SMOKY</span><div class="gauge-track"><div class="gauge-fill" style="width:${p.gauges.smoky}%;"></div></div><span class="mono-xs muted">${p.gauges.smoky}</span></div>
+        <div class="gauge-row"><span class="mono-xs">BITTER</span><div class="gauge-track"><div class="gauge-fill" style="width:${p.gauges.bitter}%;"></div></div><span class="mono-xs muted">${p.gauges.bitter}</span></div>
+        <div class="gauge-row"><span class="mono-xs">CITRUS</span><div class="gauge-track"><div class="gauge-fill" style="width:${p.gauges.citrus}%;"></div></div><span class="mono-xs muted">${p.gauges.citrus}</span></div>
+        <div class="gauge-row"><span class="mono-xs">BOTANICAL</span><div class="gauge-track"><div class="gauge-fill" style="width:${p.gauges.botanical}%;"></div></div><span class="mono-xs muted">${p.gauges.botanical}</span></div>
+      </div>
+
+      <p class="mono-xs muted" style="margin:0 0 1.4rem;">SONIC PAIRING: ${escapeHtml(p.music)}</p>
+
+      <button
+        type="button"
+        class="btn-magnetic btn-vermilion"
+        style="width:100%; justify-content:center;"
+        onclick="addToBarTab('${p.id}'); closeQuickView();"
+      >
+        ADD TO BAR TAB &mdash; $${p.price}
+      </button>
+    </div>
+  `;
+
+  document.getElementById("quickViewModal").classList.remove("hidden");
 }
 
-function addBottleToCart(bottleId) {
-  const item = BOTTLE_CATALOG.find((b) => b.id === bottleId);
-  if (!item) return;
-  const variantIdx = state.selectedVariants[bottleId] ?? 0;
-  const variant = item.variants[variantIdx] || item.variants[0];
-  const cartKey = `${item.id}::${variant.label}`;
+function closeQuickView() {
+  document.getElementById("quickViewModal").classList.add("hidden");
+}
 
-  const existing = state.cart.find((c) => c.key === cartKey);
+// ============================================================================
+// 9. SECTION 6: SLIDE-OVER "BAR TAB" LEDGER CART
+// ============================================================================
+function addToBarTab(productId) {
+  const prod =
+    productId === CRYSTAL_ICE_ITEM.id
+      ? CRYSTAL_ICE_ITEM
+      : VAULT_PRODUCTS.find((p) => p.id === productId);
+  if (!prod) return;
+
+  const existing = state.cart.find((c) => c.id === prod.id);
   if (existing) {
-    existing.quantity += 1;
+    existing.qty += 1;
   } else {
     state.cart.push({
-      key: cartKey,
-      id: item.id,
-      name: item.name,
-      variantLabel: variant.label,
-      price: variant.price,
-      abv: item.abv,
-      image: item.image,
-      quantity: 1
+      id: prod.id,
+      name: prod.name,
+      tag: prod.tag,
+      price: prod.price,
+      image: prod.image,
+      qty: 1
     });
   }
 
-  localStorage.setItem("rouge_lounge_cart", JSON.stringify(state.cart));
-  renderCart();
-  toggleCart(true);
-  showToast(`Added ${item.name} (${variant.label}) to your cellar bag.`);
+  localStorage.setItem("rouge_flagship_tab", JSON.stringify(state.cart));
+  renderBarTab();
+  toggleBarTab(true);
+  showToast(`Added ${prod.name} ($${prod.price}) to your Bar Tab.`);
 }
 
-function updateCartQty(cartKey, delta) {
-  const idx = state.cart.findIndex((c) => c.key === cartKey);
+function addCrystalIceUpsell() {
+  addToBarTab(CRYSTAL_ICE_ITEM.id);
+}
+
+function updateTabQty(itemId, delta) {
+  const idx = state.cart.findIndex((c) => c.id === itemId);
   if (idx === -1) return;
-  const nextQty = state.cart[idx].quantity + delta;
-  if (nextQty <= 0) state.cart.splice(idx, 1);
-  else state.cart[idx].quantity = nextQty;
+  const next = state.cart[idx].qty + delta;
+  if (next <= 0) state.cart.splice(idx, 1);
+  else state.cart[idx].qty = next;
 
-  localStorage.setItem("rouge_lounge_cart", JSON.stringify(state.cart));
-  renderCart();
+  localStorage.setItem("rouge_flagship_tab", JSON.stringify(state.cart));
+  renderBarTab();
 }
 
-function removeCartItem(cartKey) {
-  state.cart = state.cart.filter((c) => c.key !== cartKey);
-  localStorage.setItem("rouge_lounge_cart", JSON.stringify(state.cart));
-  renderCart();
-}
+function renderBarTab() {
+  const listEl = document.getElementById("barTabItems");
+  const headerCount = document.getElementById("headerTabCount");
+  const mobileCount = document.getElementById("mobileTabCount");
+  const mobileTotal = document.getElementById("mobileTabTotal");
+  const subtotalEl = document.getElementById("tabSubtotal");
+  const deliveryLabel = document.getElementById("tabDeliveryLabel");
+  const deliveryFeeEl = document.getElementById("tabDeliveryFee");
+  const grandTotalEl = document.getElementById("tabGrandTotal");
+  const progressText = document.getElementById("iceProgressText");
+  const progressPct = document.getElementById("iceProgressPct");
+  const progressFill = document.getElementById("iceProgressFill");
+  const upsellBox = document.getElementById("iceUpsellBox");
 
-function renderCart() {
-  const container = document.getElementById("cartItems");
-  const countEl = document.getElementById("cartCount");
-  const subtotalEl = document.getElementById("cartSubtotal");
-  const feeEl = document.getElementById("cartShippingFee");
-  const goalText = document.getElementById("shippingGoalText");
-  const goalPct = document.getElementById("shippingGoalPct");
-  const fillEl = document.getElementById("shippingFill");
+  const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+  const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const isPickup = state.fulfillment === "pickup";
+  const freeDelivery = isPickup || subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD;
+  const fee = freeDelivery ? 0 : DELIVERY_FEE;
+  const grand = subtotal + fee;
 
-  const totalQty = state.cart.reduce((s, c) => s + c.quantity, 0);
-  const subtotal = state.cart.reduce((s, c) => s + c.price * c.quantity, 0);
-  const freeShipping = subtotal >= FREE_DELIVERY_THRESHOLD || subtotal === 0;
-
-  countEl.textContent = totalQty;
-  subtotalEl.textContent = `₱${subtotal.toLocaleString("en-PH", { minimumFractionDigits: 2 })}`;
-  feeEl.textContent = subtotal === 0 ? "₱0.00" : freeShipping ? "FREE" : `₱${COURIER_FEE.toFixed(2)}`;
+  headerCount.textContent = String(totalQty);
+  mobileCount.textContent = String(totalQty);
+  mobileTotal.textContent = `$${grand.toFixed(2)}`;
+  subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+  deliveryLabel.textContent = isPickup ? "CHILLED AT TABLE SERVICE" : "60-MIN CHILLED COURIER";
+  deliveryFeeEl.textContent = subtotal === 0 ? "$0.00" : freeDelivery ? "COMPLIMENTARY" : `$${fee.toFixed(2)}`;
+  grandTotalEl.textContent = `$${grand.toFixed(2)}`;
 
   const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
-  fillEl.style.width = `${pct}%`;
-  goalPct.textContent = `${pct}%`;
-
+  progressFill.style.width = `${pct}%`;
+  progressPct.textContent = `${pct}%`;
   if (subtotal >= FREE_DELIVERY_THRESHOLD) {
-    goalText.innerHTML = `<strong style="color:var(--green);">Complimentary Chilled Courier Unlocked</strong>`;
+    progressText.textContent = "COMPLIMENTARY DELIVERY + THERMAL ICE PACK UNLOCKED";
+    progressText.style.color = "#C7FF4E";
   } else {
-    const rem = FREE_DELIVERY_THRESHOLD - subtotal;
-    goalText.textContent = `Add ₱${rem.toLocaleString()} more for complimentary chilled delivery`;
+    progressText.textContent = `ADD $${FREE_DELIVERY_THRESHOLD - subtotal} FOR FREE DELIVERY + THERMAL ICE PACK`;
+    progressText.style.color = "";
   }
 
+  // Hide crystal ice upsell if already added
+  const hasIce = state.cart.some((i) => i.id === CRYSTAL_ICE_ITEM.id);
+  upsellBox.classList.toggle("hidden", hasIce);
+
   if (state.cart.length === 0) {
-    container.innerHTML = `<p class="empty-state">Your cellar bag is empty. Pick a bottled cocktail or rare whisky to start your order.</p>`;
+    listEl.innerHTML = `<p class="mono-xs muted" style="text-align:center; padding:3rem 1rem;">YOUR BAR TAB IS EMPTY.<br/>SELECT A BOTTLE FROM THE VAULT TO BEGIN.</p>`;
     return;
   }
 
-  container.innerHTML = state.cart
+  listEl.innerHTML = state.cart
     .map(
       (item) => `
-      <div class="cart-row">
+      <div class="tab-line-item">
         <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" />
-        <div class="cart-row-info">
-          <div class="cart-row-top">
+        <div class="tab-item-info">
+          <div class="tab-item-top">
             <strong>${escapeHtml(item.name)}</strong>
-            <button type="button" class="remove-btn" onclick="removeCartItem('${escapeHtml(item.key)}')">Remove</button>
+            <span class="mono-xs accent-amber">$${(item.price * item.qty).toFixed(2)}</span>
           </div>
-          <span class="muted">${escapeHtml(item.variantLabel)} &bull; ${item.abv}% ABV &bull; ₱${item.price.toLocaleString()}</span>
-          <div class="qty-controls">
-            <button type="button" onclick="updateCartQty('${escapeHtml(item.key)}', -1)" aria-label="Decrease quantity">&minus;</button>
-            <span>${item.quantity}</span>
-            <button type="button" onclick="updateCartQty('${escapeHtml(item.key)}', 1)" aria-label="Increase quantity">+</button>
+          <span class="mono-xs muted" style="font-size:0.64rem;">${escapeHtml(item.tag)}</span>
+          <div class="tab-stepper">
+            <button type="button" onclick="updateTabQty('${item.id}', -1)" aria-label="Decrease quantity">&minus;</button>
+            <span class="mono-xs">${item.qty}</span>
+            <button type="button" onclick="updateTabQty('${item.id}', 1)" aria-label="Increase quantity">+</button>
           </div>
         </div>
       </div>
@@ -714,185 +871,205 @@ function renderCart() {
     .join("");
 }
 
-function handleCheckout(event) {
-  event.preventDefault();
-  if (state.cart.length === 0) {
-    showToast("Add at least one bottle to your cellar bag first.");
-    return;
-  }
-
-  const name = document.getElementById("checkoutName").value.trim();
-  const address = document.getElementById("checkoutAddress").value.trim();
-  const ageChecked = document.getElementById("checkoutAgeConfirm").checked;
-
-  if (!ageChecked) {
-    showToast("Please confirm you are of legal drinking age (18+/21+).");
-    return;
-  }
-
-  const subtotal = state.cart.reduce((s, c) => s + c.price * c.quantity, 0);
-  const fee = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : COURIER_FEE;
-  const order = {
-    code: "CLR-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
-    name,
-    address,
-    total: subtotal + fee,
-    items: state.cart.map((c) => `${c.quantity}× ${c.name} (${c.variantLabel})`),
-    createdAt: new Date().toLocaleString()
-  };
-
-  state.orders.unshift(order);
-  localStorage.setItem("rouge_lounge_orders", JSON.stringify(state.orders));
-  state.cart = [];
-  localStorage.removeItem("rouge_lounge_cart");
-
-  document.getElementById("checkoutForm").reset();
-  renderCart();
-  updatePassesCount();
-  toggleCart(false);
-  showToast(`Order ${order.code} confirmed (₱${order.total.toLocaleString()})! View it under My Passes.`);
-}
-
-// ============================================================================
-// 8. IN-HOUSE LOUNGE MENU
-// ============================================================================
-function switchLoungeMenu(tab) {
-  state.activeMenuTab = tab;
-  document.querySelectorAll(".menu-tab").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.menuTab === tab);
-  });
-
-  const headingMap = {
-    night: "Late-Night Cocktails & Rare Pours",
-    day: "Daytime Espresso & Bakery Counter",
-    bites: "Listening Room Plates & Bites"
-  };
-  document.getElementById("menuHeading").textContent = headingMap[tab] || headingMap.night;
-
-  const list = LOUNGE_MENUS[tab] || LOUNGE_MENUS.night;
-  document.getElementById("loungeMenuGrid").innerHTML = list
-    .map(
-      (item) => `
-      <div class="menu-item-card">
-        <div>
-          <h4>${escapeHtml(item.name)}</h4>
-          <p>${escapeHtml(item.desc)}</p>
-        </div>
-        <span class="menu-item-price">${escapeHtml(item.price)}</span>
-      </div>
-    `
-    )
-    .join("");
-}
-
-// ============================================================================
-// 9. BOOTH RESERVATIONS & MY PASSES MODAL
-// ============================================================================
-function openReservationModal(prefillNote = "") {
-  const dateInput = document.getElementById("resDate");
-  if (!dateInput.value) {
-    const today = new Date();
-    dateInput.value = today.toISOString().split("T")[0];
-  }
-  if (prefillNote) {
-    document.getElementById("resNote").value = prefillNote;
-  }
-  document.getElementById("reservationModal").classList.remove("hidden");
-}
-
-function closeReservationModal() {
-  document.getElementById("reservationModal").classList.add("hidden");
-}
-
-function handleReservationSubmit(event) {
-  event.preventDefault();
-  const reservation = {
-    code: "RGE-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
-    name: document.getElementById("resName").value.trim(),
-    email: document.getElementById("resEmail").value.trim(),
-    date: document.getElementById("resDate").value,
-    time: document.getElementById("resTime").value,
-    guests: document.getElementById("resGuests").value,
-    zone: document.getElementById("resZone").value,
-    note: document.getElementById("resNote").value.trim()
-  };
-
-  state.reservations.unshift(reservation);
-  localStorage.setItem("rouge_lounge_reservations", JSON.stringify(state.reservations));
-  document.getElementById("reservationForm").reset();
-  updatePassesCount();
-  closeReservationModal();
-  showToast(`Booth pass ${reservation.code} confirmed for ${reservation.guests} guests!`);
-}
-
-function updatePassesCount() {
-  const count = state.reservations.length + state.orders.length;
-  document.getElementById("passesCount").textContent = count;
-}
-
-function openPassesModal() {
-  const resList = document.getElementById("savedReservationsList");
-  const ordList = document.getElementById("savedOrdersList");
-
-  resList.innerHTML = state.reservations.length
-    ? state.reservations
-        .map(
-          (r) => `
-        <div class="saved-card">
-          <div class="saved-card-top">
-            <strong>${escapeHtml(r.code)} &bull; ${escapeHtml(r.zone)}</strong>
-            <span class="status-pill">Confirmed</span>
-          </div>
-          <div class="muted">${escapeHtml(r.date)} &bull; ${escapeHtml(r.time)} &bull; ${escapeHtml(r.guests)} Guests</div>
-          <div class="muted">Guest: ${escapeHtml(r.name)} (${escapeHtml(r.email)})</div>
-          ${r.note ? `<div style="margin-top:0.25rem;">Note: ${escapeHtml(r.note)}</div>` : ""}
-        </div>
-      `
-        )
-        .join("")
-    : `<p class="muted" style="font-size:0.84rem;">No booth reservations yet.</p>`;
-
-  ordList.innerHTML = state.orders.length
-    ? state.orders
-        .map(
-          (o) => `
-        <div class="saved-card">
-          <div class="saved-card-top">
-            <strong>${escapeHtml(o.code)} &bull; ₱${Number(o.total).toLocaleString()}</strong>
-            <span class="status-pill">Preparing</span>
-          </div>
-          <div class="muted">${escapeHtml(o.createdAt)}</div>
-          <div style="margin-top:0.25rem;">${escapeHtml(o.items.join(", "))}</div>
-          <div class="muted" style="margin-top:0.2rem;">Deliver to: ${escapeHtml(o.name)} — ${escapeHtml(o.address)}</div>
-        </div>
-      `
-        )
-        .join("")
-    : `<p class="muted" style="font-size:0.84rem;">No bottle orders placed yet.</p>`;
-
-  document.getElementById("passesModal").classList.remove("hidden");
-}
-
-function closePassesModal() {
-  document.getElementById("passesModal").classList.add("hidden");
-}
-
-// ============================================================================
-// 10. DRAWER, TOASTS & INITIALIZATION
-// ============================================================================
-function toggleCart(open) {
-  const drawer = document.getElementById("cartDrawer");
+function toggleBarTab(open) {
+  const drawer = document.getElementById("barTabDrawer");
   drawer.classList.toggle("open", open);
   drawer.setAttribute("aria-hidden", String(!open));
 }
 
+function handleTabCheckout(event) {
+  event.preventDefault();
+  if (state.cart.length === 0) {
+    showToast("Your Bar Tab is empty.");
+    return;
+  }
+  if (!document.getElementById("tabAgeCheck").checked) {
+    showToast("21+ legal drinking age confirmation is required.");
+    return;
+  }
+
+  const refCode = "RG-TAB-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const modeText =
+    state.fulfillment === "pickup" ? "chilled at your ROUGE Manila table tonight" : "dispatched via 60-min chilled courier";
+
+  state.cart = [];
+  localStorage.removeItem("rouge_flagship_tab");
+  renderBarTab();
+  toggleBarTab(false);
+  showToast(`Bar Tab ${refCode} settled — ${modeText}.`);
+}
+
+// ============================================================================
+// 10. SECTION 5: VELVET ROPE TABLE BOOKING, GUESTLIST & LOCKER MODALS
+// ============================================================================
+function selectBookingChip(group, btnEl) {
+  const parent = btnEl.parentElement;
+  parent.querySelectorAll(".arch-chip").forEach((c) => c.classList.remove("active"));
+  btnEl.classList.add("active");
+
+  if (group === "night") state.booking.night = btnEl.dataset.night;
+  if (group === "party") state.booking.party = btnEl.dataset.party;
+  if (group === "zone") {
+    state.booking.zone = btnEl.dataset.zone;
+    state.booking.minSpend = Number(btnEl.dataset.min || 380);
+    document.getElementById("bookingMinDisplay").textContent = `$${state.booking.minSpend} • ${state.booking.zone}`;
+  }
+}
+
+function togglePreorderBottle(btnEl) {
+  const id = btnEl.dataset.bottleId;
+  const active = btnEl.classList.toggle("active");
+  if (active) {
+    if (!state.booking.bottles.includes(id)) state.booking.bottles.push(id);
+  } else {
+    state.booking.bottles = state.booking.bottles.filter((b) => b !== id);
+  }
+}
+
+function jumpToTableBooking(nightLabel) {
+  const chips = document.querySelectorAll("#nightChips .arch-chip");
+  chips.forEach((c) => {
+    if (c.dataset.night === nightLabel) selectBookingChip("night", c);
+  });
+  document.getElementById("velvet-rope").scrollIntoView({ behavior: "smooth" });
+  showToast(`Selected ${nightLabel} — complete your booth reservation below.`);
+}
+
+function handleTableReservation(event) {
+  event.preventDefault();
+  const name = document.getElementById("bookingName").value.trim();
+  const code = "ROUGE-VIP-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+
+  // If user pre-selected bottles, queue them into the Bar Tab set to table pickup
+  if (state.booking.bottles.length > 0) {
+    setFulfillmentMode("pickup");
+    state.booking.bottles.forEach((id) => {
+      const prod = VAULT_PRODUCTS.find((p) => p.id === id);
+      if (prod && !state.cart.some((c) => c.id === prod.id)) {
+        state.cart.push({ id: prod.id, name: prod.name, tag: prod.tag, price: prod.price, image: prod.image, qty: 1 });
+      }
+    });
+    localStorage.setItem("rouge_flagship_tab", JSON.stringify(state.cart));
+    renderBarTab();
+  }
+
+  document.getElementById("tableBookingForm").reset();
+  showToast(`Pass ${code} confirmed for ${name} (${state.booking.zone} • ${state.booking.party} • ${state.booking.night}).`);
+}
+
+function openGuestlistModal(eventTitle) {
+  state.conciergeContext = eventTitle;
+  document.getElementById("conciergeEyebrow").textContent = "GUESTLIST // NO-CAMERA FLOOR";
+  document.getElementById("conciergeTitle").textContent = eventTitle;
+  document.getElementById("conciergeDesc").textContent = "Guestlist closes at 23:30 sharp. Entry remains subject to room capacity and 21+ verification at the velvet rope.";
+  document.getElementById("conciergeSubmitBtn").textContent = "CONFIRM GUESTLIST SPOT";
+  document.getElementById("conciergeModal").classList.remove("hidden");
+}
+
+function openLockerModal() {
+  state.conciergeContext = "Keyholder Private Locker Application";
+  document.getElementById("conciergeEyebrow").textContent = "KEYHOLDER // CHARRED OAK CELLAR";
+  document.getElementById("conciergeTitle").textContent = "Apply for a Private Bottle Locker";
+  document.getElementById("conciergeDesc").textContent = "Only 60 lockers exist in the Manila vault. Our concierge reviews applications weekly.";
+  document.getElementById("conciergeSubmitBtn").textContent = "SUBMIT LOCKER APPLICATION";
+  document.getElementById("conciergeModal").classList.remove("hidden");
+}
+
+function closeConciergeModal() {
+  document.getElementById("conciergeModal").classList.add("hidden");
+}
+
+function handleConciergeSubmit(event) {
+  event.preventDefault();
+  const name = document.getElementById("conciergeName").value.trim();
+  document.getElementById("conciergeForm").reset();
+  closeConciergeModal();
+  showToast(`${state.conciergeContext} received for ${name}. Confirmation dispatched.`);
+}
+
+function handleNewsletterSubmit(event) {
+  event.preventDefault();
+  const email = document.getElementById("newsletterEmail").value.trim();
+  document.getElementById("newsletterForm").reset();
+  showToast(`Added ${email} to ROUGE Secret Drops.`);
+}
+
+// ============================================================================
+// 11. THRESHOLD 21+ PILL, MENU OVERLAY & OPTIONAL 118 BPM VINYL AMBIENCE
+// ============================================================================
+function toggleAgePill() {
+  state.ageVerified = !state.ageVerified;
+  const pill = document.getElementById("ageVerifyPill");
+  const text = document.getElementById("ageVerifyText");
+  pill.classList.toggle("verified", state.ageVerified);
+  pill.setAttribute("aria-pressed", String(state.ageVerified));
+  text.textContent = state.ageVerified
+    ? "21+ LEGAL DRINKING AGE CONFIRMED • VELVET ROPE OPEN"
+    : "CLICK TO CONFIRM 21+ LEGAL DRINKING AGE FOR ENTRY";
+}
+
+function toggleMenuOverlay(open) {
+  document.getElementById("menuOverlay").classList.toggle("hidden", !open);
+}
+
+let soundCtx = null;
+let soundTimer = null;
+function toggleAmbientVinyl() {
+  const btn = document.getElementById("ambientSoundBtn");
+  const status = document.getElementById("ambientSoundStatus");
+  state.soundPlaying = !state.soundPlaying;
+  btn.classList.toggle("active", state.soundPlaying);
+
+  if (state.soundPlaying) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) {
+      if (!soundCtx) soundCtx = new Ctx();
+      if (soundCtx.state === "suspended") soundCtx.resume();
+      const chords = [
+        [146.83, 220.0, 261.63, 329.63],
+        [130.81, 196.0, 246.94, 293.66],
+        [116.54, 174.61, 207.65, 261.63]
+      ];
+      let step = 0;
+      const playChord = () => {
+        const now = soundCtx.currentTime;
+        chords[step % chords.length].forEach((f) => {
+          const osc = soundCtx.createOscillator();
+          const gain = soundCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.018, now + 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+          osc.connect(gain);
+          gain.connect(soundCtx.destination);
+          osc.start(now);
+          osc.stop(now + 2.5);
+        });
+        step++;
+      };
+      playChord();
+      soundTimer = setInterval(playChord, 2500);
+    }
+    status.textContent = "ON — SPINNING 118 BPM ROOM LOOP";
+    showToast("Room soundscape active.");
+  } else {
+    if (soundTimer) clearInterval(soundTimer);
+    soundTimer = null;
+    status.textContent = "OFF — PLAY 118 BPM VINYL LOOP";
+  }
+}
+
+// ============================================================================
+// 12. UTILITIES & BOOTSTRAP
+// ============================================================================
 function showToast(message) {
-  const container = document.getElementById("toastContainer");
-  const toast = document.createElement("div");
-  toast.className = "toast";
-  toast.textContent = message;
-  container.appendChild(toast);
-  setTimeout(() => toast.remove(), 3800);
+  const stack = document.getElementById("toastStack");
+  const el = document.createElement("div");
+  el.className = "toast-item";
+  el.textContent = message;
+  stack.appendChild(el);
+  setTimeout(() => el.remove(), 4200);
 }
 
 function escapeHtml(str) {
@@ -905,39 +1082,19 @@ function escapeHtml(str) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  applyAmbianceTheme(state.theme);
-  renderTurntable();
-  renderBottles();
-  renderCart();
-  updatePassesCount();
+  initCausticCanvas();
+  renderPourRitual();
+  renderVaultGrid();
+  renderBarTab();
+  initScrollChoreography();
+  initCursorAndPhysics();
 
-  // Category filter pills
-  document.querySelectorAll(".filter-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-      state.activeCategory = pill.dataset.category;
-      renderBottles();
-    });
-  });
-
-  // Search & sort
-  document.getElementById("shopSearch").addEventListener("input", (e) => {
-    state.searchQuery = e.target.value.trim();
-    renderBottles();
-  });
-
-  document.getElementById("shopSort").addEventListener("change", (e) => {
-    state.sortBy = e.target.value;
-    renderBottles();
-  });
-
-  // Escape key closes overlays
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      toggleCart(false);
-      closeReservationModal();
-      closePassesModal();
+      toggleBarTab(false);
+      toggleMenuOverlay(false);
+      closeQuickView();
+      closeConciergeModal();
     }
   });
 });
