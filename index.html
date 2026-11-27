@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROUGE — Vinyl Listening Bar, Café &amp; Craft Cocktail House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Glow Layers -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true"></span>
+        ROUGE<span class="brand-sub">LISTENING BAR</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#shop">Bottle Shop</a>
+        <a href="#lounge-menu">Bar &amp; Café Menu</a>
+        <a href="#vinyl-sessions">Vinyl Sessions</a>
+        <button type="button" class="nav-link-btn" onclick="openReservationModal()">Reserve Booth</button>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Day / Night Ambiance Toggle -->
+        <button
+          type="button"
+          id="modeToggleBtn"
+          class="mode-toggle-btn"
+          onclick="toggleAmbianceMode()"
+          aria-label="Switch between Night Bar and Day Café mode"
+        >
+          <span class="mode-icon" id="modeIcon" aria-hidden="true">&#9790;</span>
+          <span id="modeLabel">Night Bar</span>
+        </button>
+
+        <button type="button" class="icon-btn" onclick="openPassesModal()" title="View your reservations &amp; orders">
+          <span>My Passes</span>
+          <span id="passesCount" class="badge badge-muted">0</span>
+        </button>
+
+        <button type="button" class="icon-btn icon-btn-primary" onclick="toggleCart(true)" aria-label="Open bottle bag">
+          <span>Cellar Bag</span>
+          <span id="cartCount" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Interactive Spinning Vinyl Turntable -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="status-pill-row">
+          <span class="live-pulse" aria-hidden="true"></span>
+          <span id="heroStatusText" class="eyebrow-inline">NIGHT SESSION &bull; ANALOG VINYL &amp; CRAFT COCKTAILS</span>
+        </div>
+
+        <h1 id="heroTitle">Velvet Acoustics &amp; Small-Batch Spirits.</h1>
+        <p id="heroSubtitle" class="hero-sub">
+          A Tokyo-meets-Paris hi-fi listening lounge pouring single-origin espresso by sunlight and smoked negronis, rare Japanese whiskies, and late-night vinyl sets after dusk. Order our bottled house cocktails straight to your door or reserve an acoustic booth.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#shop" class="btn btn-primary">Shop Bottled Cocktails &amp; Spirits</a>
+          <button type="button" class="btn btn-outline" onclick="openReservationModal()">
+            Reserve Listening Booth
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>4,200+</strong>
+            <span>Pressings in the Vinyl Wall</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Small-Batch</strong>
+            <span>Bottled Cocktails &amp; Rare Pours</span>
+          </div>
+          <div class="hero-stat">
+            <strong>08:00 &mdash; 02:00</strong>
+            <span>Espresso Day &bull; Spirits Night</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Hi-Fi Vinyl Record Player Widget -->
+      <div class="turntable-card" aria-label="Interactive Vinyl Turntable">
+        <div class="turntable-header">
+          <div>
+            <span class="turntable-eyebrow">KLIPSCHORN HI-FI DECK &bull; 33⅓ RPM</span>
+            <strong id="nowPlayingTitle" class="now-playing-title">Midnight Shinjuku Jazz</strong>
+            <span id="nowPlayingArtist" class="now-playing-artist">Side A &mdash; Rouge House Trio (Tokyo Pressing)</span>
+          </div>
+          <div class="eq-bars" id="eqBars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="turntable-deck">
+          <div class="platter-ring">
+            <div id="vinylDisc" class="vinyl-disc">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-sheen"></div>
+              <div class="vinyl-label">
+                <span class="label-brand">ROUGE</span>
+                <span id="vinylLabelCode" class="label-code">RG-01</span>
+                <span class="spindle"></span>
+              </div>
+            </div>
+          </div>
+          <div id="tonearm" class="tonearm" aria-hidden="true">
+            <div class="tonearm-base"></div>
+            <div class="tonearm-rod"></div>
+            <div class="tonearm-head"></div>
+          </div>
+        </div>
+
+        <div class="turntable-controls">
+          <div class="transport-btns">
+            <button type="button" class="ctrl-btn" onclick="prevTrack()" aria-label="Previous record">&#9198;</button>
+            <button type="button" id="playPauseBtn" class="ctrl-btn ctrl-play" onclick="toggleVinylPlayback()" aria-label="Play or pause vinyl">
+              <span id="playPauseIcon">&#9654;</span>
+            </button>
+            <button type="button" class="ctrl-btn" onclick="nextTrack()" aria-label="Next record">&#9197;</button>
+          </div>
+
+          <div class="volume-control">
+            <span class="muted" style="font-size:0.75rem;">Vol</span>
+            <input type="range" id="vinylVolume" min="0" max="100" value="45" aria-label="Turntable volume" oninput="updateVinylVolume(this.value)" />
+          </div>
+        </div>
+
+        <div id="trackList" class="track-list" role="list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottled Cocktails, Spirits & Natural Wine Shop -->
+  <main id="shop" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">CELLAR &amp; BOTTLE SHOP</p>
+          <h2>Signature Cocktails, Spirits &amp; Wines</h2>
+          <p class="section-sub">Hand-batched in our listening room, wax-sealed to order, and delivered chilled across the metro. Must be 18+ to purchase alcohol.</p>
+        </div>
+
+        <div class="shop-toolbar">
+          <div class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="shopSearch" placeholder="Search Negroni, Whisky, Wine..." aria-label="Search bottles and cocktails" />
+          </div>
+
+          <select id="shopSort" class="select-control" aria-label="Sort bottles">
+            <option value="featured">Sort: Sommelier Pick</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="abv-desc">ABV: Strongest First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="filter-pills" role="tablist" aria-label="Bottle Shop Categories">
+        <button type="button" class="filter-pill active" data-category="all">All Bottles</button>
+        <button type="button" class="filter-pill" data-category="Bottled Cocktails">Bottled Cocktails</button>
+        <button type="button" class="filter-pill" data-category="Spirits & Whisky">Spirits &amp; Whisky</button>
+        <button type="button" class="filter-pill" data-category="Natural Wine">Natural Wine</button>
+        <button type="button" class="filter-pill" data-category="Tasting Sets">Tasting Sets</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="bottleGrid" class="bottle-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </main>
+
+  <!-- In-House Bar & Day Café Menu (Transforms with Day / Night Toggle) -->
+  <section id="lounge-menu" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow" id="menuEyebrow">IN-HOUSE POURING LIST</p>
+          <h2 id="menuHeading">Late-Night Cocktails &amp; Vinyl Bites</h2>
+          <p class="section-sub" id="menuDesc">Toggle Day Café / Night Bar mode at the top right—or switch tabs below—to explore our daytime espresso bar and evening cocktail program.</p>
+        </div>
+        <div class="menu-tabs" role="tablist">
+          <button type="button" class="menu-tab active" data-menu-tab="night" onclick="switchLoungeMenu('night')">Night Cocktails</button>
+          <button type="button" class="menu-tab" data-menu-tab="day" onclick="switchLoungeMenu('day')">Day Espresso &amp; Café</button>
+          <button type="button" class="menu-tab" data-menu-tab="bites" onclick="switchLoungeMenu('bites')">Bar Bites</button>
+        </div>
+      </div>
+
+      <div id="loungeMenuGrid" class="menu-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly Vinyl Sessions & Listening Room Highlights -->
+  <section id="vinyl-sessions" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">ANALOG CALENDAR</p>
+          <h2>This Week on the Decks</h2>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="openReservationModal()">Book a Booth for Any Set</button>
+      </div>
+
+      <div class="sessions-grid">
+        <article class="session-card">
+          <span class="session-day">THU &bull; 20:00 &mdash; 01:00</span>
+          <h3>Tokyo Jazz Kissa</h3>
+          <p class="muted">Rare 1970s Japanese pressings, modal jazz, and hinoki-smoked highballs poured over hand-carved ice.</p>
+          <div class="session-footer">
+            <span class="tag">Selector: Kenji Sato</span>
+            <button type="button" class="btn-link" onclick="openReservationModal('Tokyo Jazz Kissa (Thu)')">Reserve &rarr;</button>
+          </div>
+        </article>
+
+        <article class="session-card">
+          <span class="session-day">FRI &bull; 21:00 &mdash; 02:00</span>
+          <h3>Parisian Soul &amp; French House</h3>
+          <p class="muted">Warm analog grooves, vintage Rhône reds, and our signature clarified Crimson Negroni on tap.</p>
+          <div class="session-footer">
+            <span class="tag">Selector: Camille Laurent</span>
+            <button type="button" class="btn-link" onclick="openReservationModal('Parisian Soul (Fri)')">Reserve &rarr;</button>
+          </div>
+        </article>
+
+        <article class="session-card">
+          <span class="session-day">SAT &bull; 21:00 &mdash; 02:00</span>
+          <h3>Midnight City Pop &amp; Rare Grooves</h3>
+          <p class="muted">Shibuya funk, velvet synth ballads, and single-cask Japanese whisky flights served in crystal glassware.</p>
+          <div class="session-footer">
+            <span class="tag">Selector: Marco Reyes</span>
+            <button type="button" class="btn-link" onclick="openReservationModal('Midnight City Pop (Sat)')">Reserve &rarr;</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-Out Cellar Bag / Alcohol Cart Drawer -->
+  <aside id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" onclick="toggleCart(false)"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3>Your Cellar Bag</h3>
+          <span class="muted" style="font-size:0.78rem;">Chilled courier delivery &bull; 18+ ID required on drop-off</span>
+        </div>
+        <button type="button" class="close-btn" onclick="toggleCart(false)" aria-label="Close bag">&times;</button>
+      </div>
+
+      <!-- Free Chilled Delivery Progress Bar (Threshold ₱4,500) -->
+      <div class="shipping-bar-wrap">
+        <div class="shipping-bar-text">
+          <span id="shippingGoalText">Add ₱4,500 more for complimentary chilled delivery</span>
+          <strong id="shippingGoalPct">0%</strong>
+        </div>
+        <div class="shipping-track">
+          <div id="shippingFill" class="shipping-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="cartItems" class="drawer-body"></div>
+
+      <form id="checkoutForm" class="drawer-footer" onsubmit="handleCheckout(event)">
+        <div class="subtotal-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">₱0.00</strong>
+        </div>
+        <div class="subtotal-subrow">
+          <span>Chilled Courier Fee</span>
+          <span id="cartShippingFee">₱250.00</span>
+        </div>
+
+        <div class="checkout-fields">
+          <input type="text" id="checkoutName" class="input-control input-sm" placeholder="Recipient Full Name" required />
+          <input type="text" id="checkoutAddress" class="input-control input-sm" placeholder="Delivery Address / Bar Pickup Note" required />
+          <label class="checkbox-row">
+            <input type="checkbox" id="checkoutAgeConfirm" required />
+            <span>I confirm I am of legal drinking age (18+ / 21+) to purchase alcohol.</span>
+          </label>
+        </div>
+
+        <button type="submit" id="checkoutBtn" class="btn btn-primary btn-full">
+          Place Bottle Order
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Table & Listening Booth Reservation Modal -->
+  <div id="reservationModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+    <div class="modal-backdrop" onclick="closeReservationModal()"></div>
+    <div class="modal-card">
+      <button type="button" class="close-btn modal-close" onclick="closeReservationModal()" aria-label="Close modal">&times;</button>
+      <p class="eyebrow">ACOUSTIC SEATING</p>
+      <h3 id="resModalTitle">Reserve a Listening Booth</h3>
+      <p class="modal-desc">Hold a velvet booth or hi-fi bar seat. Bottle service and pre-chilled flights can be queued before you arrive.</p>
+
+      <form id="reservationForm" class="stack-form" onsubmit="handleReservationSubmit(event)">
+        <div class="form-two-col">
+          <div>
+            <label class="field-label" for="resName">Full Name</label>
+            <input type="text" id="resName" class="input-control" placeholder="Alex Rivera" required />
+          </div>
+          <div>
+            <label class="field-label" for="resEmail">Email / Contact</label>
+            <input type="email" id="resEmail" class="input-control" placeholder="alex@gmail.com" required />
+          </div>
+        </div>
+
+        <div class="form-two-col">
+          <div>
+            <label class="field-label" for="resDate">Date</label>
+            <input type="date" id="resDate" class="input-control" required />
+          </div>
+          <div>
+            <label class="field-label" for="resTime">Session Time</label>
+            <select id="resTime" class="input-control">
+              <option value="10:00 AM (Day Café)">10:00 AM &mdash; Morning Espresso</option>
+              <option value="02:00 PM (Day Café)">02:00 PM &mdash; Afternoon Listening</option>
+              <option value="07:30 PM (Evening Pour)" selected>07:30 PM &mdash; Evening Cocktails</option>
+              <option value="09:30 PM (Peak Vinyl)">09:30 PM &mdash; Peak Vinyl Session</option>
+              <option value="11:30 PM (Late Night)">11:30 PM &mdash; Late-Night Lounge</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-two-col">
+          <div>
+            <label class="field-label" for="resGuests">Guests</label>
+            <select id="resGuests" class="input-control">
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4" selected>4 Guests</option>
+              <option value="6">6 Guests (Booth)</option>
+              <option value="8">8 Guests (Velvet Room)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="resZone">Seating Zone</label>
+            <select id="resZone" class="input-control">
+              <option value="Klipschorn Acoustic Booth">Klipschorn Acoustic Booth</option>
+              <option value="Main Cocktail Bar">Main Cocktail Bar</option>
+              <option value="Private Crimson Velvet Room">Private Crimson Velvet Room</option>
+              <option value="Daytime Espresso Counter">Daytime Espresso Counter</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="resNote">Vinyl Request or Pre-Chilled Bottle (Optional)</label>
+          <input type="text" id="resNote" class="input-control" placeholder="e.g., Play Bill Evans / Pre-chill Rouge Smoked Negroni" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Confirm Reservation Pass</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- My Passes & Bottle Orders Modal -->
+  <div id="passesModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="passesModalTitle">
+    <div class="modal-backdrop" onclick="closePassesModal()"></div>
+    <div class="modal-card modal-wide">
+      <button type="button" class="close-btn modal-close" onclick="closePassesModal()" aria-label="Close passes">&times;</button>
+      <p class="eyebrow">GUEST CONCIERGE</p>
+      <h3 id="passesModalTitle">Your Booth Passes &amp; Cellar Orders</h3>
+      <p class="modal-desc">Saved locally in your browser. Present your booth code at the ROUGE velvet door.</p>
+
+      <div class="passes-grid">
+        <div>
+          <h4 class="sub-heading">Booth Reservations</h4>
+          <div id="savedReservationsList" class="saved-list"></div>
+        </div>
+        <div>
+          <h4 class="sub-heading">Bottle &amp; Cocktail Orders</h4>
+          <div id="savedOrdersList" class="saved-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-logo"><span class="brand-mark"></span>ROUGE<span class="brand-sub">LISTENING BAR</span></span>
+        <p class="muted" style="margin:0.35rem 0 0; font-size:0.84rem;">
+          42 Crimson Alley, Makati &bull; Espresso 08:00&ndash;17:00 &bull; Cocktails &amp; Vinyl 18:00&ndash;02:00
+        </p>
+      </div>
+      <div class="footer-right">
+        <span class="age-notice">18+ / 21+ ONLY &bull; PLEASE DRINK RESPONSIBLY</span>
+        <p class="muted" style="margin:0.25rem 0 0; font-size:0.82rem;">&copy; 2026 ROUGE Listening Bar &amp; Craft Spirits.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
