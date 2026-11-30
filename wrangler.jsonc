@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rouge",
+  "account_id": "f803d305d073dcc9c9c32bac71b6f233",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "assets": {
+    "directory": "."
+  }
+}

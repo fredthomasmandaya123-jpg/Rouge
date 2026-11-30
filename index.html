@@ -1108,6 +1108,25 @@
   <!-- Toast Notifications -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
+  <!-- Supabase JS v2 (Live Google OAuth for ROUGE Keyholder Access) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+  <script>
+    window.ROUGE_SUPABASE_URL = "https://qjjscoogjvgzepdkgxmx.supabase.co";
+    window.ROUGE_SUPABASE_KEY = "sb_publishable_eAq-nYnrTRtgLk_858CLow_t310cQYH";
+    if (window.supabase && typeof window.supabase.createClient === "function") {
+      window.supabaseClient = window.supabase.createClient(
+        window.ROUGE_SUPABASE_URL,
+        window.ROUGE_SUPABASE_KEY,
+        {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+          }
+        }
+      );
+    }
+  </script>
   <script src="src/assetsMap.js"></script>
   <script src="app.js"></script>
   <script src="src/peepholeCutscene.js"></script>

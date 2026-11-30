@@ -1819,12 +1819,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const sb = getSupabaseClient();
         if (sb) {
           try {
+            const redirectUrl = window.location.origin + window.location.pathname;
             const { error } = await sb.auth.signInWithOAuth({
               provider: "google",
-              options: { redirectTo: window.location.href }
+              options: { redirectTo: redirectUrl }
             });
             if (error) {
-              setError(error.message || "Google sign-in failed. Please try again.");
+              setError(error.message || "Google sign-in failed. Verify Google provider is enabled in Supabase Auth.");
               isConnecting = false;
               googleBtn.disabled = false;
               if (googleBtnText) googleBtnText.textContent = "Continue with Google";
@@ -1853,22 +1854,51 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Sync active Supabase Google session on page load if client is initialized
+    // Sync active Supabase Google session on page load & OAuth redirect callback
     const sb = getSupabaseClient();
     if (sb) {
       const mapSupaUser = (u) => ({
+        id: u.id,
         name: u.user_metadata?.full_name || u.user_metadata?.name || (u.email ? u.email.split("@")[0] : "Keyholder"),
         email: u.email || "",
         avatar: u.user_metadata?.avatar_url || u.user_metadata?.picture || DEFAULT_GOOGLE_AVATAR
       });
+
+      const syncProfileBestEffort = async (u) => {
+        try {
+          await sb.from("profiles").upsert(
+            {
+              id: u.id,
+              email: u.email || "",
+              full_name: u.user_metadata?.full_name || u.user_metadata?.name || "",
+              avatar_url: u.user_metadata?.avatar_url || u.user_metadata?.picture || "",
+              role: "customer"
+            },
+            { onConflict: "id" }
+          );
+        } catch {}
+      };
+
       sb.auth.getSession().then(({ data }) => {
         if (data && data.session && data.session.user) {
           setLoggedIn(mapSupaUser(data.session.user), false);
+          syncProfileBestEffort(data.session.user);
         }
       });
-      sb.auth.onAuthStateChange((_event, session) => {
+
+      sb.auth.onAuthStateChange((event, session) => {
         if (session && session.user) {
-          setLoggedIn(mapSupaUser(session.user), false);
+          setLoggedIn(mapSupaUser(session.user), event === "SIGNED_IN");
+          syncProfileBestEffort(session.user);
+          if (window.location.hash && window.location.hash.includes("access_token")) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+        } else if (event === "SIGNED_OUT") {
+          currentUser = null;
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch {}
+          renderSessionUI();
         }
       });
     }
