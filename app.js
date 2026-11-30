@@ -1707,6 +1707,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (avatarEl) avatarEl.src = currentUser.avatar || DEFAULT_GOOGLE_AVATAR;
         if (accountNameEl) accountNameEl.textContent = currentUser.name;
         if (accountEmailEl) accountEmailEl.textContent = currentUser.email;
+        const badgeEl = document.querySelector(".vr-account-badge");
+        if (badgeEl) {
+          badgeEl.innerHTML =
+            currentUser.role === "admin"
+              ? `<span class="vr-status-dot"></span> ROUGE ADMIN &bull; 21+`
+              : `<span class="vr-status-dot"></span> GOOGLE KEYHOLDER &bull; 21+`;
+        }
       }
       setError("");
     }
@@ -1755,6 +1762,7 @@ document.addEventListener("DOMContentLoaded", () => {
         name: user.name || "Elena Vance",
         email: user.email || "elena.vance@gmail.com",
         avatar: user.avatar || DEFAULT_GOOGLE_AVATAR,
+        role: user.role || "customer",
         provider: "google"
       };
       try {
@@ -1763,7 +1771,8 @@ document.addEventListener("DOMContentLoaded", () => {
       renderSessionUI();
       closeAuth();
       if (announce) {
-        vrShowToast(`SIGNED IN WITH GOOGLE — WELCOME, ${currentUser.name.toUpperCase()}`);
+        const prefix = currentUser.role === "admin" ? "ADMIN ACCESS GRANTED" : "SIGNED IN WITH GOOGLE";
+        vrShowToast(`${prefix} — WELCOME, ${currentUser.name.toUpperCase()}`);
       }
     }
 
@@ -1857,39 +1866,44 @@ document.addEventListener("DOMContentLoaded", () => {
     // Sync active Supabase Google session on page load & OAuth redirect callback
     const sb = getSupabaseClient();
     if (sb) {
-      const mapSupaUser = (u) => ({
+      const mapSupaUser = (u, profileRole) => ({
         id: u.id,
         name: u.user_metadata?.full_name || u.user_metadata?.name || (u.email ? u.email.split("@")[0] : "Keyholder"),
         email: u.email || "",
-        avatar: u.user_metadata?.avatar_url || u.user_metadata?.picture || DEFAULT_GOOGLE_AVATAR
+        avatar: u.user_metadata?.avatar_url || u.user_metadata?.picture || DEFAULT_GOOGLE_AVATAR,
+        role: profileRole || u.app_metadata?.role || "customer"
       });
 
-      const syncProfileBestEffort = async (u) => {
+      const syncProfileAndGetRole = async (u) => {
         try {
+          // Never send `role` on upsert so existing admin accounts are preserved!
           await sb.from("profiles").upsert(
             {
               id: u.id,
               email: u.email || "",
               full_name: u.user_metadata?.full_name || u.user_metadata?.name || "",
-              avatar_url: u.user_metadata?.avatar_url || u.user_metadata?.picture || "",
-              role: "customer"
+              avatar_url: u.user_metadata?.avatar_url || u.user_metadata?.picture || ""
             },
             { onConflict: "id" }
           );
-        } catch {}
+          const { data: prof } = await sb.from("profiles").select("role").eq("id", u.id).maybeSingle();
+          return prof?.role || u.app_metadata?.role || "customer";
+        } catch {
+          return u.app_metadata?.role || "customer";
+        }
       };
 
-      sb.auth.getSession().then(({ data }) => {
+      sb.auth.getSession().then(async ({ data }) => {
         if (data && data.session && data.session.user) {
-          setLoggedIn(mapSupaUser(data.session.user), false);
-          syncProfileBestEffort(data.session.user);
+          const role = await syncProfileAndGetRole(data.session.user);
+          setLoggedIn(mapSupaUser(data.session.user, role), false);
         }
       });
 
-      sb.auth.onAuthStateChange((event, session) => {
+      sb.auth.onAuthStateChange(async (event, session) => {
         if (session && session.user) {
-          setLoggedIn(mapSupaUser(session.user), event === "SIGNED_IN");
-          syncProfileBestEffort(session.user);
+          const role = await syncProfileAndGetRole(session.user);
+          setLoggedIn(mapSupaUser(session.user, role), event === "SIGNED_IN");
           if (window.location.hash && window.location.hash.includes("access_token")) {
             window.history.replaceState({}, document.title, window.location.pathname);
           }
