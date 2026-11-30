@@ -3989,3 +3989,160 @@ body.cutscene-locked {
   30% { opacity: 1; transform: translate(-50%, -50%) scale(1.22) rotate(32deg); }
   100% { opacity: 0; transform: translate(-50%, -50%) scale(0.55) rotate(68deg); }
 }
+
+
+/* ============================================================================
+   GOOGLE-ONLY VELVET-ROPE KEYHOLDER AUTH MODAL & ACCOUNT STATE STYLES
+   ============================================================================ */
+.vr-auth-glow {
+  background: radial-gradient(circle, rgba(200, 29, 53, 0.30) 0%, rgba(212, 155, 75, 0.22) 48%, transparent 72%);
+}
+
+.vr-auth-subcopy {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(244, 240, 232, 0.74);
+}
+
+.vr-age-gate-row {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--vr-border);
+  background: rgba(10, 9, 9, 0.65);
+  color: rgba(244, 240, 232, 0.85);
+  margin: 0 0 18px;
+  transition: border-color 0.2s ease;
+}
+
+.vr-age-gate-row.is-invalid {
+  border-color: rgba(200, 29, 53, 0.75);
+}
+
+.vr-age-gate-row input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: #C81D35;
+}
+
+.vr-auth-error {
+  border: 1px solid rgba(200, 29, 53, 0.55);
+  background: rgba(200, 29, 53, 0.14);
+  color: #FFC1C9;
+}
+
+/* High-Craft Alabaster Continue With Google Pill Button */
+.vr-google-pill-btn {
+  width: 100%;
+  height: 50px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 232, 0.9);
+  background: #F4F0E8;
+  color: #0A0909;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s var(--vr-ease), box-shadow 0.25s var(--vr-ease), opacity 0.2s ease;
+}
+
+.vr-google-pill-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(200, 29, 53, 0.38), 0 0 0 1px rgba(200, 29, 53, 0.45);
+}
+
+.vr-google-pill-btn:disabled {
+  opacity: 0.68;
+  cursor: wait;
+  transform: none;
+}
+
+.vr-auth-footnote {
+  margin: 16px 0 0;
+  text-align: center;
+  color: rgba(244, 240, 232, 0.42);
+}
+
+/* Signed-In Account Card inside Modal */
+.vr-account-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--vr-border);
+  background: rgba(10, 9, 9, 0.72);
+  margin-bottom: 16px;
+}
+
+.vr-account-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(200, 29, 53, 0.6);
+  background: #1C1A19;
+  flex-shrink: 0;
+}
+
+.vr-account-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.vr-account-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--vr-absinthe);
+}
+
+.vr-account-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--vr-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vr-account-email {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--vr-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vr-signout-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 29, 53, 0.55);
+  background: rgba(200, 29, 53, 0.14);
+  color: var(--vr-ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--vr-ease);
+}
+
+.vr-signout-btn:hover {
+  background: #C81D35;
+  border-color: #C81D35;
+  transform: translateY(-1px);
+}

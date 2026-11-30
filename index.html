@@ -222,10 +222,10 @@
       </nav>
 
       <aside class="vr-menu-aside">
-        <span class="vr-eyebrow" id="vrMenuAuthEyebrow">KEYHOLDER ACCESS &bull; 21+</span>
-        <h3 id="vrMenuAuthHeading">Unlock Private Locker &amp; Fast Delivery</h3>
-        <p id="vrMenuAuthCopy">Sign in to save your Bar Tab, pre-chill bottles for your midnight table, and claim limited batch drops.</p>
-        <button id="vrMenuAuthBtn" class="vr-btn-primary" type="button">SIGN IN / JOIN VAULT</button>
+        <span class="vr-eyebrow" id="vrMenuAuthEyebrow">ROUGE // KEYHOLDER ACCESS &bull; 21+</span>
+        <h3 id="vrMenuAuthHeading">Enter With Google</h3>
+        <p id="vrMenuAuthCopy">Continue with Google to sync your PHP Bar Tab, reserve midnight tables, and unlock chilled local delivery.</p>
+        <button id="vrMenuAuthBtn" class="vr-btn-primary" type="button">SIGN IN WITH GOOGLE</button>
 
         <div class="vr-aside-meta">
           <div class="vr-aside-row">
@@ -611,7 +611,7 @@
               REQUEST CELLAR SEATING
             </button>
             <button type="button" class="btn-magnetic btn-alabaster-outline" onclick="addCellarFlightToTab()" data-cursor="ADD +">
-              ADD CELLAR FLIGHT &mdash; $110
+              ADD CELLAR FLIGHT &mdash; &#8369;7,020
             </button>
           </div>
         </div>
@@ -666,7 +666,7 @@
             <h3>RESIDENT NIGHT: KENJI SATO</h3>
             <p>118 BPM deep house, Tokyo dub plates, and smoked hinoki highballs poured over hand-sawed crystal blocks.</p>
             <div class="event-meta mono-xs">
-              <span>BOTTLE SERVICE MINIMUM &bull; $320</span>
+              <span>BOTTLE SERVICE MINIMUM &bull; &#8369;20,420</span>
               <span>DOOR &bull; GUESTLIST ONLY</span>
             </div>
             <div class="event-actions">
@@ -687,7 +687,7 @@
             <h3>AFTERHOURS: CAMILLE LAURENT</h3>
             <p>Four hours of French boogie, broken beat, and rare Rhône reds with the vault cellar unlocked until sunrise.</p>
             <div class="event-meta mono-xs">
-              <span>BOTTLE SERVICE MINIMUM &bull; $380</span>
+              <span>BOTTLE SERVICE MINIMUM &bull; &#8369;22,330</span>
               <span>CAPACITY &bull; 110 GUESTS</span>
             </div>
             <div class="event-actions">
@@ -769,9 +769,9 @@
             <div class="selector-group">
               <label class="mono-xs muted">03. TABLE ZONE</label>
               <div class="chip-row" id="zoneChips">
-                <button type="button" class="arch-chip" data-zone="MAIN FLOOR" data-min="240" onclick="selectBookingChip('zone', this)">MAIN FLOOR</button>
-                <button type="button" class="arch-chip active" data-zone="BOOTH" data-min="380" onclick="selectBookingChip('zone', this)">BOOTH</button>
-                <button type="button" class="arch-chip" data-zone="PRIVATE CELLAR" data-min="650" onclick="selectBookingChip('zone', this)">PRIVATE CELLAR</button>
+                <button type="button" class="arch-chip" data-zone="MAIN FLOOR" data-min="15315" onclick="selectBookingChip('zone', this)">MAIN FLOOR</button>
+                <button type="button" class="arch-chip active" data-zone="BOOTH" data-min="22330" onclick="selectBookingChip('zone', this)">BOOTH</button>
+                <button type="button" class="arch-chip" data-zone="PRIVATE CELLAR" data-min="41475" onclick="selectBookingChip('zone', this)">PRIVATE CELLAR</button>
               </div>
             </div>
           </div>
@@ -780,16 +780,16 @@
             <label class="mono-xs muted">04. PRE-CHILL BOTTLES AT YOUR TABLE (OPTIONAL)</label>
             <div class="preorder-bottle-row" id="preorderBottles">
               <button type="button" class="arch-chip" data-bottle-id="bc-01" onclick="togglePreorderBottle(this)">
-                SMOKED OLD FASHIONED ($48)
+                SMOKED OLD FASHIONED (&#8369;3,065)
               </button>
               <button type="button" class="arch-chip" data-bottle-id="bc-02" onclick="togglePreorderBottle(this)">
-                CRIMSON VELVET COSMO ($46)
+                CRIMSON VELVET COSMO (&#8369;2,935)
               </button>
               <button type="button" class="arch-chip" data-bottle-id="rs-01" onclick="togglePreorderBottle(this)">
-                ROSE GOLD CHAMPAGNE ($145)
+                ROSE GOLD CHAMPAGNE (&#8369;11,485)
               </button>
-              <button type="button" class="arch-chip" data-bottle-id="cp-01" onclick="togglePreorderBottle(this)">
-                MIDNIGHT TABLE PACK ($185)
+              <button type="button" class="arch-chip" data-bottle-id="cp-03" onclick="togglePreorderBottle(this)">
+                ICE-COLD CRAFT BEER (&#8369;385)
               </button>
             </div>
           </div>
@@ -808,7 +808,7 @@
           <div class="velvet-summary-bar">
             <div>
               <span class="mono-xs muted">ESTIMATED TABLE MINIMUM</span>
-              <strong id="bookingMinDisplay" class="mono-md">$380 &bull; BOOTH</strong>
+              <strong id="bookingMinDisplay" class="mono-md">&#8369;22,330 &bull; BOOTH</strong>
             </div>
             <button type="submit" class="btn-magnetic btn-vermilion" data-cursor="CONFIRM">
               CONFIRM TABLE PASS
@@ -917,7 +917,7 @@
   <div class="mobile-sticky-bar">
     <button type="button" class="mobile-bar-tab" onclick="toggleBarTab(true)">
       <span class="mono-xs">BAR TAB (<span id="mobileTabCount">0</span>)</span>
-      <strong id="mobileTabTotal" class="mono-xs">$0.00</strong>
+      <strong id="mobileTabTotal" class="mono-xs">&#8369;0</strong>
     </button>
     <a href="#velvet-rope" class="mobile-bar-book mono-xs">BOOK TABLE</a>
   </div>
@@ -937,7 +937,7 @@
   </div>
 
   <!-- ========================================================================
-       VELVET-ROPE LOGIN / REGISTER MODAL (SUPABASE-READY + DEMO VIP LOGIN)
+       GOOGLE-ONLY VELVET-ROPE KEYHOLDER AUTH MODAL (SUPABASE OAUTH + LOCAL FALLBACK)
        ======================================================================== -->
   <div id="vrAuthBackdrop" class="vr-auth-backdrop" aria-hidden="true">
     <div class="vr-auth-modal" role="dialog" aria-modal="true" aria-labelledby="vrAuthTitle">
@@ -945,64 +945,61 @@
 
       <div class="vr-auth-top">
         <div>
-          <span class="vr-eyebrow">VELVET ROPE // MEMBER ACCESS</span>
-          <h2 id="vrAuthTitle" class="vr-auth-title">Enter The Vault</h2>
+          <span class="vr-eyebrow">ROUGE // KEYHOLDER ACCESS</span>
+          <h2 id="vrAuthTitle" class="vr-auth-title">Enter With Google</h2>
         </div>
         <button id="vrAuthClose" class="vr-close-btn" type="button" aria-label="Close Sign In">&#10005;</button>
       </div>
 
-      <div class="vr-auth-tabs" role="tablist">
-        <button class="vr-tab is-active" data-mode="login" type="button" role="tab" aria-selected="true">Sign In</button>
-        <button class="vr-tab" data-mode="signup" type="button" role="tab" aria-selected="false">Join Vault</button>
+      <!-- SIGNED-OUT VIEW: Google-Only Auth + Required 21+ Checkbox -->
+      <div id="vrAuthSignedOut" class="vr-auth-view">
+        <p class="vr-auth-subcopy">
+          Continue with your Google account to sync your PHP Bar Tab, reserve midnight tables, and unlock chilled local delivery.
+        </p>
+
+        <div id="vrAuthError" class="vr-auth-error" role="alert"></div>
+
+        <label class="vr-check-row vr-age-gate-row">
+          <input id="vrAgeCheck" type="checkbox" />
+          <span>I confirm I am of legal drinking age (21+ in the Philippines).</span>
+        </label>
+
+        <button id="vrGoogleBtn" class="vr-google-pill-btn" type="button">
+          <svg class="vr-google-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.2 7.2 0 0 1 0-4.58v-3.1H1.28a12 12 0 0 0 0 10.78l4-3.1z"/>
+            <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1c.95-2.84 3.6-4.95 6.72-4.95z"/>
+          </svg>
+          <span id="vrGoogleBtnText">Continue with Google</span>
+        </button>
+
+        <p class="vr-auth-footnote mono-micro">
+          GOOGLE AUTHENTICATION ONLY &bull; 21+ VERIFIED
+        </p>
       </div>
 
-      <div class="vr-oauth-grid">
-        <button class="vr-oauth-btn" data-oauth="google" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.8-5.4 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.3 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12S6.7 21.6 12 21.6c6.9 0 9.6-4.8 9.6-7.3 0-.5-.1-.9-.1-1.3H12z"/>
-          </svg>
-          <span>Google</span>
-        </button>
-        <button class="vr-oauth-btn" data-oauth="facebook" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
-            <path d="M22 12.07C22 6.5 17.52 2 12 2S2 6.5 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z"/>
-          </svg>
-          <span>Facebook</span>
-        </button>
-      </div>
-
-      <div class="vr-divider">OR WITH EMAIL</div>
-
-      <div id="vrAuthError" class="vr-auth-error" role="alert"></div>
-
-      <form id="vrAuthForm" novalidate>
-        <div class="vr-field" id="vrNameField" style="display: none;">
-          <label for="vrFullName">Full Name</label>
-          <input id="vrFullName" class="vr-input" type="text" placeholder="Elena Vance" autocomplete="name" />
-        </div>
-
-        <div class="vr-field">
-          <label for="vrEmail">Email Address</label>
-          <input id="vrEmail" class="vr-input" type="email" placeholder="guest@clubvault.com" autocomplete="email" required />
-        </div>
-
-        <div class="vr-field">
-          <label for="vrPassword">Password</label>
-          <div class="vr-input-wrap">
-            <input id="vrPassword" class="vr-input" type="password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" autocomplete="current-password" required />
-            <button id="vrTogglePass" class="vr-toggle-pass" type="button">SHOW</button>
+      <!-- SIGNED-IN ACCOUNT VIEW: Profile Photo, Name, Email & Sign Out -->
+      <div id="vrAuthSignedIn" class="vr-auth-view hidden">
+        <div class="vr-account-card">
+          <img id="vrAccountAvatar" class="vr-account-avatar" src="" alt="Google profile photo" />
+          <div class="vr-account-meta">
+            <span class="vr-account-badge mono-micro">
+              <span class="vr-status-dot"></span> GOOGLE KEYHOLDER &bull; 21+
+            </span>
+            <strong id="vrAccountName" class="vr-account-name">Elena Vance</strong>
+            <span id="vrAccountEmail" class="vr-account-email">elena.vance@gmail.com</span>
           </div>
         </div>
 
-        <label id="vrAgeRow" class="vr-check-row" style="display: none;">
-          <input id="vrAgeCheck" type="checkbox" />
-          <span>I confirm I am of legal drinking age (21+).</span>
-        </label>
+        <p class="vr-auth-subcopy" style="margin-bottom: 18px;">
+          Your PHP Bar Tab, midnight table passes, and Cebu chilled delivery preferences are synced to your Google account.
+        </p>
 
-        <button id="vrSubmitBtn" class="vr-btn-primary" type="submit">UNLOCK ACCESS</button>
-      </form>
-
-      <button id="vrDemoLogin" class="vr-demo-link" type="button">Instant Demo VIP Login (Test Account)</button>
+        <button id="vrSignOutBtn" class="vr-signout-btn" type="button">
+          SIGN OUT OF ROUGE
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1053,10 +1050,10 @@
         </button>
       </div>
 
-      <!-- Free Delivery / Thermal Ice-Pack Progress Bar ($120 Threshold) -->
+      <!-- Free Delivery / Thermal Ice-Pack Progress Bar (₱5,100 Threshold) -->
       <div class="ice-progress-box">
         <div class="ice-progress-top mono-xs">
-          <span id="iceProgressText">ADD $120 FOR FREE DELIVERY + THERMAL ICE PACK</span>
+          <span id="iceProgressText">ADD &#8369;5,100 FOR FREE DELIVERY + THERMAL ICE PACK</span>
           <span id="iceProgressPct">0%</span>
         </div>
         <div class="ice-progress-track">
@@ -1072,10 +1069,10 @@
         <div>
           <span class="mono-xs accent-amber">BARTENDER ESSENTIAL</span>
           <strong>Hand-Carved Crystal Ice Cubes (6 Blocks)</strong>
-          <span class="mono-xs muted">$12 &bull; CLEAR SLOW-MELT</span>
+          <span class="mono-xs muted">&#8369;765 &bull; CLEAR SLOW-MELT</span>
         </div>
         <button type="button" class="upsell-add-btn mono-xs" onclick="addCrystalIceUpsell()" data-cursor="ADD +">
-          + ADD $12
+          + ADD &#8369;765
         </button>
       </div>
 
@@ -1084,15 +1081,15 @@
         <div class="ledger-totals mono-xs">
           <div class="ledger-row">
             <span class="muted">SUBTOTAL</span>
-            <span id="tabSubtotal">$0.00</span>
+            <span id="tabSubtotal">&#8369;0</span>
           </div>
           <div class="ledger-row">
             <span class="muted" id="tabDeliveryLabel">60-MIN CHILLED COURIER</span>
-            <span id="tabDeliveryFee">$0.00</span>
+            <span id="tabDeliveryFee">&#8369;0</span>
           </div>
           <div class="ledger-row ledger-grand">
             <span>TOTAL DUE</span>
-            <strong id="tabGrandTotal">$0.00</strong>
+            <strong id="tabGrandTotal">&#8369;0</strong>
           </div>
         </div>
 

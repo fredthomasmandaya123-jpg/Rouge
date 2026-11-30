@@ -5,8 +5,21 @@
 // ============================================================================
 
 const A = window.ROUGE_ASSETS;
-const FREE_DELIVERY_THRESHOLD = 120;
-const DELIVERY_FEE = 14;
+// Real-money PHP currency conversion (1 USD = ₱63.81 PHP, rounded to nearest ₱5)
+const FREE_DELIVERY_THRESHOLD = 5100; // $80 -> ₱5,100
+const DELIVERY_FEE = 895;             // $14 -> ₱895
+
+const phpFormatter = new Intl.NumberFormat("en-PH", {
+  style: "currency",
+  currency: "PHP",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0
+});
+
+function formatPHP(amount) {
+  return phpFormatter.format(Math.round(Number(amount) || 0));
+}
+window.formatPHP = formatPHP;
 
 // 1. SECTION 2: THE POUR RITUAL (3 SIGNATURE SENSORY SHOWCASES)
 // Color-matched ambient backlights:
@@ -19,7 +32,7 @@ const RITUAL_DRINKS = [
     index: "01 / 03",
     name: "Smoked Hinoki Old Fashioned",
     batch: "28.5% ABV • 500ML • BATCH 014",
-    price: 48,
+    price: 3065, // $48 -> ₱3,065
     glow: "radial-gradient(circle at 50% 42%, rgba(212, 155, 75, 0.42), transparent 64%)",
     glowLabel: "AMBIENT // WARM AGED AMBER",
     gaugeColor: "#D49B4B",
@@ -36,7 +49,7 @@ const RITUAL_DRINKS = [
     index: "02 / 03",
     name: "Crimson Velvet Cosmopolitan",
     batch: "24.5% ABV • 500ML • BATCH 021",
-    price: 46,
+    price: 2935, // $46 -> ₱2,935
     glow: "radial-gradient(circle at 50% 42%, rgba(217, 78, 40, 0.42), transparent 64%)",
     glowLabel: "AMBIENT // VERMILION CRANBERRY",
     gaugeColor: "#D94E28",
@@ -53,7 +66,7 @@ const RITUAL_DRINKS = [
     index: "03 / 03",
     name: "Rose Gold Champagne Spritz",
     batch: "14.5% ABV • 750ML • BATCH 009",
-    price: 54,
+    price: 3445, // $54 -> ₱3,445
     glow: "radial-gradient(circle at 50% 42%, rgba(230, 164, 180, 0.40), transparent 64%)",
     glowLabel: "AMBIENT // CHAMPAGNE ROSE GOLD",
     gaugeColor: "#E6A4B4",
@@ -69,10 +82,7 @@ const RITUAL_DRINKS = [
 
 // 2. SECTION 3: THE SPIRITS VAULT — EXACTLY 18 ITEMS MATCHING TAB COUNTS
 // Counts: Bottled Cocktails [06], Rare Spirits [05], Club Packs [04], Zero-Proof [03] = 18 Total
-// Small-file guardrail:
-// - Featured wide cards use ONLY the heaviest local assets (138–155 KB)
-// - Lightweight assets (THUMB_GIN 41 KB, THUMB_MARTINI 60 KB) are strictly reserved for
-//   compact 64x80px Bar Tab thumbnails and heavily blurred ambient washes.
+// All prices in real Philippine Peso (1 USD = ₱63.81, rounded to nearest ₱5)
 const VAULT_PRODUCTS = [
   // BOTTLED COCKTAILS [06]
   {
@@ -82,7 +92,7 @@ const VAULT_PRODUCTS = [
     tag: "WHISKY • HINOKI • BLACK SUGAR",
     abv: "28.5% ABV",
     volume: "500ML • BATCH 014",
-    price: 48,
+    price: 3065, // $48 -> ₱3,065
     wide: true,
     badge: "BARTENDER'S CUT",
     image: A.DRINK_1,       // quadro-whisky.jpg (155 KB)
@@ -99,7 +109,7 @@ const VAULT_PRODUCTS = [
     tag: "VODKA • CRANBERRY • BLOOD ORANGE",
     abv: "24.5% ABV",
     volume: "500ML • BATCH 021",
-    price: 46,
+    price: 2935, // $46 -> ₱2,935
     wide: false,
     badge: "",
     image: A.DRINK_2,       // cosmopolitan.jpg (107 KB)
@@ -116,7 +126,7 @@ const VAULT_PRODUCTS = [
     tag: "BRUT ROSÉ • WHITE PEACH • PEPPERCORN",
     abv: "14.5% ABV",
     volume: "750ML • BATCH 009",
-    price: 54,
+    price: 3445, // $54 -> ₱3,445
     wide: false,
     badge: "",
     image: A.DRINK_3,       // pink-champagne.jpg (145 KB — alabaster matte)
@@ -133,7 +143,7 @@ const VAULT_PRODUCTS = [
     tag: "GIN • BLOOD ORANGE • CACAO",
     abv: "24.5% ABV",
     volume: "500ML • BATCH 011",
-    price: 49,
+    price: 3125, // $49 -> ₱3,125
     wide: false,
     badge: "",
     image: A.DRINK_4,       // vinyl-tray-cocktails.jpg (95 KB)
@@ -145,12 +155,12 @@ const VAULT_PRODUCTS = [
   },
   {
     id: "bc-05",
-    name: "Ruby Grapefruit Vesper Coupe",
+    name: "Ruby Grapefruit Vesper Coupe (Glass)",
     category: "Bottled Cocktails",
-    tag: "DRY GIN • LILLET • RUBY GRAPEFRUIT",
+    tag: "SIGNATURE POUR • DRY GIN • RUBY GRAPEFRUIT",
     abv: "25.0% ABV",
-    volume: "500ML • BATCH 018",
-    price: 45,
+    volume: "120ML • SINGLE CHILLED GLASS",
+    price: 895, // $14 -> ₱895
     wide: false,
     badge: "",
     image: A.DRINK_6,       // grapefruit-coupe-art.jpg (69 KB — alabaster matte)
@@ -167,7 +177,7 @@ const VAULT_PRODUCTS = [
     tag: "RYE • AMARO • MARASCHINO",
     abv: "27.0% ABV",
     volume: "500ML • BATCH 006",
-    price: 56,
+    price: 3575, // $56 -> ₱3,575
     wide: false,
     badge: "",
     image: A.CLUB_2,        // rouge-bar-interior.jpg (105 KB)
@@ -183,10 +193,10 @@ const VAULT_PRODUCTS = [
     id: "rs-01",
     name: "Premier Cru Rose Gold Champagne",
     category: "Rare Spirits",
-    tag: "PINOT NOIR • WILD STRAWBERRY • BRIOChe",
+    tag: "PINOT NOIR • WILD STRAWBERRY • BRIOCHE",
     abv: "12.5% ABV",
     volume: "750ML • CUVÉE 042",
-    price: 145,
+    price: 11485, // $180 -> ₱11,485
     wide: true,
     badge: "BARTENDER'S CUT",
     image: A.DRINK_3,       // pink-champagne.jpg (145 KB — alabaster matte)
@@ -203,7 +213,7 @@ const VAULT_PRODUCTS = [
     tag: "CHARRED OAK • VANILLA • TOASTED CORN",
     abv: "47.0% ABV",
     volume: "700ML • RICKHOUSE 08",
-    price: 92,
+    price: 5870, // $92 -> ₱5,870
     wide: false,
     badge: "",
     image: A.DRINK_5,       // whiskey-bottle-art.jpg (76 KB — alabaster matte)
@@ -220,7 +230,7 @@ const VAULT_PRODUCTS = [
     tag: "JAPANESE OAK • SANDALWOOD • FIG",
     abv: "46.0% ABV",
     volume: "700ML • CASK 019",
-    price: 158,
+    price: 7655, // $120 -> ₱7,655
     wide: false,
     badge: "",
     image: A.DRINK_1,       // quadro-whisky.jpg (155 KB)
@@ -237,7 +247,7 @@ const VAULT_PRODUCTS = [
     tag: "JUNIPER • CORIANDER • BLUE CITRUS",
     abv: "43.5% ABV",
     volume: "700ML • LOT 08",
-    price: 78,
+    price: 4975, // $78 -> ₱4,975
     wide: false,
     badge: "",
     image: A.DRINK_8,       // spirits-tasting-sheet.jpg (95 KB — alabaster matte)
@@ -254,7 +264,7 @@ const VAULT_PRODUCTS = [
     tag: "UNFILTERED • WHITE PEACH • MINERAL",
     abv: "13.0% ABV",
     volume: "750ML • VINTAGE 2022",
-    price: 74,
+    price: 4720, // $74 -> ₱4,720
     wide: false,
     badge: "",
     image: A.WINE_WATERCOLOR, // wine-watercolor.jpg (99 KB — alabaster matte)
@@ -273,7 +283,7 @@ const VAULT_PRODUCTS = [
     tag: "COSMO • OLD FASHIONED • CHAMPAGNE",
     abv: "22.5% AVG",
     volume: "3 × 500ML + CRYSTAL ICE",
-    price: 185,
+    price: 11805, // $185 -> ₱11,805
     wide: false,
     badge: "",
     image: A.CLUB_5,        // crimson-table-toast.jpg (87 KB)
@@ -290,7 +300,7 @@ const VAULT_PRODUCTS = [
     tag: "500ML COSMO • LIMITED ROOM PRESSING",
     abv: "24.5% ABV",
     volume: "LIMITED 100 COPIES",
-    price: 118,
+    price: 7530, // $118 -> ₱7,530
     wide: true,
     badge: "BARTENDER'S CUT",
     image: A.CLUB_4,        // holographic-cd-case.jpg (138 KB)
@@ -302,18 +312,18 @@ const VAULT_PRODUCTS = [
   },
   {
     id: "cp-03",
-    name: "Afterhours Chilled Bucket Pack (6 Bottles)",
+    name: "Ice-Cold Dark Amber Craft Beer",
     category: "Club Packs",
-    tag: "CRAFT BREWS • GALVANIZED ICE PAIL",
-    abv: "6.2% AVG",
-    volume: "6 × 330ML + CRUSHED ICE",
-    price: 84,
+    tag: "FROSTED 330ML • TOASTED MALT • CRISP",
+    abv: "6.2% ABV",
+    volume: "330ML • SUB-ZERO CHILLED",
+    price: 385, // $6 -> ₱385
     wide: false,
     badge: "",
     image: A.DRINK_7,       // chilled-ice-bucket.jpg (77 KB — alabaster matte)
     hoverImage: A.CLUB_5,   // crimson-table-toast.jpg (87 KB)
     thumb: A.DRINK_7,
-    ritual: "Delivered submerged in slow-melt crushed ice for instant midnight booth service.",
+    ritual: "Delivered frosted straight from our sub-zero vault for an immediate midnight cold pour.",
     music: "120 BPM rooftop warm-up",
     gauges: { smoky: 24, bitter: 58, citrus: 64, botanical: 54 }
   },
@@ -324,7 +334,7 @@ const VAULT_PRODUCTS = [
     tag: "CURATED QUARTET • SOMMELIER DECK",
     abv: "23.5% AVG",
     volume: "4 × 200ML WAX-SEALED",
-    price: 94,
+    price: 6000, // $94 -> ₱6,000
     wide: false,
     badge: "",
     image: A.CLUB_3,        // vinyl-gold-disc.jpg (106 KB)
@@ -343,7 +353,7 @@ const VAULT_PRODUCTS = [
     tag: "0.0% • RUBY GRAPEFRUIT • GENTIAN",
     abv: "0.0% ABV",
     volume: "500ML • BOTANICAL",
-    price: 34,
+    price: 2170, // $34 -> ₱2,170
     wide: false,
     badge: "",
     image: A.DRINK_6,       // grapefruit-coupe-art.jpg (69 KB — alabaster matte)
@@ -360,7 +370,7 @@ const VAULT_PRODUCTS = [
     tag: "0.0% • CYPRESS • BERGAMOT",
     abv: "0.0% ABV",
     volume: "500ML • BOTANICAL",
-    price: 32,
+    price: 2040, // $32 -> ₱2,040
     wide: false,
     badge: "",
     image: A.DRINK_8,       // spirits-tasting-sheet.jpg (95 KB — alabaster matte)
@@ -377,7 +387,7 @@ const VAULT_PRODUCTS = [
     tag: "0.0% • OOLONG • TART CHERRY",
     abv: "0.0% ABV",
     volume: "500ML • BOTANICAL",
-    price: 36,
+    price: 2295, // $36 -> ₱2,295
     wide: false,
     badge: "",
     image: A.DRINK_4,       // vinyl-tray-cocktails.jpg (95 KB)
@@ -395,7 +405,7 @@ const CRYSTAL_ICE_ITEM = {
   category: "Bartender Essential",
   tag: "CLEAR SLOW-MELT • 2-INCH",
   abv: "0.0% ABV",
-  price: 12,
+  price: 765, // $12 -> ₱765
   image: A.DRINK_7,
   thumb: A.THUMB_GIN // 41 KB compact 64x80 cart thumb
 };
@@ -406,7 +416,7 @@ const CELLAR_FLIGHT_ITEM = {
   category: "Cellar Invitation",
   tag: "CELLAR WHITE • HINOKI WHISKY • ROSE CHAMPAGNE",
   abv: "18.5% AVG",
-  price: 110,
+  price: 7020, // $110 -> ₱7,020
   image: A.WINE_WATERCOLOR,
   thumb: A.WINE_WATERCOLOR
 };
@@ -423,16 +433,18 @@ function safeRead(key, fallback) {
   }
 }
 
+const CART_STORAGE_KEY = "rouge_flagship_tab_php_v3";
+
 const state = {
   ageVerified: true,
   activeCategory: "all",
   fulfillment: "delivery", // "delivery" | "pickup"
-  cart: safeRead("rouge_flagship_tab_v2", []),
+  cart: safeRead(CART_STORAGE_KEY, []),
   booking: {
     night: "FRI 28 NOV — Resident Night",
     party: "4 Guests",
     zone: "BOOTH",
-    minSpend: 380,
+    minSpend: 22330,
     bottles: []
   },
   activeRitualIdx: 0,
@@ -1003,7 +1015,7 @@ function renderPourRitual() {
             onclick="event.stopPropagation(); addToBarTab('${drink.id}')"
             data-cursor="ADD +"
           >
-            ADD TO BAR TAB &mdash; $${drink.price}
+            ADD TO BAR TAB &mdash; ${formatPHP(drink.price)}
           </button>
         </div>
       </article>
@@ -1134,7 +1146,7 @@ function renderVaultGrid() {
           <div class="vault-card-body">
             <div class="vault-card-top">
               <h3>${escapeHtml(p.name)}</h3>
-              <span class="vault-price">$${p.price}</span>
+              <span class="vault-price">${formatPHP(p.price)}</span>
             </div>
             <span class="vault-tasting-tag mono-xs">${escapeHtml(p.tag)}</span>
             <span class="mono-xs muted" style="font-size:0.65rem;">${escapeHtml(p.volume)}</span>
@@ -1181,7 +1193,7 @@ function openQuickView(productId) {
         style="width:100%; justify-content:center;"
         onclick="addToBarTab('${p.id}'); closeQuickView();"
       >
-        ADD TO BAR TAB &mdash; $${p.price}
+        ADD TO BAR TAB &mdash; ${formatPHP(p.price)}
       </button>
     </div>
   `;
@@ -1220,10 +1232,10 @@ function addToBarTab(productId) {
     });
   }
 
-  localStorage.setItem("rouge_flagship_tab_v2", JSON.stringify(state.cart));
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
   renderBarTab();
   toggleBarTab(true);
-  showToast(`Added ${prod.name} ($${prod.price}) to your Bar Tab.`);
+  showToast(`Added ${prod.name} (${formatPHP(prod.price)}) to your Bar Tab.`);
 }
 
 function addCrystalIceUpsell() {
@@ -1241,7 +1253,7 @@ function updateTabQty(itemId, delta) {
   if (next <= 0) state.cart.splice(idx, 1);
   else state.cart[idx].qty = next;
 
-  localStorage.setItem("rouge_flagship_tab_v2", JSON.stringify(state.cart));
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
   renderBarTab();
 }
 
@@ -1268,11 +1280,11 @@ function renderBarTab() {
 
   headerCount.textContent = String(totalQty);
   mobileCount.textContent = String(totalQty);
-  mobileTotal.textContent = `$${grand.toFixed(2)}`;
-  subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+  mobileTotal.textContent = formatPHP(grand);
+  subtotalEl.textContent = formatPHP(subtotal);
   deliveryLabel.textContent = isPickup ? "CHILLED AT TABLE SERVICE" : "60-MIN CHILLED COURIER";
-  deliveryFeeEl.textContent = subtotal === 0 ? "$0.00" : freeDelivery ? "COMPLIMENTARY" : `$${fee.toFixed(2)}`;
-  grandTotalEl.textContent = `$${grand.toFixed(2)}`;
+  deliveryFeeEl.textContent = subtotal === 0 ? formatPHP(0) : freeDelivery ? "COMPLIMENTARY" : formatPHP(fee);
+  grandTotalEl.textContent = formatPHP(grand);
 
   const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
   progressFill.style.width = `${pct}%`;
@@ -1281,7 +1293,7 @@ function renderBarTab() {
     progressText.textContent = "COMPLIMENTARY DELIVERY + THERMAL ICE PACK UNLOCKED";
     progressText.style.color = "#C7FF4E";
   } else {
-    progressText.textContent = `ADD $${FREE_DELIVERY_THRESHOLD - subtotal} FOR FREE DELIVERY + THERMAL ICE PACK`;
+    progressText.textContent = `ADD ${formatPHP(FREE_DELIVERY_THRESHOLD - subtotal)} FOR FREE DELIVERY + THERMAL ICE PACK`;
     progressText.style.color = "";
   }
 
@@ -1304,7 +1316,7 @@ function renderBarTab() {
         <div class="tab-item-info">
           <div class="tab-item-top">
             <strong>${escapeHtml(item.name)}</strong>
-            <span class="mono-xs accent-amber">$${(item.price * item.qty).toFixed(2)}</span>
+            <span class="mono-xs accent-amber">${formatPHP(item.price * item.qty)}</span>
           </div>
           <span class="mono-xs muted" style="font-size:0.64rem;">${escapeHtml(item.tag)}</span>
           <div class="tab-stepper">
@@ -1338,10 +1350,10 @@ function handleTabCheckout(event) {
 
   const refCode = "RG-TAB-" + Math.random().toString(36).slice(2, 6).toUpperCase();
   const modeText =
-    state.fulfillment === "pickup" ? "chilled at your ROUGE Manila table tonight" : "dispatched via 60-min chilled courier";
+    state.fulfillment === "pickup" ? "chilled at your ROUGE Cebu table tonight" : "dispatched via 60-min chilled courier";
 
   state.cart = [];
-  localStorage.removeItem("rouge_flagship_tab_v2");
+  localStorage.removeItem(CART_STORAGE_KEY);
   renderBarTab();
   toggleBarTab(false);
   showToast(`Bar Tab ${refCode} settled — ${modeText}.`);
@@ -1359,8 +1371,8 @@ function selectBookingChip(group, btnEl) {
   if (group === "party") state.booking.party = btnEl.dataset.party;
   if (group === "zone") {
     state.booking.zone = btnEl.dataset.zone;
-    state.booking.minSpend = Number(btnEl.dataset.min || 380);
-    document.getElementById("bookingMinDisplay").textContent = `$${state.booking.minSpend} • ${state.booking.zone}`;
+    state.booking.minSpend = Number(btnEl.dataset.min || 22330);
+    document.getElementById("bookingMinDisplay").textContent = `${formatPHP(state.booking.minSpend)} • ${state.booking.zone}`;
   }
 }
 
@@ -1403,7 +1415,7 @@ function handleTableReservation(event) {
         });
       }
     });
-    localStorage.setItem("rouge_flagship_tab_v2", JSON.stringify(state.cart));
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
     renderBarTab();
   }
 
@@ -1589,10 +1601,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 // ============================================================================
-// 14. FIXED ARCHITECTURAL MENU DRAWER & VELVET-ROPE KEYHOLDER AUTH MODULE
-//     Pre-wired with Supabase-ready async OAuth/email hooks + Demo VIP Login
+// 14. FIXED ARCHITECTURAL MENU DRAWER & GOOGLE-ONLY VELVET-ROPE AUTH MODULE
+//     Wired to supabase.auth.signInWithOAuth({ provider: 'google' }) + local fallback
 // ============================================================================
 (() => {
+  const STORAGE_KEY = "rouge_google_member";
+  const DEFAULT_GOOGLE_AVATAR =
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#C81D35"/>
+            <stop offset="100%" stop-color="#D49B4B"/>
+          </linearGradient>
+        </defs>
+        <rect width="96" height="96" rx="48" fill="#1C1A19"/>
+        <circle cx="48" cy="48" r="44" fill="url(#g)" fill-opacity="0.22" stroke="url(#g)" stroke-width="2"/>
+        <text x="48" y="58" text-anchor="middle" fill="#F4F0E8" font-family="Georgia, serif" font-size="34" font-weight="600">EV</text>
+      </svg>`
+    );
+
+  function getSupabaseClient() {
+    if (window.supabaseClient && window.supabaseClient.auth) return window.supabaseClient;
+    if (window.supabase && window.supabase.auth) return window.supabase;
+    return null;
+  }
+
   function initVelvetRopeAuthAndMenu() {
     const menuOverlay = document.getElementById("vrMenuOverlay");
     const menuTrigger = document.getElementById("vrMenuTrigger");
@@ -1603,34 +1638,38 @@ document.addEventListener("DOMContentLoaded", () => {
     const authTrigger = document.getElementById("vrAuthTrigger");
     const menuAuthBtn = document.getElementById("vrMenuAuthBtn");
     const authClose = document.getElementById("vrAuthClose");
-    const authForm = document.getElementById("vrAuthForm");
-    const authError = document.getElementById("vrAuthError");
-    const authTabs = document.querySelectorAll(".vr-tab");
-    const nameField = document.getElementById("vrNameField");
-    const ageRow = document.getElementById("vrAgeRow");
-    const submitBtn = document.getElementById("vrSubmitBtn");
     const authTitle = document.getElementById("vrAuthTitle");
-    const passInput = document.getElementById("vrPassword");
-    const togglePass = document.getElementById("vrTogglePass");
-    const demoLoginBtn = document.getElementById("vrDemoLogin");
+    const authError = document.getElementById("vrAuthError");
+    const signedOutView = document.getElementById("vrAuthSignedOut");
+    const signedInView = document.getElementById("vrAuthSignedIn");
+    const ageCheck = document.getElementById("vrAgeCheck");
+    const ageRow = ageCheck ? ageCheck.closest(".vr-age-gate-row") : null;
+    const googleBtn = document.getElementById("vrGoogleBtn");
+    const googleBtnText = document.getElementById("vrGoogleBtnText");
+    const signOutBtn = document.getElementById("vrSignOutBtn");
+    const avatarEl = document.getElementById("vrAccountAvatar");
+    const accountNameEl = document.getElementById("vrAccountName");
+    const accountEmailEl = document.getElementById("vrAccountEmail");
     const toastEl = document.getElementById("vrToast");
 
     if (!menuOverlay || !menuTrigger || !authBackdrop || !authTrigger) return;
 
-    let authMode = "login";
-    let currentUser = safeRead("vr_member", null);
+    let currentUser = safeRead(STORAGE_KEY, null);
+    let isConnecting = false;
 
     function vrShowToast(message) {
       if (!toastEl) return;
       toastEl.textContent = message;
       toastEl.classList.add("is-visible");
       clearTimeout(toastEl._timer);
-      toastEl._timer = setTimeout(() => toastEl.classList.remove("is-visible"), 3200);
+      toastEl._timer = setTimeout(() => toastEl.classList.remove("is-visible"), 3400);
     }
 
     function setError(msg) {
+      if (!authError) return;
       authError.textContent = msg || "";
       authError.classList.toggle("is-visible", Boolean(msg));
+      if (ageRow) ageRow.classList.toggle("is-invalid", Boolean(msg));
     }
 
     function syncBodyLock() {
@@ -1657,138 +1696,182 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     menuLinks.forEach((link) => link.addEventListener("click", () => toggleMenu(false)));
 
-    // --- AUTH MODAL CONTROLS ---
-    function openAuth(mode = "login") {
-      toggleMenu(false);
-      setAuthMode(mode);
+    // --- GOOGLE-ONLY AUTH MODAL CONTROLS ---
+    function syncModalView() {
+      const signedIn = Boolean(currentUser);
+      if (signedOutView) signedOutView.classList.toggle("hidden", signedIn);
+      if (signedInView) signedInView.classList.toggle("hidden", !signedIn);
+      if (authTitle) authTitle.textContent = signedIn ? "Keyholder Account" : "Enter With Google";
+
+      if (signedIn && currentUser) {
+        if (avatarEl) avatarEl.src = currentUser.avatar || DEFAULT_GOOGLE_AVATAR;
+        if (accountNameEl) accountNameEl.textContent = currentUser.name;
+        if (accountEmailEl) accountEmailEl.textContent = currentUser.email;
+      }
       setError("");
+    }
+
+    function openAuth() {
+      toggleMenu(false);
+      syncModalView();
       authBackdrop.classList.add("is-open");
       authBackdrop.setAttribute("aria-hidden", "false");
       syncBodyLock();
-      setTimeout(() => {
-        const emailEl = document.getElementById("vrEmail");
-        if (emailEl) emailEl.focus();
-      }, 80);
     }
 
     function closeAuth() {
       authBackdrop.classList.remove("is-open");
       authBackdrop.setAttribute("aria-hidden", "true");
-      syncBodyLock();
-    }
-
-    function setAuthMode(mode) {
-      authMode = mode;
-      authTabs.forEach((t) => {
-        const active = t.dataset.mode === mode;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-      const isSignup = mode === "signup";
-      nameField.style.display = isSignup ? "block" : "none";
-      ageRow.style.display = isSignup ? "flex" : "none";
-      authTitle.textContent = isSignup ? "Claim Your Key" : "Enter The Vault";
-      submitBtn.textContent = isSignup ? "CREATE KEYHOLDER ACCOUNT" : "UNLOCK ACCESS";
       setError("");
+      syncBodyLock();
     }
 
     function renderSessionUI() {
       const heading = document.getElementById("vrMenuAuthHeading");
       const copy = document.getElementById("vrMenuAuthCopy");
       if (currentUser) {
+        const firstName = (currentUser.name || "Member").split(/\s+/)[0];
         authTrigger.className = "vr-btn-member";
-        authTrigger.innerHTML = `<span class="vr-status-dot"></span><span>${escapeHtml(currentUser.name.split(" ")[0])}</span>`;
-        heading.textContent = `Welcome back, ${currentUser.name}`;
-        copy.textContent = `Signed in as ${currentUser.email}. Your Bar Tab and Cebu table bookings are synced.`;
-        menuAuthBtn.textContent = "SIGN OUT";
+        authTrigger.setAttribute("aria-label", `Account: ${currentUser.name}`);
+        authTrigger.innerHTML = `<span class="vr-status-dot"></span><span>${escapeHtml(firstName)}</span>`;
+        if (heading) heading.textContent = `Welcome back, ${currentUser.name}`;
+        if (copy) copy.textContent = `Signed in with Google (${currentUser.email}). Your PHP Bar Tab & Cebu reservations are synced.`;
+        if (menuAuthBtn) menuAuthBtn.textContent = "VIEW GOOGLE ACCOUNT";
       } else {
         authTrigger.className = "vr-btn-ghost";
+        authTrigger.setAttribute("aria-label", "Sign In with Google");
         authTrigger.textContent = "SIGN IN";
-        heading.textContent = "Unlock Private Locker & Fast Delivery";
-        copy.textContent =
-          "Sign in to save your Bar Tab, pre-chill bottles for your midnight table, and claim limited batch drops.";
-        menuAuthBtn.textContent = "SIGN IN / JOIN VAULT";
+        if (heading) heading.textContent = "Enter With Google";
+        if (copy)
+          copy.textContent =
+            "Continue with Google to sync your PHP Bar Tab, reserve midnight tables, and unlock chilled local delivery.";
+        if (menuAuthBtn) menuAuthBtn.textContent = "SIGN IN WITH GOOGLE";
       }
+      syncModalView();
     }
 
-    function setLoggedIn(user) {
-      currentUser = user;
+    function setLoggedIn(user, announce = true) {
+      currentUser = {
+        name: user.name || "Elena Vance",
+        email: user.email || "elena.vance@gmail.com",
+        avatar: user.avatar || DEFAULT_GOOGLE_AVATAR,
+        provider: "google"
+      };
       try {
-        localStorage.setItem("vr_member", JSON.stringify(user));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser));
       } catch {}
       renderSessionUI();
       closeAuth();
-      vrShowToast(`KEYHOLDER ACTIVE — WELCOME, ${user.name.toUpperCase()}`);
+      if (announce) {
+        vrShowToast(`SIGNED IN WITH GOOGLE — WELCOME, ${currentUser.name.toUpperCase()}`);
+      }
     }
 
-    function signOut() {
+    async function signOut() {
+      const sb = getSupabaseClient();
+      if (sb) {
+        try {
+          await sb.auth.signOut();
+        } catch {}
+      }
       currentUser = null;
       try {
-        localStorage.removeItem("vr_member");
+        localStorage.removeItem(STORAGE_KEY);
       } catch {}
       renderSessionUI();
+      closeAuth();
       toggleMenu(false);
-      vrShowToast("SIGNED OUT OF THE VAULT");
+      vrShowToast("SIGNED OUT OF ROUGE");
     }
 
-    authTrigger.addEventListener("click", () => (currentUser ? toggleMenu(true) : openAuth("login")));
-    menuAuthBtn.addEventListener("click", () => (currentUser ? signOut() : openAuth("login")));
-    authClose.addEventListener("click", closeAuth);
+    if (ageCheck) {
+      ageCheck.addEventListener("change", () => {
+        if (ageCheck.checked) setError("");
+      });
+    }
+
+    // Header pill opens Google Login when signed out, or Account View (photo, name, email, Sign Out) when signed in
+    authTrigger.addEventListener("click", () => openAuth());
+    if (menuAuthBtn) menuAuthBtn.addEventListener("click", () => openAuth());
+    if (authClose) authClose.addEventListener("click", closeAuth);
     authBackdrop.addEventListener("click", (e) => {
       if (e.target === authBackdrop) closeAuth();
     });
 
-    authTabs.forEach((tab) => tab.addEventListener("click", () => setAuthMode(tab.dataset.mode)));
+    if (signOutBtn) {
+      signOutBtn.addEventListener("click", () => signOut());
+    }
 
-    togglePass.addEventListener("click", () => {
-      const isHidden = passInput.type === "password";
-      passInput.type = isHidden ? "text" : "password";
-      togglePass.textContent = isHidden ? "HIDE" : "SHOW";
-    });
-
-    // Modular OAuth hook (automatically uses window.supabaseClient if configured, else instant session)
-    document.querySelectorAll("[data-oauth]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const provider = btn.dataset.oauth;
-        if (window.supabaseClient && window.supabaseClient.auth) {
-          const { error } = await window.supabaseClient.auth.signInWithOAuth({
-            provider,
-            options: { redirectTo: window.location.origin + window.location.pathname }
-          });
-          if (error) return setError(error.message);
+    // Continue with Google handler (Supabase OAuth when initialized, automatic local demo fallback otherwise)
+    if (googleBtn) {
+      googleBtn.addEventListener("click", async () => {
+        if (isConnecting) return;
+        if (ageCheck && !ageCheck.checked) {
+          setError("Please confirm you are 21+ of legal drinking age to continue.");
           return;
         }
-        setLoggedIn({ name: `${provider.toUpperCase()} VIP`, email: `guest@${provider}.com`, provider });
+
+        setError("");
+        isConnecting = true;
+        googleBtn.disabled = true;
+        if (googleBtnText) googleBtnText.textContent = "Connecting to Google...";
+
+        const sb = getSupabaseClient();
+        if (sb) {
+          try {
+            const { error } = await sb.auth.signInWithOAuth({
+              provider: "google",
+              options: { redirectTo: window.location.href }
+            });
+            if (error) {
+              setError(error.message || "Google sign-in failed. Please try again.");
+              isConnecting = false;
+              googleBtn.disabled = false;
+              if (googleBtnText) googleBtnText.textContent = "Continue with Google";
+            }
+            return;
+          } catch (err) {
+            setError(err && err.message ? err.message : "Unable to reach Google Sign-In.");
+            isConnecting = false;
+            googleBtn.disabled = false;
+            if (googleBtnText) googleBtnText.textContent = "Continue with Google";
+            return;
+          }
+        }
+
+        // Local demo session fallback so Google Sign-In works immediately in local testing
+        setTimeout(() => {
+          isConnecting = false;
+          googleBtn.disabled = false;
+          if (googleBtnText) googleBtnText.textContent = "Continue with Google";
+          setLoggedIn({
+            name: "Elena Vance",
+            email: "elena.vance@gmail.com",
+            avatar: DEFAULT_GOOGLE_AVATAR
+          });
+        }, 520);
       });
-    });
+    }
 
-    demoLoginBtn.addEventListener("click", () => {
-      setLoggedIn({ name: "VIP Keyholder", email: "vip@clubvault.com", provider: "demo" });
-    });
-
-    authForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("vrEmail").value.trim();
-      const password = passInput.value;
-      const fullName = document.getElementById("vrFullName").value.trim();
-      const ageChecked = document.getElementById("vrAgeCheck").checked;
-
-      if (!email || !email.includes("@")) return setError("Enter a valid email address.");
-      if (password.length < 6) return setError("Password must be at least 6 characters.");
-      if (authMode === "signup" && !fullName) return setError("Enter your name to claim vault access.");
-      if (authMode === "signup" && !ageChecked) return setError("Please confirm you are 21+ to create an account.");
-
-      if (window.supabaseClient && window.supabaseClient.auth) {
-        const authRes =
-          authMode === "signup"
-            ? await window.supabaseClient.auth.signUp({ email, password, options: { data: { full_name: fullName } } })
-            : await window.supabaseClient.auth.signInWithPassword({ email, password });
-        if (authRes.error) return setError(authRes.error.message);
-      }
-
-      setLoggedIn({ name: fullName || email.split("@")[0], email, provider: "email" });
-      authForm.reset();
-    });
+    // Sync active Supabase Google session on page load if client is initialized
+    const sb = getSupabaseClient();
+    if (sb) {
+      const mapSupaUser = (u) => ({
+        name: u.user_metadata?.full_name || u.user_metadata?.name || (u.email ? u.email.split("@")[0] : "Keyholder"),
+        email: u.email || "",
+        avatar: u.user_metadata?.avatar_url || u.user_metadata?.picture || DEFAULT_GOOGLE_AVATAR
+      });
+      sb.auth.getSession().then(({ data }) => {
+        if (data && data.session && data.session.user) {
+          setLoggedIn(mapSupaUser(data.session.user), false);
+        }
+      });
+      sb.auth.onAuthStateChange((_event, session) => {
+        if (session && session.user) {
+          setLoggedIn(mapSupaUser(session.user), false);
+        }
+      });
+    }
 
     // Global ESC close
     document.addEventListener("keydown", (e) => {
