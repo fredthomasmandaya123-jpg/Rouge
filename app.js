@@ -1348,7 +1348,31 @@ function handleTabCheckout(event) {
     return;
   }
 
-  const refCode = "RG-TAB-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const refCode = "RG-" + Math.floor(1000 + Math.random() * 9000);
+  const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const liveSettings = window.RougeStore ? window.RougeStore.getState().settings : null;
+  const freeThresh = liveSettings ? liveSettings.freeDeliveryThreshold : FREE_DELIVERY_THRESHOLD;
+  const delFee = liveSettings ? liveSettings.deliveryFee : DELIVERY_FEE;
+  const fee = state.fulfillment === "pickup" || subtotal >= freeThresh ? 0 : delFee;
+
+  if (window.RougeStore) {
+    const member = safeRead("rouge_google_member", null);
+    window.RougeStore.recordStorefrontOrder({
+      id: refCode,
+      customerName: member?.name || "Walk-In Keyholder",
+      customerEmail: member?.email || "guest@rouge.cebu",
+      avatar: member?.avatar,
+      fulfillment: state.fulfillment,
+      hasCrystalIce: state.cart.some((i) => i.id === CRYSTAL_ICE_ITEM.id),
+      items: state.cart.map((i) => ({ name: i.name, qty: i.qty, price: i.price })),
+      subtotal,
+      deliveryFee: fee,
+      total: subtotal + fee,
+      paymentMethod: "GCASH",
+      paymentStatus: "PAID"
+    });
+  }
+
   const modeText =
     state.fulfillment === "pickup" ? "chilled at your ROUGE Cebu table tonight" : "dispatched via 60-min chilled courier";
 
@@ -1356,7 +1380,7 @@ function handleTabCheckout(event) {
   localStorage.removeItem(CART_STORAGE_KEY);
   renderBarTab();
   toggleBarTab(false);
-  showToast(`Bar Tab ${refCode} settled — ${modeText}.`);
+  showToast(`Bar Tab #${refCode} settled — ${modeText}.`);
 }
 
 // ============================================================================
@@ -1417,6 +1441,19 @@ function handleTableReservation(event) {
     });
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
     renderBarTab();
+  }
+
+  if (window.RougeStore) {
+    window.RougeStore.recordStorefrontReservation({
+      passCode: code,
+      guestName: name,
+      guestContact: document.getElementById("bookingContact").value.trim(),
+      night: state.booking.night,
+      partySize: state.booking.party,
+      zone: state.booking.zone,
+      minSpend: state.booking.minSpend,
+      bottleIds: state.booking.bottles
+    });
   }
 
   document.getElementById("tableBookingForm").reset();
@@ -1707,13 +1744,15 @@ document.addEventListener("DOMContentLoaded", () => {
         if (avatarEl) avatarEl.src = currentUser.avatar || DEFAULT_GOOGLE_AVATAR;
         if (accountNameEl) accountNameEl.textContent = currentUser.name;
         if (accountEmailEl) accountEmailEl.textContent = currentUser.email;
+        const isAdmin = window.RougeStore ? window.RougeStore.isAdminUser(currentUser) : currentUser.role === "admin";
         const badgeEl = document.querySelector(".vr-account-badge");
         if (badgeEl) {
-          badgeEl.innerHTML =
-            currentUser.role === "admin"
-              ? `<span class="vr-status-dot"></span> ROUGE ADMIN &bull; 21+`
-              : `<span class="vr-status-dot"></span> GOOGLE KEYHOLDER &bull; 21+`;
+          badgeEl.innerHTML = isAdmin
+            ? `<span class="vr-status-dot"></span> ROUGE ADMIN &bull; 21+`
+            : `<span class="vr-status-dot"></span> GOOGLE KEYHOLDER &bull; 21+`;
         }
+        const adminLink = document.getElementById("vrAdminPortalLink");
+        if (adminLink) adminLink.classList.toggle("hidden", !isAdmin);
       }
       setError("");
     }
@@ -1937,4 +1976,33 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     initVelvetRopeAuthAndMenu();
   }
+})();
+
+
+// ============================================================================
+// 15. REAL-TIME STOREFRONT SYNC FROM ROUGE COMMAND (CLUB STATUS, MARQUEE, RULES)
+// ============================================================================
+(() => {
+  function applyCommandSettings() {
+    if (!window.RougeStore) return;
+    const s = window.RougeStore.getState().settings;
+    const livePillText = document.querySelector(".club-live-pill .mono-xs");
+    const liveDot = document.querySelector(".club-live-pill .absinthe-dot");
+    if (livePillText && s.headerBanner) livePillText.textContent = s.headerBanner;
+    if (liveDot) {
+      liveDot.style.background = s.doorsOpen ? "#C7FF4E" : "#C81D35";
+      liveDot.style.boxShadow = s.doorsOpen ? "0 0 8px #C7FF4E" : "0 0 8px #C81D35";
+    }
+    document.querySelectorAll(".marquee-track span").forEach((sp) => {
+      if (s.marqueeText) sp.textContent = s.marqueeText;
+    });
+    if (s.cutsceneMode === "FAST_FADE") {
+      try { sessionStorage.setItem("rougeIntroSeen", "true"); } catch {}
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    applyCommandSettings();
+    if (window.RougeStore) window.RougeStore.subscribe(applyCommandSettings);
+  });
 })();
