@@ -50,7 +50,7 @@ create policy "Public can read active rouge products"
   to anon, authenticated
   using (
     is_active = true
-    or (select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+    or ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   );
 
 drop policy if exists "Admins insert rouge products" on public.rouge_products;
@@ -58,22 +58,22 @@ create policy "Admins insert rouge products"
   on public.rouge_products
   for insert
   to authenticated
-  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 drop policy if exists "Admins update rouge products" on public.rouge_products;
 create policy "Admins update rouge products"
   on public.rouge_products
   for update
   to authenticated
-  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
-  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin')
+  with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 drop policy if exists "Admins delete rouge products" on public.rouge_products;
 create policy "Admins delete rouge products"
   on public.rouge_products
   for delete
   to authenticated
-  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 -- 2. SYNCED BAR TAB (1 active tab per signed-in Google Keyholder)
 create table if not exists public.rouge_bar_tabs (
@@ -156,7 +156,7 @@ create policy "Authenticated users view own orders"
   to authenticated
   using (
     (select auth.uid()) = user_id
-    or (select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+    or ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   );
 
 drop policy if exists "Anyone can place a 21+ bar tab order" on public.rouge_orders;
@@ -174,8 +174,8 @@ create policy "Admins update rouge orders"
   on public.rouge_orders
   for update
   to authenticated
-  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
-  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin')
+  with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 -- 4. VELVET ROPE MIDNIGHT TABLE RESERVATIONS
 create table if not exists public.rouge_table_reservations (
@@ -212,7 +212,7 @@ create policy "Users read own table reservations"
   to authenticated
   using (
     (select auth.uid()) = user_id
-    or (select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+    or ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   );
 
 drop policy if exists "Anyone can submit a table reservation" on public.rouge_table_reservations;
@@ -227,8 +227,8 @@ create policy "Admins manage table reservations"
   on public.rouge_table_reservations
   for update
   to authenticated
-  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
-  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin')
+  with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 -- 5. CONCIERGE REQUESTS (Guestlist, Private Cellar Tasting, Keyholder Lockers)
 create table if not exists public.rouge_concierge_requests (
@@ -257,7 +257,7 @@ create policy "Users read own concierge requests"
   to authenticated
   using (
     (select auth.uid()) = user_id
-    or (select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+    or ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   );
 
 drop policy if exists "Anyone can submit concierge request" on public.rouge_concierge_requests;
@@ -272,8 +272,8 @@ create policy "Admins update concierge requests"
   on public.rouge_concierge_requests
   for update
   to authenticated
-  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
-  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin')
+  with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 -- 6. SECRET COCKTAIL DROPS NEWSLETTER SUBSCRIBERS
 create table if not exists public.rouge_secret_drops (
@@ -297,7 +297,7 @@ create policy "Admins read secret drops subscribers"
   on public.rouge_secret_drops
   for select
   to authenticated
-  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 -- 7. ROUGE COMMAND — GLOBAL CLUB & STOREFRONT SETTINGS
 create table if not exists public.rouge_settings (
@@ -332,15 +332,15 @@ create policy "Admins insert rouge settings"
   on public.rouge_settings
   for insert
   to authenticated
-  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 drop policy if exists "Admins update rouge settings" on public.rouge_settings;
 create policy "Admins update rouge settings"
   on public.rouge_settings
   for update
   to authenticated
-  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
-  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin')
+  with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 -- 8. ROUGE COMMAND — NIGHTCLUB EVENTS & DJ LINEUP
 create table if not exists public.rouge_events (
@@ -367,7 +367,7 @@ create policy "Public reads active rouge events"
   to anon, authenticated
   using (
     is_active = true
-    or (select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+    or ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   );
 
 drop policy if exists "Admins insert rouge events" on public.rouge_events;
@@ -375,22 +375,22 @@ create policy "Admins insert rouge events"
   on public.rouge_events
   for insert
   to authenticated
-  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 drop policy if exists "Admins update rouge events" on public.rouge_events;
 create policy "Admins update rouge events"
   on public.rouge_events
   for update
   to authenticated
-  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
-  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin')
+  with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 drop policy if exists "Admins delete rouge events" on public.rouge_events;
 create policy "Admins delete rouge events"
   on public.rouge_events
   for delete
   to authenticated
-  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 -- 9. ROUGE COMMAND — IMMUTABLE SECURITY & OPERATIONS AUDIT LOGS
 create table if not exists public.rouge_audit_logs (
@@ -415,14 +415,14 @@ create policy "Admins read rouge audit logs"
   on public.rouge_audit_logs
   for select
   to authenticated
-  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 drop policy if exists "Admins append rouge audit logs" on public.rouge_audit_logs;
 create policy "Admins append rouge audit logs"
   on public.rouge_audit_logs
   for insert
   to authenticated
-  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 -- Enable Supabase Realtime on live orders and settings
 do $$
