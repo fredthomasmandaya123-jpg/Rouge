@@ -1273,9 +1273,12 @@ function renderBarTab() {
 
   const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
   const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const liveRules = window.RougeStore ? window.RougeStore.getState().settings : null;
+  const freeThreshold = liveRules ? liveRules.freeDeliveryThreshold : FREE_DELIVERY_THRESHOLD;
+  const activeDeliveryFee = liveRules ? liveRules.deliveryFee : DELIVERY_FEE;
   const isPickup = state.fulfillment === "pickup";
-  const freeDelivery = isPickup || subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD;
-  const fee = freeDelivery ? 0 : DELIVERY_FEE;
+  const freeDelivery = isPickup || subtotal === 0 || subtotal >= freeThreshold;
+  const fee = freeDelivery ? 0 : activeDeliveryFee;
   const grand = subtotal + fee;
 
   headerCount.textContent = String(totalQty);
@@ -1286,14 +1289,14 @@ function renderBarTab() {
   deliveryFeeEl.textContent = subtotal === 0 ? formatPHP(0) : freeDelivery ? "COMPLIMENTARY" : formatPHP(fee);
   grandTotalEl.textContent = formatPHP(grand);
 
-  const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
+  const pct = Math.min(100, Math.round((subtotal / Math.max(1, freeThreshold)) * 100));
   progressFill.style.width = `${pct}%`;
   progressPct.textContent = `${pct}%`;
-  if (subtotal >= FREE_DELIVERY_THRESHOLD) {
+  if (subtotal >= freeThreshold) {
     progressText.textContent = "COMPLIMENTARY DELIVERY + THERMAL ICE PACK UNLOCKED";
     progressText.style.color = "#C7FF4E";
   } else {
-    progressText.textContent = `ADD ${formatPHP(FREE_DELIVERY_THRESHOLD - subtotal)} FOR FREE DELIVERY + THERMAL ICE PACK`;
+    progressText.textContent = `ADD ${formatPHP(freeThreshold - subtotal)} FOR FREE DELIVERY + THERMAL ICE PACK`;
     progressText.style.color = "";
   }
 
@@ -1775,6 +1778,24 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderSessionUI() {
       const heading = document.getElementById("vrMenuAuthHeading");
       const copy = document.getElementById("vrMenuAuthCopy");
+      const headerAdminBtn = document.getElementById("vrHeaderAdminBtn");
+      const menuAdminBtn = document.getElementById("vrMenuAdminBtn");
+      const modalAdminBtn = document.getElementById("vrAdminPortalLink");
+      const isAdmin = Boolean(
+        currentUser &&
+          (window.RougeStore
+            ? window.RougeStore.isAdminUser(currentUser)
+            : String(currentUser.email || "").toLowerCase() === "fredthomasmandaya123@gmail.com" || currentUser.role === "admin")
+      );
+
+      if (headerAdminBtn) headerAdminBtn.classList.toggle("hidden", !isAdmin);
+      if (menuAdminBtn) menuAdminBtn.classList.toggle("hidden", !isAdmin);
+      if (modalAdminBtn) modalAdminBtn.classList.toggle("hidden", !isAdmin);
+
+      if (!isAdmin && typeof window.closeAdminDashboard === "function") {
+        window.closeAdminDashboard(true);
+      }
+
       if (currentUser) {
         const firstName = (currentUser.name || "Member").split(/\s+/)[0];
         authTrigger.className = "vr-btn-member";
@@ -1797,21 +1818,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function setLoggedIn(user, announce = true) {
+      const email = user.email || "fredthomasmandaya123@gmail.com";
+      const isAdmin =
+        user.role === "admin" || email.toLowerCase().trim() === "fredthomasmandaya123@gmail.com";
       currentUser = {
-        name: user.name || "Elena Vance",
-        email: user.email || "elena.vance@gmail.com",
+        name: user.name || (isAdmin ? "Fred Thomas Mandaya" : "Elena Vance"),
+        email,
         avatar: user.avatar || DEFAULT_GOOGLE_AVATAR,
-        role: user.role || "customer",
+        role: isAdmin ? "admin" : "customer",
         provider: "google"
       };
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser));
       } catch {}
+      if (window.RougeStore) {
+        window.RougeStore.recordGoogleSignIn(currentUser);
+      }
       renderSessionUI();
       closeAuth();
       if (announce) {
-        const prefix = currentUser.role === "admin" ? "ADMIN ACCESS GRANTED" : "SIGNED IN WITH GOOGLE";
+        const prefix = currentUser.role === "admin" ? "ADMIN ACCESS UNLOCKED" : "SIGNED IN WITH GOOGLE";
         vrShowToast(`${prefix} — WELCOME, ${currentUser.name.toUpperCase()}`);
+      }
+      if (isAdmin && (window.location.hash === "#command" || window.location.hash === "#admin")) {
+        if (typeof window.openAdminDashboard === "function") window.openAdminDashboard();
       }
     }
 
@@ -1826,11 +1856,40 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         localStorage.removeItem(STORAGE_KEY);
       } catch {}
+      if (typeof window.closeAdminDashboard === "function") {
+        window.closeAdminDashboard(true);
+      }
       renderSessionUI();
       closeAuth();
       toggleMenu(false);
       vrShowToast("SIGNED OUT OF ROUGE");
     }
+
+    // Localhost-only dev testing strip (verifies Admin unlock vs Non-Admin restriction without live OAuth)
+    const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    const devStrip = document.getElementById("vrDevAuthStrip");
+    if (devStrip && isLocalHost) {
+      devStrip.classList.remove("hidden");
+      document.getElementById("vrDevAdminBtn")?.addEventListener("click", () => {
+        setLoggedIn({
+          name: "Fred Thomas Mandaya",
+          email: "fredthomasmandaya123@gmail.com",
+          role: "admin",
+          avatar: window.RougeStore ? window.RougeStore.avatarSvg("FM", "#C7FF4E") : DEFAULT_GOOGLE_AVATAR
+        });
+      });
+      document.getElementById("vrDevGuestBtn")?.addEventListener("click", () => {
+        setLoggedIn({
+          name: "Elena Vance",
+          email: "guest.visitor@gmail.com",
+          role: "customer",
+          avatar: DEFAULT_GOOGLE_AVATAR
+        });
+      });
+    }
+
+    window.getRougeCurrentUser = () => currentUser;
+    window.rougeSignOutAll = signOut;
 
     if (ageCheck) {
       ageCheck.addEventListener("change", () => {
@@ -1888,15 +1947,16 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
 
-        // Local demo session fallback so Google Sign-In works immediately in local testing
+        // Local demo session fallback (only when Supabase client is not present)
         setTimeout(() => {
           isConnecting = false;
           googleBtn.disabled = false;
           if (googleBtnText) googleBtnText.textContent = "Continue with Google";
           setLoggedIn({
-            name: "Elena Vance",
-            email: "elena.vance@gmail.com",
-            avatar: DEFAULT_GOOGLE_AVATAR
+            name: "Fred Thomas Mandaya",
+            email: "fredthomasmandaya123@gmail.com",
+            role: "admin",
+            avatar: window.RougeStore ? window.RougeStore.avatarSvg("FM", "#C7FF4E") : DEFAULT_GOOGLE_AVATAR
           });
         }, 520);
       });
@@ -1980,12 +2040,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 // ============================================================================
-// 15. REAL-TIME STOREFRONT SYNC FROM ROUGE COMMAND (CLUB STATUS, MARQUEE, RULES)
+// 15. REAL-TIME STOREFRONT SYNC FROM ROUGE COMMAND (SETTINGS, INVENTORY & PRICES)
 // ============================================================================
 (() => {
-  function applyCommandSettings() {
+  function syncStorefrontFromCommand() {
     if (!window.RougeStore) return;
-    const s = window.RougeStore.getState().settings;
+    const st = window.RougeStore.getState();
+    const s = st.settings;
+
+    // 1. Live Header Banner & Club Door Status Dot
     const livePillText = document.querySelector(".club-live-pill .mono-xs");
     const liveDot = document.querySelector(".club-live-pill .absinthe-dot");
     if (livePillText && s.headerBanner) livePillText.textContent = s.headerBanner;
@@ -1993,16 +2056,85 @@ document.addEventListener("DOMContentLoaded", () => {
       liveDot.style.background = s.doorsOpen ? "#C7FF4E" : "#C81D35";
       liveDot.style.boxShadow = s.doorsOpen ? "0 0 8px #C7FF4E" : "0 0 8px #C81D35";
     }
+
+    // 2. Kinetic Marquee Copy
     document.querySelectorAll(".marquee-track span").forEach((sp) => {
       if (s.marqueeText) sp.textContent = s.marqueeText;
     });
+
+    // 3. Cutscene Mode
     if (s.cutsceneMode === "FAST_FADE") {
       try { sessionStorage.setItem("rougeIntroSeen", "true"); } catch {}
     }
+
+    // 4. VIP Booth Table Minimum Sync
+    const boothChip = document.querySelector('#zoneChips [data-zone="BOOTH"]');
+    if (boothChip && s.vipTableMin) {
+      boothChip.dataset.min = String(s.vipTableMin);
+      if (state.booking.zone === "BOOTH") {
+        state.booking.minSpend = s.vipTableMin;
+        const minDisp = document.getElementById("bookingMinDisplay");
+        if (minDisp) minDisp.textContent = `${formatPHP(s.vipTableMin)} • BOOTH`;
+      }
+    }
+
+    // 5. Inventory CRUD -> Live Storefront Vault & Pour Ritual Sync
+    if (Array.isArray(st.inventory)) {
+      st.inventory.forEach((inv) => {
+        if (inv.id === CRYSTAL_ICE_ITEM.id) {
+          CRYSTAL_ICE_ITEM.price = inv.price;
+          const iceBtn = document.querySelector("#iceUpsellBox .upsell-add-btn");
+          if (iceBtn) iceBtn.textContent = `+ ADD ${formatPHP(inv.price)}`;
+          return;
+        }
+        const existingVault = VAULT_PRODUCTS.find((p) => p.id === inv.id);
+        if (existingVault) {
+          existingVault.name = inv.name;
+          existingVault.price = inv.price;
+          existingVault.abv = inv.abv || existingVault.abv;
+          existingVault.badge = !inv.visible ? "SOLD OUT" : inv.stock < 5 ? "LOW STOCK" : existingVault.wide ? "BARTENDER'S CUT" : "";
+          if (inv.image) existingVault.image = inv.image;
+        } else {
+          // Brand-new drink added in ROUGE COMMAND appears live in the Storefront Vault
+          VAULT_PRODUCTS.unshift({
+            id: inv.id,
+            name: inv.name,
+            category: inv.category === "Cold Beer" ? "Club Packs" : inv.category,
+            tag: `${inv.volume || "500ML"} • ${inv.batch || "NEW DROP"}`,
+            abv: inv.abv || "20.0% ABV",
+            volume: `${inv.volume || "500ML"} • ${inv.batch || "VAULT"}`,
+            price: inv.price,
+            wide: false,
+            badge: !inv.visible ? "SOLD OUT" : "NEW DROP",
+            image: inv.image || A.DRINK_1,
+            hoverImage: inv.image || A.DRINK_1,
+            thumb: inv.image || A.DRINK_1,
+            ritual: "House-curated release direct from the ROUGE Cebu cellar.",
+            music: "118 BPM late-night room set",
+            gauges: inv.gauges || { smoky: 50, bitter: 50, citrus: 60, botanical: 60 }
+          });
+        }
+        const existingRitual = RITUAL_DRINKS.find((r) => r.id === inv.id);
+        if (existingRitual) {
+          existingRitual.name = inv.name;
+          existingRitual.price = inv.price;
+        }
+      });
+
+      // Update ALL [N] count pill dynamically if admin added drinks
+      const allTabCount = document.querySelector('.vault-tab[data-cat="all"] .mono-xs');
+      if (allTabCount) allTabCount.textContent = `[${String(VAULT_PRODUCTS.length).padStart(2, "0")}]`;
+    }
+
+    renderPourRitual();
+    renderVaultGrid();
+    renderBarTab();
   }
 
+  window.syncStorefrontFromCommand = syncStorefrontFromCommand;
+
   document.addEventListener("DOMContentLoaded", () => {
-    applyCommandSettings();
-    if (window.RougeStore) window.RougeStore.subscribe(applyCommandSettings);
+    syncStorefrontFromCommand();
+    if (window.RougeStore) window.RougeStore.subscribe(syncStorefrontFromCommand);
   });
 })();

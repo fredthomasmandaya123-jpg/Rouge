@@ -1,11 +1,8 @@
 // ============================================================================
-// ROUGE // COMMAND — FULL-STACK LUXURY ADMIN DASHBOARD CONTROLLER
-// Google-Only Admin Auth (RBAC + 403 Guard + Local Demo Bypass) & All 7 Modules
-// Exclusively Philippine Peso (₱ PHP) via RougeStore.formatPHP()
+// ROUGE // COMMAND — UNIFIED SINGLE-SITE ADMIN DASHBOARD CONTROLLER
+// Mounted inside #rougeAdminRoot in index.html (Zero separate admin.html)
+// Strictly guarded by RougeStore.isAdminUser() (fredthomasmandaya123@gmail.com)
 // ============================================================================
-
-const LOCAL_DEMO_ADMIN_BYPASS = true; // Set false in strict production lock-down
-const ADMIN_SESSION_KEY = "rouge_admin_session_v1";
 
 const Store = window.RougeStore;
 const php = Store.formatPHP;
@@ -23,155 +20,144 @@ const uiState = {
 };
 
 // ============================================================================
-// 1. GOOGLE-ONLY ADMIN AUTH GATE & 403 RBAC GUARD
+// 1. SINGLE-SITE ZERO-RELOAD VIEW SWITCHING & HARD RBAC GUARD
 // ============================================================================
-function readAdminSession() {
+function isAdminViewOpen() {
+  const root = document.getElementById("rougeAdminRoot");
+  return Boolean(root && !root.hidden);
+}
+
+function getAuthenticatedUser() {
+  if (typeof window.getRougeCurrentUser === "function") {
+    return window.getRougeCurrentUser();
+  }
   try {
-    const raw = localStorage.getItem(ADMIN_SESSION_KEY);
+    const raw = localStorage.getItem("rouge_google_member");
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
   }
 }
 
-function showAdminGate(view = "signin", blockedEmail = "") {
-  document.getElementById("adminAuthGate").classList.remove("hidden");
-  document.getElementById("adminShell").classList.add("hidden");
-  document.getElementById("gateSignInView").classList.toggle("hidden", view !== "signin");
-  document.getElementById("gate403View").classList.toggle("hidden", view !== "403");
-  if (view === "403" && blockedEmail) {
-    document.getElementById("gate403Copy").textContent =
-      `${blockedEmail} is not authorized on the ROUGE COMMAND administrator whitelist.`;
-  }
-}
+function openAdminDashboard() {
+  const user = getAuthenticatedUser();
+  const adminRoot = document.getElementById("rougeAdminRoot");
+  const storefrontRoot = document.getElementById("rougeStorefrontRoot");
 
-function enterCommandCenter(user) {
-  if (!Store.isAdminUser(user)) {
-    showAdminGate("403", user?.email || "Unknown Google account");
-    return;
+  // Hard RBAC guard: blocks console calls, DOM tampering, or direct #command/#admin URL hashes
+  if (!user || !Store.isAdminUser(user)) {
+    if (adminRoot) {
+      adminRoot.classList.remove("is-active");
+      adminRoot.hidden = true;
+    }
+    if (storefrontRoot) storefrontRoot.hidden = false;
+    if (window.location.hash === "#command" || window.location.hash === "#admin") {
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch {}
+    }
+    if (typeof window.showToast === "function") {
+      window.showToast("403 // VELVET ROPE RESTRICTED — Admin account required.");
+    }
+    return false;
   }
+
+  // Close any open storefront drawers/modals before switching views
+  if (typeof window.vrToggleMenu === "function") window.vrToggleMenu(false);
+  if (typeof window.vrCloseAuth === "function") window.vrCloseAuth();
+  if (typeof window.toggleBarTab === "function") window.toggleBarTab(false);
+
   uiState.adminUser = user;
-  try {
-    localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(user));
-  } catch {}
-  document.getElementById("adminAuthGate").classList.add("hidden");
-  document.getElementById("adminShell").classList.remove("hidden");
+  document.body.style.overflow = "";
+  document.body.classList.remove("cutscene-locked");
+
+  if (storefrontRoot) storefrontRoot.hidden = true;
+  if (adminRoot) {
+    adminRoot.hidden = false;
+    requestAnimationFrame(() => adminRoot.classList.add("is-active"));
+  }
 
   const first = (user.name || "Admin").split(/\s+/)[0];
-  document.getElementById("adminChipName").textContent = first;
-  document.getElementById("adminChipImg").src = user.avatar || Store.avatarSvg("FM", "#C7FF4E");
+  const chipName = document.getElementById("adminChipName");
+  const chipImg = document.getElementById("adminChipImg");
+  if (chipName) chipName.textContent = first;
+  if (chipImg) chipImg.src = user.avatar || Store.avatarSvg("FM", "#C7FF4E");
 
+  try {
+    history.replaceState(null, "", "#command");
+  } catch {}
+
+  window.scrollTo({ top: 0, behavior: "instant" });
   renderAll();
-  toast(`ROUGE COMMAND ONLINE — WELCOME, ${user.name.toUpperCase()}`);
+  toast(`ROUGE COMMAND ACTIVE — ${user.email.toUpperCase()}`);
+  return true;
+}
+
+function closeAdminDashboard(silent = false) {
+  const adminRoot = document.getElementById("rougeAdminRoot");
+  const storefrontRoot = document.getElementById("rougeStorefrontRoot");
+  const wasOpen = isAdminViewOpen();
+
+  closeCmdPalette();
+  closeDrinkModal();
+  closeEventModal();
+  closeOrderDrawer();
+  toggleNotifDrawer(false);
+  toggleMobileSidebar(false);
+
+  if (adminRoot) {
+    adminRoot.classList.remove("is-active");
+    adminRoot.hidden = true;
+  }
+  if (storefrontRoot) storefrontRoot.hidden = false;
+  document.body.style.overflow = "";
+
+  // Ensure cutscene NEVER replays when returning to storefront
+  try {
+    sessionStorage.setItem("rougeIntroSeen", "true");
+  } catch {}
+  const peephole = document.getElementById("peepholeOverlay");
+  if (peephole) peephole.classList.add("is-dismissed");
+  if (typeof window.finishCreationHeroImmediately === "function") {
+    window.finishCreationHeroImmediately();
+  }
+
+  if (window.location.hash === "#command" || window.location.hash === "#admin") {
+    try {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch {}
+  }
+
+  // Immediately re-render storefront with every admin edit (prices, new drinks, doors, marquee)
+  if (typeof window.syncStorefrontFromCommand === "function") {
+    window.syncStorefrontFromCommand();
+  }
+
+  if (wasOpen && !silent) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (typeof window.showToast === "function") {
+      window.showToast("Returned to ROUGE Storefront — live changes applied.");
+    }
+  }
 }
 
 async function signOutAdmin() {
-  if (window.supabaseClient?.auth) {
-    try { await window.supabaseClient.auth.signOut(); } catch {}
+  if (typeof window.rougeSignOutAll === "function") {
+    await window.rougeSignOutAll();
+    return;
   }
   uiState.adminUser = null;
-  try { localStorage.removeItem(ADMIN_SESSION_KEY); } catch {}
-  showAdminGate("signin");
-  toast("SIGNED OUT OF ROUGE COMMAND");
+  closeAdminDashboard(true);
 }
 
-function initAdminAuth() {
-  const bypassWrap = document.getElementById("localBypassWrap");
-  if (bypassWrap) bypassWrap.classList.toggle("hidden", !LOCAL_DEMO_ADMIN_BYPASS);
-
-  const googleBtn = document.getElementById("adminGoogleLoginBtn");
-  const googleText = document.getElementById("adminGoogleLoginText");
-  const errBox = document.getElementById("gateError");
-
-  if (googleBtn) {
-    googleBtn.addEventListener("click", async () => {
-      if (errBox) errBox.classList.add("hidden");
-      googleBtn.disabled = true;
-      googleText.textContent = "Connecting to Google...";
-
-      if (window.supabaseClient?.auth) {
-        try {
-          const { error } = await window.supabaseClient.auth.signInWithOAuth({
-            provider: "google",
-            options: { redirectTo: window.location.origin + window.location.pathname }
-          });
-          if (error) {
-            errBox.textContent = error.message || "Google OAuth unavailable — enable Google in Supabase Auth or use Local Demo Bypass.";
-            errBox.classList.remove("hidden");
-            googleBtn.disabled = false;
-            googleText.textContent = "Continue with Google Admin";
-          }
-          return;
-        } catch (err) {
-          errBox.textContent = err?.message || "Unable to connect to Google OAuth.";
-          errBox.classList.remove("hidden");
-          googleBtn.disabled = false;
-          googleText.textContent = "Continue with Google Admin";
-          return;
-        }
-      }
-
-      // Fallback when no Supabase client exists
-      setTimeout(() => {
-        googleBtn.disabled = false;
-        googleText.textContent = "Continue with Google Admin";
-        enterCommandCenter({
-          name: "Fred Thomas Mandaya",
-          email: "fredthomasmandaya123@gmail.com",
-          role: "admin",
-          avatar: Store.avatarSvg("FM", "#C7FF4E")
-        });
-      }, 400);
-    });
-  }
-
-  document.getElementById("localDemoBypassBtn")?.addEventListener("click", () => {
-    enterCommandCenter({
-      name: "Fred Thomas Mandaya",
-      email: "fredthomasmandaya123@gmail.com",
-      role: "admin",
-      avatar: Store.avatarSvg("FM", "#C7FF4E")
-    });
-  });
-
-  document.getElementById("test403Btn")?.addEventListener("click", () => {
-    showAdminGate("403", "unauthorized.guest@gmail.com");
-  });
-
-  document.getElementById("gate403SignOutBtn")?.addEventListener("click", () => {
-    signOutAdmin();
-  });
-
-  // Check active Supabase Google session first
-  if (window.supabaseClient?.auth) {
-    window.supabaseClient.auth.getSession().then(async ({ data }) => {
-      if (data?.session?.user) {
-        const u = data.session.user;
-        let role = u.app_metadata?.role || "customer";
-        try {
-          const { data: prof } = await window.supabaseClient.from("profiles").select("role").eq("id", u.id).maybeSingle();
-          if (prof?.role) role = prof.role;
-        } catch {}
-        enterCommandCenter({
-          id: u.id,
-          name: u.user_metadata?.full_name || u.email.split("@")[0],
-          email: u.email,
-          role,
-          avatar: u.user_metadata?.avatar_url || Store.avatarSvg("AD", "#C7FF4E")
-        });
-        return;
-      }
-      // Else restore local demo admin session if saved
-      const saved = readAdminSession();
-      if (saved) enterCommandCenter(saved);
-      else showAdminGate("signin");
-    });
-  } else {
-    const saved = readAdminSession();
-    if (saved) enterCommandCenter(saved);
-    else showAdminGate("signin");
+function handleAdminHashRoute() {
+  if (window.location.hash === "#command" || window.location.hash === "#admin") {
+    openAdminDashboard();
   }
 }
+
+window.openAdminDashboard = openAdminDashboard;
+window.closeAdminDashboard = closeAdminDashboard;
 
 // ============================================================================
 // 2. NAVIGATION, TOP BAR & REAL-TIME CLUB STATUS
@@ -1218,7 +1204,7 @@ function esc(s) {
 }
 
 function renderAll() {
-  if (!uiState.adminUser) return;
+  if (!isAdminViewOpen()) return;
   renderTopBarAndBadges();
   renderOverview();
   renderDispatch();
@@ -1238,13 +1224,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const glowInp = document.getElementById("drinkGlow");
   if (glowInp) glowInp.addEventListener("input", () => (document.getElementById("drinkGlowHex").textContent = glowInp.value.toUpperCase()));
 
-  // Global keyboard shortcuts (⌘K / Ctrl+K & ESC)
+  // Global keyboard shortcuts (⌘K / Ctrl+K & ESC strictly scoped while #rougeAdminRoot is active!)
   document.addEventListener("keydown", (e) => {
+    if (!isAdminViewOpen()) return;
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      if (uiState.adminUser) {
-        e.preventDefault();
-        openCmdPalette();
-      }
+      e.preventDefault();
+      openCmdPalette();
     }
     if (e.key === "Escape") {
       closeCmdPalette();
@@ -1256,6 +1241,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  window.addEventListener("hashchange", handleAdminHashRoute);
   Store.subscribe(() => renderAll());
-  initAdminAuth();
+  // Enforce hash guard on initial load (opens if already signed in as admin, strips hash otherwise)
+  setTimeout(handleAdminHashRoute, 60);
 });

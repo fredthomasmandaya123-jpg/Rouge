@@ -274,6 +274,7 @@ button {
   border-radius: 999px;
   border: 1px solid var(--hairline);
   background: rgba(20, 19, 19, 0.65);
+  white-space: nowrap;
 }
 
 .absinthe-dot {
@@ -1878,7 +1879,7 @@ button {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 960px) {
   .club-live-pill {
     display: none;
   }
@@ -1886,7 +1887,9 @@ button {
   .nav-inner {
     grid-template-columns: auto 1fr;
   }
+}
 
+@media (max-width: 720px) {
   .vault-grid,
   .selector-two-col,
   .footer-grid {
@@ -3509,6 +3512,12 @@ body.cutscene-locked {
 @media (max-width: 600px) {
   .vr-nav-actions {
     gap: 6px;
+  }
+
+  /* Bottom .mobile-sticky-bar already provides BAR TAB on mobile (<= 720px),
+     keeping the top bar spacious for ADMIN + Member + MENU at 390px width. */
+  .vr-nav-actions #openTabBtn {
+    display: none;
   }
 
   .vr-btn-ghost,
