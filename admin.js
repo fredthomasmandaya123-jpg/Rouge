@@ -1,12 +1,9 @@
 // ============================================================================
 // ROUGE — ULTRA-CLEAN 3-TAB IN-APP ADMIN DASHBOARD (admin.js)
-// Mounted inside index.html (#rougeAdminRoot) — Zero Reload, Strict RBAC
-// Tabs: 1. Overview  |  2. Orders  |  3. Drinks
+// Bar Counter Walk-In Ordering • No Address Column • 1-Click Status Cycle
 // ============================================================================
 
 (() => {
-  let activeAdminTab = "overview";
-
   const $ = (id) => document.getElementById(id);
   const formatPHP = (n) => window.RougeStore.formatPHP(n);
 
@@ -29,6 +26,13 @@
   function isAdminViewOpen() {
     const root = $("rougeAdminRoot");
     return Boolean(root && !root.hidden);
+  }
+
+  function statusClass(status) {
+    const s = String(status || "Pending").toLowerCase();
+    if (s === "served") return "status-delivered";
+    if (s === "preparing") return "status-preparing";
+    return "status-pending";
   }
 
   // ==========================================================================
@@ -84,7 +88,7 @@
     }
 
     if (!silent && typeof window.showRougeToast === "function") {
-      window.showRougeToast("Returned to live storefront");
+      window.showRougeToast("Returned to bar menu");
     }
   };
 
@@ -109,11 +113,10 @@
   }
 
   // ==========================================================================
-  // 3-TAB NAVIGATION (Overview / Orders / Drinks)
+  // 3-TAB NAVIGATION (Overview / Orders / Beers)
   // ==========================================================================
   window.switchAdminTab = function switchAdminTab(tab) {
     if (!["overview", "orders", "drinks"].includes(tab)) return;
-    activeAdminTab = tab;
 
     document.querySelectorAll("#rougeAdminRoot .rc-tab").forEach((btn) => {
       const on = btn.dataset.adminTab === tab;
@@ -130,7 +133,7 @@
   };
 
   // ==========================================================================
-  // RENDERERS: TAB 1 (OVERVIEW), TAB 2 (ORDERS), TAB 3 (DRINKS)
+  // RENDERERS: TAB 1 (OVERVIEW), TAB 2 (ORDERS), TAB 3 (BEERS)
   // ==========================================================================
   function renderOverview() {
     const { products, orders } = window.RougeStore.getState();
@@ -149,24 +152,23 @@
 
     const recent5 = orders.slice(0, 5);
     if (!recent5.length) {
-      recentEl.innerHTML = `<div class="muted" style="padding:12px 0;">No orders placed yet.</div>`;
+      recentEl.innerHTML = `<div class="muted" style="padding:12px 0;">No bar orders yet.</div>`;
       return;
     }
 
     recentEl.innerHTML = recent5
       .map((o) => {
-        const cls = "status-" + String(o.status || "Pending").toLowerCase();
         const itemSummary = (o.items || []).map((i) => `${i.quantity}× ${i.name}`).join(", ");
         return `
           <div class="rc-recent-row">
             <div>
-              <strong class="mono-xs">${escapeHtml(o.id)}</strong>
+              <strong class="mono-xs accent-amber">${escapeHtml(o.order_code || o.id)}</strong>
               <span style="margin-left:10px;font-weight:600;">${escapeHtml(o.customer_name)}</span>
               <div class="mono-xs muted" style="margin-top:4px;">${escapeHtml(itemSummary)}</div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;">
               <strong class="mono-xs accent-absinthe">${formatPHP(o.total_php)}</strong>
-              <span class="status-pill ${cls}">${escapeHtml(o.status)}</span>
+              <span class="status-pill ${statusClass(o.status)}">${escapeHtml(o.status)}</span>
             </div>
           </div>
         `;
@@ -180,39 +182,36 @@
     const { orders } = window.RougeStore.getState();
 
     if (!orders.length) {
-      tbody.innerHTML = `<tr><td colspan="6" class="muted">No orders yet.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" class="muted">No orders yet.</td></tr>`;
       return;
     }
 
     tbody.innerHTML = orders
       .map((o) => {
-        const drinksHtml = (o.items || [])
+        const beersHtml = (o.items || [])
           .map((i) => `<div>${i.quantity}&times; ${escapeHtml(i.name)} <span class="mono-xs muted">(${formatPHP(i.price_php)})</span></div>`)
           .join("");
-        const noteHtml = o.contact_note
-          ? `<div class="mono-xs muted" style="margin-top:4px;">Note: ${escapeHtml(o.contact_note)}</div>`
-          : "";
+        const nextArrow = o.status === "Served" ? "✓" : "→";
 
         return `
           <tr>
-            <td><strong class="mono-xs">${escapeHtml(o.id)}</strong></td>
+            <td><strong class="mono-xs accent-amber">${escapeHtml(o.order_code || o.id)}</strong></td>
             <td>
               <strong>${escapeHtml(o.customer_name)}</strong>
               ${o.customer_email ? `<div class="mono-xs muted">${escapeHtml(o.customer_email)}</div>` : ""}
             </td>
-            <td>${drinksHtml}</td>
-            <td>${escapeHtml(o.delivery_address)}${noteHtml}</td>
+            <td>${beersHtml}</td>
             <td><strong class="mono-xs accent-absinthe">${formatPHP(o.total_php)}</strong></td>
             <td>
-              <select
-                class="rc-status-select"
-                aria-label="Status for ${escapeHtml(o.id)}"
-                onchange="changeOrderStatus('${escapeHtml(o.id)}', this.value)"
+              <button
+                type="button"
+                class="rc-status-cycle-btn status-pill ${statusClass(o.status)}"
+                onclick="cycleBarOrderStatus('${escapeHtml(o.id)}')"
+                title="Click to cycle Pending → Preparing → Served"
               >
-                <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
-                <option value="Preparing" ${o.status === "Preparing" ? "selected" : ""}>Preparing</option>
-                <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
-              </select>
+                <span>${escapeHtml(o.status)}</span>
+                <span aria-hidden="true">${nextArrow}</span>
+              </button>
             </td>
           </tr>
         `;
@@ -226,7 +225,7 @@
     const { products } = window.RougeStore.getState();
 
     if (!products.length) {
-      listEl.innerHTML = `<div class="rc-card muted">No drinks in inventory. Click "+ ADD DRINK" to add one.</div>`;
+      listEl.innerHTML = `<div class="rc-card muted">No beers in inventory. Click "+ ADD BEER" to add one.</div>`;
       return;
     }
 
@@ -239,11 +238,11 @@
         return `
           <div class="rc-drink-row">
             <div class="rc-drink-left">
-              <img class="rc-drink-thumb" src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" onerror="this.src='./Image_Websites_Assets/cosmopolitan.jpg'" />
+              <img class="rc-drink-thumb" src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" onerror="this.src='./Image_Websites_Assets/chilled-ice-bucket.jpg'" />
               <div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                   <strong>${escapeHtml(p.name)}</strong>
-                  <span class="mono-xs accent-amber">${escapeHtml(p.category)}</span>
+                  <span class="mono-xs accent-amber">${escapeHtml(p.specs || "")}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;margin-top:5px;">
                   <strong class="mono-xs accent-absinthe">${formatPHP(p.price_php)}</strong>
@@ -278,11 +277,11 @@
   // ==========================================================================
   // ADMIN MUTATION HANDLERS
   // ==========================================================================
-  window.changeOrderStatus = function changeOrderStatus(orderId, status) {
+  window.cycleBarOrderStatus = function cycleBarOrderStatus(orderId) {
     if (!isAdminAuthorized()) return;
-    window.RougeStore.updateOrderStatus(orderId, status);
-    if (typeof window.showRougeToast === "function") {
-      window.showRougeToast(`Order ${orderId} → ${status}`);
+    const updated = window.RougeStore.cycleOrderStatus(orderId);
+    if (updated && typeof window.showRougeToast === "function") {
+      window.showRougeToast(`Order ${updated.order_code} → ${updated.status}`);
     }
   };
 
@@ -308,13 +307,13 @@
       ? window.RougeStore.getState().products.find((p) => p.id === productId)
       : null;
 
-    $("drinkModalTitle").textContent = prod ? "Edit Drink" : "Add Drink";
+    $("drinkModalTitle").textContent = prod ? "Edit Beer" : "Add Beer";
     $("drinkId").value = prod ? prod.id : "";
     $("drinkName").value = prod ? prod.name : "";
-    $("drinkCategory").value = prod ? prod.category : "Beer";
+    $("drinkSpecs").value = prod ? prod.specs : "5.2% ABV • 500ML DRAFT";
     $("drinkPrice").value = prod ? prod.price_php : 385;
     $("drinkStock").value = prod ? prod.stock : 12;
-    $("drinkImage").value = prod ? prod.image_url : "./Image_Websites_Assets/cosmopolitan.jpg";
+    $("drinkImage").value = prod ? prod.image_url : "./Image_Websites_Assets/chilled-ice-bucket.jpg";
     $("drinkAvailable").checked = prod ? prod.is_available !== false : true;
 
     modal.hidden = false;
@@ -339,7 +338,7 @@
         const saved = window.RougeStore.upsertProduct({
           id: $("drinkId").value || undefined,
           name: $("drinkName").value,
-          category: $("drinkCategory").value,
+          specs: $("drinkSpecs").value,
           price_php: Number($("drinkPrice").value),
           stock: Number($("drinkStock").value),
           image_url: $("drinkImage").value,

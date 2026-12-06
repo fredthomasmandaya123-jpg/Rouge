@@ -435,6 +435,85 @@
   color: #F4F0E8;
 }
 
+.cart-view-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cart-remove-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 232, 0.14);
+  background: transparent;
+  color: #8E8880;
+  font-size: 11px;
+  cursor: pointer;
+  margin-left: 2px;
+}
+
+.cart-remove-btn:hover {
+  border-color: #C81D35;
+  color: #FF8A99;
+}
+
+/* Instant Bar Claim Confirmation Receipt inside Cart Drawer */
+.cart-receipt-wrap {
+  flex: 1;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  overflow-y: auto;
+}
+
+.receipt-card {
+  padding: 22px 20px;
+  border-radius: 16px;
+  background: #0E0D0D;
+  border: 1px solid rgba(199, 255, 78, 0.35);
+  box-shadow: 0 0 32px rgba(199, 255, 78, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.receipt-code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #F4F0E8;
+  text-align: center;
+  padding: 14px 12px;
+  border-radius: 12px;
+  background: #141313;
+  border: 1px dashed rgba(212, 155, 75, 0.55);
+}
+
+.receipt-status-row,
+.receipt-total-row,
+.receipt-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.receipt-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(244, 240, 232, 0.1);
+  border-bottom: 1px solid rgba(244, 240, 232, 0.1);
+  font-size: 0.88rem;
+  color: #E2DCD2;
+}
+
 .minimal-cart-footer {
   padding: 18px 22px 22px;
   border-top: 1px solid rgba(244, 240, 232, 0.1);
@@ -759,6 +838,31 @@
   font-size: 0.88rem;
   color: #E2DCD2;
   border-bottom: 1px solid rgba(244, 240, 232, 0.06);
+}
+
+#rougeAdminRoot .rc-status-cycle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+#rougeAdminRoot .rc-status-cycle-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+}
+
+#rougeAdminRoot .rc-field-row-2 {
+  grid-template-columns: 1fr 1fr;
 }
 
 #rougeAdminRoot .rc-status-select {

@@ -1,12 +1,13 @@
 // ============================================================================
-// ROUGE — LEAN 4-TABLE DUAL-MODE DATA STORE (SUPABASE + LOCALSTORAGE SYNC)
-// Tables: profiles, products, orders, order_items
+// ROUGE — ON-THE-SPOT WALK-IN BEER STORE (4-TABLE SUPABASE + LOCALSTORAGE SYNC)
+// Tables: profiles, products, orders, order_items (Zero delivery/address fields)
 // Currency: 100% Real-Money Philippine Peso (₱ PHP)
 // ============================================================================
 
 (() => {
-  const STORE_KEY = "rouge_minimal_store_v2";
+  const STORE_KEY = "rouge_walkin_beer_v3";
   const ADMIN_EMAILS = ["fredthomasmandaya123@gmail.com"];
+  const STATUS_CYCLE = ["Pending", "Preparing", "Served"];
 
   const phpFormatter = new Intl.NumberFormat("en-PH", {
     style: "currency",
@@ -31,132 +32,102 @@
   function defaultSeedData() {
     const now = Date.now();
     return {
+      nextOrderNum: 14,
       products: [
         {
-          id: "prod-beer-01",
+          id: "beer-01",
           name: "Obsidian Draft Craft Beer",
-          category: "Beer",
+          specs: "5.2% ABV • 500ML DRAFT",
           price_php: 385,
           stock: 24,
           image_url: "./Image_Websites_Assets/chilled-ice-bucket.jpg",
           is_available: true
         },
         {
-          id: "prod-beer-02",
+          id: "beer-02",
           name: "Cebu Amber Cold-Pour Lager",
-          category: "Beer",
+          specs: "4.8% ABV • 330ML BOTTLE",
           price_php: 415,
           stock: 18,
           image_url: "./Image_Websites_Assets/vinyl-gold-disc.jpg",
           is_available: true
         },
         {
-          id: "prod-cock-01",
-          name: "Crimson Coupe Cosmopolitan",
-          category: "Cocktail",
-          price_php: 895,
+          id: "beer-03",
+          name: "Midnight Hazy Citrus IPA",
+          specs: "6.4% ABV • 500ML PINT",
+          price_php: 450,
+          stock: 16,
+          image_url: "./Image_Websites_Assets/quadro-whisky.jpg",
+          is_available: true
+        },
+        {
+          id: "beer-04",
+          name: "Crimson Velvet Red Ale",
+          specs: "5.6% ABV • 500ML DRAFT",
+          price_php: 480,
           stock: 14,
           image_url: "./Image_Websites_Assets/cosmopolitan.jpg",
           is_available: true
         },
         {
-          id: "prod-cock-02",
-          name: "Ruby Grapefruit Velvet Spritz",
-          category: "Cocktail",
-          price_php: 895,
-          stock: 12,
-          image_url: "./Image_Websites_Assets/grapefruit-coupe-art.jpg",
-          is_available: true
-        },
-        {
-          id: "prod-cock-03",
-          name: "House-Aged Bottled Cocktail 500ml",
-          category: "Cocktail",
-          price_php: 3065,
-          stock: 10,
-          image_url: "./Image_Websites_Assets/vinyl-tray-cocktails.jpg",
-          is_available: true
-        },
-        {
-          id: "prod-cock-04",
-          name: "Smoked Boulevardier Flight",
-          category: "Cocktail",
-          price_php: 1915,
+          id: "beer-05",
+          name: "Smoked Oak Dark Stout",
+          specs: "6.8% ABV • 440ML NITRO",
+          price_php: 520,
           stock: 4,
           image_url: "./Image_Websites_Assets/crimson-table-toast.jpg",
           is_available: true
         },
         {
-          id: "prod-spir-01",
-          name: "Quadro Whisky — Mizunara Cask",
-          category: "Spirit",
-          price_php: 7655,
-          stock: 4,
-          image_url: "./Image_Websites_Assets/quadro-whisky.jpg",
-          is_available: true
-        },
-        {
-          id: "prod-spir-02",
-          name: "Pink Champagne Cuvée 750ml",
-          category: "Spirit",
-          price_php: 11485,
+          id: "beer-06",
+          name: "Chilled 6-Bottle Bar Bucket",
+          specs: "5.0% ABV • 6×330ML ICE",
+          price_php: 1980,
           stock: 3,
-          image_url: "./Image_Websites_Assets/pink-champagne.jpg",
-          is_available: true
-        },
-        {
-          id: "prod-spir-03",
-          name: "Botanical Velvet Dry Gin 700ml",
-          category: "Spirit",
-          price_php: 4980,
-          stock: 9,
-          image_url: "./Image_Websites_Assets/gin-bottle-thumb.jpg",
+          image_url: "./Image_Websites_Assets/vinyl-tray-cocktails.jpg",
           is_available: true
         }
       ],
       orders: [
         {
-          id: "RG-1042",
+          id: "ord-013",
+          order_code: "#RG-013",
           user_id: "seed-u1",
           customer_name: "Marco Soriano",
           customer_email: "marco.soriano@gmail.com",
-          delivery_address: "IT Park, Apas, Cebu City",
-          contact_note: "Lobby drop-off, call on arrival",
-          total_php: 3835,
+          total_php: 1220,
           status: "Pending",
-          created_at: new Date(now - 1000 * 60 * 14).toISOString(),
+          created_at: new Date(now - 1000 * 60 * 9).toISOString(),
           items: [
-            { product_id: "prod-cock-03", name: "House-Aged Bottled Cocktail 500ml", quantity: 1, price_php: 3065 },
-            { product_id: "prod-beer-01", name: "Obsidian Draft Craft Beer", quantity: 2, price_php: 385 }
+            { product_id: "beer-01", name: "Obsidian Draft Craft Beer", quantity: 2, price_php: 385 },
+            { product_id: "beer-03", name: "Midnight Hazy Citrus IPA", quantity: 1, price_php: 450 }
           ]
         },
         {
-          id: "RG-1041",
+          id: "ord-012",
+          order_code: "#RG-012",
           user_id: "seed-u2",
           customer_name: "Elena Vance",
           customer_email: "guest.visitor@gmail.com",
-          delivery_address: "Banilad Town Centre, Cebu",
-          contact_note: "Extra cold pack please",
-          total_php: 9445,
+          total_php: 1980,
           status: "Preparing",
-          created_at: new Date(now - 1000 * 60 * 48).toISOString(),
+          created_at: new Date(now - 1000 * 60 * 24).toISOString(),
           items: [
-            { product_id: "prod-spir-01", name: "Quadro Whisky — Mizunara Cask", quantity: 1, price_php: 7655 },
-            { product_id: "prod-cock-01", name: "Crimson Coupe Cosmopolitan", quantity: 2, price_php: 895 }
+            { product_id: "beer-06", name: "Chilled 6-Bottle Bar Bucket", quantity: 1, price_php: 1980 }
           ]
         },
         {
-          id: "RG-1040",
+          id: "ord-011",
+          order_code: "#RG-011",
           user_id: "seed-u3",
           customer_name: "Camille Reyes",
           customer_email: "camille.reyes@gmail.com",
-          delivery_address: "Cebu Business Park, Ayala",
-          contact_note: "Leave at condo concierge",
-          total_php: 11485,
-          status: "Delivered",
-          created_at: new Date(now - 1000 * 60 * 135).toISOString(),
+          total_php: 960,
+          status: "Served",
+          created_at: new Date(now - 1000 * 60 * 65).toISOString(),
           items: [
-            { product_id: "prod-spir-02", name: "Pink Champagne Cuvée 750ml", quantity: 1, price_php: 11485 }
+            { product_id: "beer-04", name: "Crimson Velvet Red Ale", quantity: 2, price_php: 480 }
           ]
         }
       ]
@@ -190,6 +161,7 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.products) && Array.isArray(parsed.orders)) {
+          if (!parsed.nextOrderNum) parsed.nextOrderNum = parsed.orders.length + 11;
           return parsed;
         }
       }
@@ -210,33 +182,31 @@
     }
   });
 
-  // Optional Supabase 4-table sync when connected
   async function syncFromSupabase() {
     const sb = window.supabaseClient;
     if (!sb) return;
     try {
       const { data: remoteProducts, error } = await sb
         .from("products")
-        .select("id, name, category, price_php, stock, image_url, is_available")
+        .select("id, name, specs, price_php, stock, image_url, is_available")
         .order("created_at", { ascending: true });
 
       if (!error && Array.isArray(remoteProducts) && remoteProducts.length > 0) {
-        const clean = remoteProducts
-          .filter((p) => p && p.name && ["Beer", "Cocktail", "Spirit"].includes(p.category))
-          .map((p) => ({
-            id: p.id,
-            name: p.name,
-            category: p.category,
-            price_php: Math.max(0, Math.round(Number(p.price_php) || 0)),
-            stock: Math.max(0, Math.round(Number(p.stock) || 0)),
-            image_url: p.image_url || "./Image_Websites_Assets/cosmopolitan.jpg",
-            is_available: p.is_available !== false
-          }));
-        if (clean.length > 0) {
-          // Only adopt remote products if user has not customized local state yet
-          const isInitialSeed = data.products.every((p) => String(p.id).startsWith("prod-"));
+        const isWalkInBeerCatalog = remoteProducts.every(
+          (p) => !/Champagne|Whisky|Cosmopolitan|Spritz|Gin/i.test(String(p.name || ""))
+        );
+        if (isWalkInBeerCatalog) {
+          const isInitialSeed = data.products.every((p) => String(p.id).startsWith("beer-"));
           if (isInitialSeed) {
-            data.products = clean;
+            data.products = remoteProducts.map((p) => ({
+              id: p.id,
+              name: p.name,
+              specs: p.specs || "5.0% ABV • 500ML DRAFT",
+              price_php: Math.max(0, Math.round(Number(p.price_php) || 0)),
+              stock: Math.max(0, Math.round(Number(p.stock) || 0)),
+              image_url: p.image_url || "./Image_Websites_Assets/chilled-ice-bucket.jpg",
+              is_available: p.is_available !== false
+            }));
             saveStore(data, true);
           }
         }
@@ -246,6 +216,7 @@
 
   window.RougeStore = {
     ADMIN_EMAILS,
+    STATUS_CYCLE,
     formatPHP,
     isAdminUser,
     getState: () => data,
@@ -257,12 +228,12 @@
     // --- PRODUCTS CRUD (Table: public.products) ---
     upsertProduct(input) {
       const clean = {
-        id: input.id || "prod-" + Date.now(),
-        name: String(input.name || "Untitled Drink").trim(),
-        category: ["Beer", "Cocktail", "Spirit"].includes(input.category) ? input.category : "Cocktail",
+        id: input.id || "beer-" + Date.now(),
+        name: String(input.name || "Untitled Beer").trim(),
+        specs: String(input.specs || "5.0% ABV • 500ML DRAFT").trim(),
         price_php: Math.max(0, Math.round(Number(input.price_php) || 0)),
         stock: Math.max(0, Math.round(Number(input.stock) || 0)),
-        image_url: String(input.image_url || "./Image_Websites_Assets/cosmopolitan.jpg").trim(),
+        image_url: String(input.image_url || "./Image_Websites_Assets/chilled-ice-bucket.jpg").trim(),
         is_available: input.is_available !== false
       };
 
@@ -278,7 +249,7 @@
       if (sb) {
         const payload = {
           name: clean.name,
-          category: clean.category,
+          specs: clean.specs,
           price_php: clean.price_php,
           stock: clean.stock,
           image_url: clean.image_url,
@@ -321,8 +292,8 @@
       }
     },
 
-    // --- ORDERS & ORDER_ITEMS (Tables: public.orders + public.order_items) ---
-    placeOrder({ user, customerName, deliveryAddress, contactNote, cartItems }) {
+    // --- ON-THE-SPOT ORDERS & ORDER_ITEMS (No Delivery / No Address) ---
+    placeOrder({ user, customerName, cartItems }) {
       const items = (cartItems || []).map((ci) => {
         const prod = data.products.find((p) => p.id === ci.product_id);
         return {
@@ -335,7 +306,7 @@
 
       const total_php = items.reduce((sum, it) => sum + it.price_php * it.quantity, 0);
 
-      // Deduct stock cleanly
+      // Deduct beer stock cleanly
       items.forEach((it) => {
         const prod = data.products.find((p) => p.id === it.product_id);
         if (prod) {
@@ -344,13 +315,16 @@
         }
       });
 
+      const num = data.nextOrderNum || 14;
+      data.nextOrderNum = num + 1;
+      const order_code = "#RG-" + String(num).padStart(3, "0");
+
       const order = {
-        id: "RG-" + Math.floor(1043 + Math.random() * 8900),
+        id: "ord-" + String(num).padStart(3, "0"),
+        order_code,
         user_id: user?.id || null,
         customer_name: String(customerName || user?.name || "ROUGE Guest").trim(),
         customer_email: String(user?.email || "").toLowerCase().trim(),
-        delivery_address: String(deliveryAddress || "").trim(),
-        contact_note: String(contactNote || "").trim(),
         total_php,
         status: "Pending",
         created_at: new Date().toISOString(),
@@ -360,15 +334,13 @@
       data.orders.unshift(order);
       saveStore(data, true);
 
-      // Sync to Supabase orders + order_items if authenticated with real UUID
       const sb = window.supabaseClient;
       if (sb && isUuid(order.user_id)) {
         sb.from("orders")
           .insert({
+            order_code: order.order_code,
             user_id: order.user_id,
             customer_name: order.customer_name,
-            delivery_address: order.delivery_address,
-            contact_note: order.contact_note,
             total_php: order.total_php,
             status: order.status
           })
@@ -395,10 +367,11 @@
       return order;
     },
 
-    updateOrderStatus(orderId, nextStatus) {
-      if (!["Pending", "Preparing", "Delivered"].includes(nextStatus)) return;
-      const order = data.orders.find((o) => o.id === orderId);
-      if (!order) return;
+    cycleOrderStatus(orderId) {
+      const order = data.orders.find((o) => o.id === orderId || o.order_code === orderId);
+      if (!order) return null;
+      const idx = STATUS_CYCLE.indexOf(order.status);
+      const nextStatus = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length];
       order.status = nextStatus;
       saveStore(data, true);
 
@@ -406,6 +379,7 @@
       if (sb && isUuid(order.id)) {
         sb.from("orders").update({ status: nextStatus }).eq("id", order.id).then(() => {}).catch(() => {});
       }
+      return order;
     },
 
     getOrdersForUser(user) {

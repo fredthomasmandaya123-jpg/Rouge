@@ -1,13 +1,13 @@
 // ============================================================================
-// ROUGE — MINIMALIST ALCOHOL & BEER ORDERING STOREFRONT (app.js)
-// Preserves Creation of ROUGE Cutscene + Google-Only Auth + PHP Cart + My Orders
+// ROUGE — ON-THE-SPOT WALK-IN BEER ORDERING STOREFRONT (app.js)
+// Zero delivery/address inputs • Instant #RG-XXX Bar Receipt • Google-Only Auth
 // ============================================================================
 
 (() => {
   const SUPABASE_URL = "https://qjjscoogjvgzepdkgxmx.supabase.co";
   const SUPABASE_KEY = "sb_publishable_eAq-nYnrTRtgLk_858CLow_t310cQYH";
   const MEMBER_KEY = "rouge_google_member";
-  const CART_KEY = "rouge_minimal_cart_v2";
+  const CART_KEY = "rouge_walkin_cart_v3";
 
   const supabaseClient =
     window.supabase && typeof window.supabase.createClient === "function"
@@ -16,8 +16,8 @@
   window.supabaseClient = supabaseClient;
 
   let currentUser = null;
-  let activeCategory = "ALL";
   let cart = [];
+  let lastReceiptOrder = null;
   let pendingCheckoutAfterAuth = false;
   let act4Timers = [];
 
@@ -63,7 +63,7 @@
   }
 
   // ==========================================================================
-  // 1. CREATION OF ROUGE HERO HANDOFF + PARALLAX + CURTAIN PARTING
+  // 1. CREATION OF ROUGE HERO HANDOFF + PARALLAX
   // ==========================================================================
   function clearAct4Timers() {
     act4Timers.forEach((t) => clearTimeout(t));
@@ -197,9 +197,7 @@
       const raw = localStorage.getItem(MEMBER_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.email) {
-          currentUser = parsed;
-        }
+        if (parsed && parsed.email) currentUser = parsed;
       }
     } catch {}
   }
@@ -314,6 +312,13 @@
     if ($("acctTabProfile")) $("acctTabProfile").classList.toggle("hidden", tabName !== "profile");
   }
 
+  function statusClass(status) {
+    const s = String(status || "Pending").toLowerCase();
+    if (s === "served") return "status-delivered";
+    if (s === "preparing") return "status-preparing";
+    return "status-pending";
+  }
+
   function renderMyOrders() {
     const listEl = $("myOrdersList");
     const countEl = $("myOrdersCount");
@@ -322,23 +327,22 @@
     if (countEl) countEl.textContent = String(orders.length);
 
     if (!orders.length) {
-      listEl.innerHTML = `<div class="cart-empty-state" style="padding:24px 8px;">No orders yet. Add cold beer or cocktails from the menu to place your first order.</div>`;
+      listEl.innerHTML = `<div class="cart-empty-state" style="padding:24px 8px;">No bar orders yet. Add cold beers from the menu to get your counter claim code.</div>`;
       return;
     }
 
     listEl.innerHTML = orders
       .map((o) => {
-        const statusCls = "status-" + String(o.status || "Pending").toLowerCase();
         const itemsText = (o.items || []).map((it) => `${it.quantity}× ${it.name}`).join(", ");
         return `
           <div class="my-order-card">
             <div class="my-order-top">
-              <strong class="mono-xs">${escapeHtml(o.id)}</strong>
-              <span class="status-pill ${statusCls}">${escapeHtml(o.status)}</span>
+              <strong class="mono-xs accent-amber">${escapeHtml(o.order_code || o.id)}</strong>
+              <span class="status-pill ${statusClass(o.status)}">${escapeHtml(o.status)}</span>
             </div>
-            <div style="font-size:0.84rem;color:#E2DCD2;margin-bottom:4px;">${escapeHtml(itemsText)}</div>
+            <div style="font-size:0.84rem;color:#E2DCD2;margin-bottom:6px;">${escapeHtml(itemsText)}</div>
             <div class="my-order-top" style="margin:0;">
-              <span class="mono-xs muted">${escapeHtml(o.delivery_address)}</span>
+              <span class="mono-xs muted">CLAIM AT BAR COUNTER</span>
               <strong class="mono-xs accent-absinthe">${formatPHP(o.total_php)}</strong>
             </div>
           </div>
@@ -373,11 +377,9 @@
           provider: "google",
           options: { redirectTo: window.location.origin + "/" }
         });
-        if (error) {
-          if (errEl) {
-            errEl.textContent = `Google Sign-In unavailable: ${error.message}`;
-            errEl.classList.add("is-visible");
-          }
+        if (error && errEl) {
+          errEl.textContent = `Google Sign-In unavailable: ${error.message}`;
+          errEl.classList.add("is-visible");
         }
         return;
       } catch (err) {
@@ -389,7 +391,6 @@
       }
     }
 
-    // Localhost fallback signs in as admin for convenient demo testing
     signInDemoAccount("admin");
   }
 
@@ -464,23 +465,19 @@
   }
 
   // ==========================================================================
-  // 3. CLEAN DRINKS CATALOG (ALL / BEER / COCKTAILS / SPIRITS)
+  // 3. CLEAN COLD BEER CATALOG GRID
   // ==========================================================================
   function renderCatalog() {
     const grid = $("catalogGrid");
     if (!grid) return;
     const { products } = window.RougeStore.getState();
-    const list =
-      activeCategory === "ALL"
-        ? products
-        : products.filter((p) => p.category === activeCategory);
 
-    if (!list.length) {
-      grid.innerHTML = `<div class="cart-empty-state" style="grid-column:1/-1;">No drinks in this category yet.</div>`;
+    if (!products.length) {
+      grid.innerHTML = `<div class="cart-empty-state" style="grid-column:1/-1;">No beers available right now.</div>`;
       return;
     }
 
-    grid.innerHTML = list
+    grid.innerHTML = products
       .map((p) => {
         const soldOut = !p.is_available || Number(p.stock) <= 0;
         const lowStock = !soldOut && Number(p.stock) < 5;
@@ -494,8 +491,8 @@
         return `
           <article class="drink-card ${soldOut ? "is-sold-out" : ""}">
             <div class="drink-card-media">
-              <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src='./Image_Websites_Assets/cosmopolitan.jpg'" />
-              <span class="drink-cat-badge">${escapeHtml(p.category)}</span>
+              <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src='./Image_Websites_Assets/chilled-ice-bucket.jpg'" />
+              <span class="drink-cat-badge">${escapeHtml(p.specs || "COLD BEER")}</span>
               <span class="drink-stock-badge ${stockCls}">${stockLabel}</span>
             </div>
             <div class="drink-card-body">
@@ -518,22 +515,8 @@
       .join("");
   }
 
-  function initCategoryFilters() {
-    document.querySelectorAll(".filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        activeCategory = pill.dataset.cat || "ALL";
-        document.querySelectorAll(".filter-pill").forEach((b) => {
-          const active = b === pill;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-        renderCatalog();
-      });
-    });
-  }
-
   // ==========================================================================
-  // 4. SLIDE-OVER CART DRAWER & CHECKOUT
+  // 4. ONE-CLICK ON-THE-SPOT CART DRAWER + INSTANT BAR RECEIPT
   // ==========================================================================
   function loadCart() {
     try {
@@ -556,9 +539,10 @@
     const { products } = window.RougeStore.getState();
     const prod = products.find((p) => p.id === productId);
     if (!prod || !prod.is_available || prod.stock <= 0) {
-      showToast("This drink is currently sold out.");
+      showToast("This beer is currently sold out.");
       return;
     }
+    lastReceiptOrder = null;
     const existing = cart.find((c) => c.product_id === productId);
     if (existing) {
       if (existing.quantity >= prod.stock) {
@@ -590,6 +574,11 @@
     saveCart();
   };
 
+  window.removeFromCart = function removeFromCart(productId) {
+    cart = cart.filter((c) => c.product_id !== productId);
+    saveCart();
+  };
+
   window.toggleCart = function toggleCart(open) {
     const overlay = $("cartOverlay");
     if (!overlay) return;
@@ -599,9 +588,46 @@
     if (open) renderCart();
   };
 
+  window.resetCartAfterReceipt = function resetCartAfterReceipt() {
+    lastReceiptOrder = null;
+    renderCart();
+    toggleCart(false);
+  };
+
+  function renderReceipt() {
+    if (!lastReceiptOrder) return;
+    // Always pull live status from store in case Admin updated it
+    const live =
+      window.RougeStore.getState().orders.find((o) => o.id === lastReceiptOrder.id) || lastReceiptOrder;
+    lastReceiptOrder = live;
+
+    if ($("cartDrawerTitle")) $("cartDrawerTitle").textContent = "Bar Claim Receipt";
+    if ($("receiptOrderCode")) $("receiptOrderCode").textContent = live.order_code || live.id;
+    if ($("receiptTotalValue")) $("receiptTotalValue").textContent = formatPHP(live.total_php);
+
+    const pill = $("receiptStatusPill");
+    if (pill) {
+      pill.textContent = live.status;
+      pill.className = `status-pill ${statusClass(live.status)}`;
+    }
+
+    const itemsEl = $("receiptItemsList");
+    if (itemsEl) {
+      itemsEl.innerHTML = (live.items || [])
+        .map(
+          (it) => `
+          <div class="receipt-item-row">
+            <span>${it.quantity}&times; ${escapeHtml(it.name)}</span>
+            <strong class="mono-xs">${formatPHP(it.price_php * it.quantity)}</strong>
+          </div>
+        `
+        )
+        .join("");
+    }
+  }
+
   function renderCart() {
     const { products } = window.RougeStore.getState();
-    // Sync latest live prices and remove deleted products
     cart = cart
       .map((ci) => {
         const live = products.find((p) => p.id === ci.product_id);
@@ -615,11 +641,25 @@
     if ($("headerCartCount")) $("headerCartCount").textContent = String(totalCount);
     if ($("cartTotalValue")) $("cartTotalValue").textContent = formatPHP(totalPhp);
 
+    const activeView = $("cartActiveView");
+    const receiptView = $("cartReceiptView");
+
+    if (lastReceiptOrder && cart.length === 0) {
+      if (activeView) activeView.classList.add("hidden");
+      if (receiptView) receiptView.classList.remove("hidden");
+      renderReceipt();
+      return;
+    }
+
+    if ($("cartDrawerTitle")) $("cartDrawerTitle").textContent = "Your Cart";
+    if (activeView) activeView.classList.remove("hidden");
+    if (receiptView) receiptView.classList.add("hidden");
+
     const list = $("cartItemsList");
     if (!list) return;
 
     if (!cart.length) {
-      list.innerHTML = `<div class="cart-empty-state">Your cart is empty.<br />Pick cold beer, cocktails, or spirits from the menu.</div>`;
+      list.innerHTML = `<div class="cart-empty-state">Your cart is empty.<br />Add ice-cold beers from the menu to claim at the bar.</div>`;
       return;
     }
 
@@ -635,6 +675,7 @@
             <button type="button" class="qty-step-btn" onclick="stepCartQty('${escapeHtml(ci.product_id)}', -1)" aria-label="Decrease">&minus;</button>
             <span class="qty-count">${ci.quantity}</span>
             <button type="button" class="qty-step-btn" onclick="stepCartQty('${escapeHtml(ci.product_id)}', 1)" aria-label="Increase">+</button>
+            <button type="button" class="cart-remove-btn" onclick="removeFromCart('${escapeHtml(ci.product_id)}')" aria-label="Remove item">&#10005;</button>
           </div>
         </div>
       `
@@ -642,57 +683,39 @@
       .join("");
   }
 
-  function initCheckoutForm() {
-    const form = $("cartCheckoutForm");
-    if (!form) return;
+  window.placeWalkInOrder = function placeWalkInOrder() {
+    const errEl = $("cartCheckoutError");
+    const setErr = (msg) => {
+      if (!errEl) return;
+      errEl.textContent = msg;
+      errEl.classList.toggle("hidden", !msg);
+    };
+    setErr("");
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const errEl = $("cartCheckoutError");
-      const setErr = (msg) => {
-        if (!errEl) return;
-        errEl.textContent = msg;
-        errEl.classList.toggle("hidden", !msg);
-      };
-      setErr("");
+    if (!cart.length) {
+      setErr("Add at least one beer before placing your order.");
+      return;
+    }
 
-      if (!cart.length) {
-        setErr("Add at least one drink before placing your order.");
-        return;
-      }
-
-      if (!currentUser) {
-        pendingCheckoutAfterAuth = true;
-        toggleCart(false);
-        openAuthModal("orders");
-        showToast("Please sign in with Google to place your order.");
-        return;
-      }
-
-      const address = ($("checkoutAddress")?.value || "").trim();
-      const note = ($("checkoutNote")?.value || "").trim();
-      if (!address) {
-        setErr("Please enter your Cebu delivery address.");
-        $("checkoutAddress")?.focus();
-        return;
-      }
-
-      const order = window.RougeStore.placeOrder({
-        user: currentUser,
-        customerName: currentUser.name,
-        deliveryAddress: address,
-        contactNote: note,
-        cartItems: cart
-      });
-
-      cart = [];
-      saveCart();
-      form.reset();
+    if (!currentUser) {
+      pendingCheckoutAfterAuth = true;
       toggleCart(false);
-      showToast(`Order ${order.id} placed (${formatPHP(order.total_php)}) — Pending`);
       openAuthModal("orders");
+      showToast("Please sign in with Google to place your bar order.");
+      return;
+    }
+
+    const order = window.RougeStore.placeOrder({
+      user: currentUser,
+      customerName: currentUser.name,
+      cartItems: cart
     });
-  }
+
+    cart = [];
+    lastReceiptOrder = order;
+    saveCart();
+    showToast(`Order ${order.order_code} placed (${formatPHP(order.total_php)}) — Show at bar`);
+  };
 
   // ==========================================================================
   // 5. BOOTSTRAP
@@ -702,8 +725,6 @@
     loadCart();
     initHeroInteractivity();
     initAuthControls();
-    initCategoryFilters();
-    initCheckoutForm();
 
     renderAuthUI();
     renderCatalog();
