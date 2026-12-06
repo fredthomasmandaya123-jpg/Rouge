@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 880" width="1600" height="880" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1600" height="880" fill="#0A0909"/>
+  <rect x="0" y="0" width="1060" height="5" fill="#C81D35"/>
+  <rect x="1060" y="0" width="540" height="5" fill="#D49B4B"/>
+
+  <text x="56" y="48" fill="#D49B4B" font-family="Consolas, monospace" font-size="14" font-weight="700">ROUGE // SUPABASE POSTGRESQL ARCHITECTURE</text>
+  <text x="56" y="90" fill="#F4F0E8" font-family="Georgia, serif" font-size="34" font-weight="700">4-Table Database Schema &amp; RLS Overview</text>
+  <text x="56" y="120" fill="#A39C93" font-size="15">profiles (1) &#8594; orders (N) &#8594; order_items (N) &#8592; products (1)   |   12 Active RLS Policies</text>
+  <line x1="56" y1="142" x2="1544" y2="142" stroke="#2C2927" stroke-width="1.5"/>
+
+  <!-- Connectors -->
+  <line x1="382" y1="300" x2="438" y2="300" stroke="#C81D35" stroke-width="3"/>
+  <polyline points="426,292 438,300 426,308" fill="none" stroke="#C81D35" stroke-width="3"/>
+  <text x="410" y="284" text-anchor="middle" fill="#F4F0E8" font-family="Consolas, monospace" font-size="13" font-weight="700">1 : N</text>
+  <text x="410" y="324" text-anchor="middle" fill="#A39C93" font-family="Consolas, monospace" font-size="11">user_id</text>
+
+  <line x1="764" y1="300" x2="820" y2="300" stroke="#D49B4B" stroke-width="3"/>
+  <polyline points="808,292 820,300 808,308" fill="none" stroke="#D49B4B" stroke-width="3"/>
+  <text x="792" y="284" text-anchor="middle" fill="#F4F0E8" font-family="Consolas, monospace" font-size="13" font-weight="700">1 : N</text>
+  <text x="792" y="324" text-anchor="middle" fill="#A39C93" font-family="Consolas, monospace" font-size="11">order_id</text>
+
+  <line x1="1202" y1="300" x2="1146" y2="300" stroke="#C7FF4E" stroke-width="3"/>
+  <polyline points="1158,292 1146,300 1158,308" fill="none" stroke="#C7FF4E" stroke-width="3"/>
+  <text x="1174" y="284" text-anchor="middle" fill="#F4F0E8" font-family="Consolas, monospace" font-size="13" font-weight="700">N : 1</text>
+  <text x="1174" y="324" text-anchor="middle" fill="#A39C93" font-family="Consolas, monospace" font-size="11">product_id</text>
+
+  <!-- Card 1: profiles -->
+  <rect x="56" y="176" width="326" height="528" rx="14" fill="#141313" stroke="#2C2927" stroke-width="1.5"/>
+  <rect x="74" y="176" width="290" height="4" fill="#C81D35"/>
+  <text x="76" y="214" fill="#F4F0E8" font-family="Consolas, monospace" font-size="20" font-weight="700">profiles</text>
+  <text x="362" y="212" text-anchor="end" fill="#C81D35" font-family="Consolas, monospace" font-size="11" font-weight="700">3 RLS</text>
+  <line x1="72" y1="230" x2="366" y2="230" stroke="#2C2927"/>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="76" y="262" fill="#C81D35" font-weight="700">PK</text><text x="106" y="262" fill="#F4F0E8" font-weight="700">id</text><text x="362" y="262" text-anchor="end" fill="#A39C93">uuid</text>
+    <text x="76" y="300" fill="#F4F0E8">full_name</text><text x="362" y="300" text-anchor="end" fill="#A39C93">text?</text>
+    <text x="76" y="338" fill="#F4F0E8">email</text><text x="362" y="338" text-anchor="end" fill="#A39C93">text?</text>
+    <text x="76" y="376" fill="#F4F0E8">avatar_url</text><text x="362" y="376" text-anchor="end" fill="#A39C93">text?</text>
+    <text x="76" y="414" fill="#F4F0E8">role</text><text x="362" y="414" text-anchor="end" fill="#A39C93">text</text>
+    <text x="76" y="452" fill="#F4F0E8">created_at</text><text x="362" y="452" text-anchor="end" fill="#A39C93">timestamptz?</text>
+    <text x="76" y="490" fill="#F4F0E8">updated_at</text><text x="362" y="490" text-anchor="end" fill="#A39C93">timestamptz</text>
+  </g>
+  <rect x="70" y="600" width="298" height="88" rx="10" fill="#0E0D0D" stroke="#2C2927"/>
+  <text x="84" y="622" fill="#C7FF4E" font-family="Consolas, monospace" font-size="11" font-weight="700">RLS ACCESS</text>
+  <text x="84" y="646" fill="#F4F0E8" font-size="12.5">&#8226; Customer: Insert/Read/Update own</text>
+  <text x="84" y="668" fill="#A39C93" font-size="12.5">&#8226; Admin: Read all user profiles</text>
+
+  <!-- Card 2: orders -->
+  <rect x="438" y="176" width="326" height="528" rx="14" fill="#141313" stroke="#2C2927" stroke-width="1.5"/>
+  <rect x="456" y="176" width="290" height="4" fill="#D49B4B"/>
+  <text x="458" y="214" fill="#F4F0E8" font-family="Consolas, monospace" font-size="20" font-weight="700">orders</text>
+  <text x="744" y="212" text-anchor="end" fill="#D49B4B" font-family="Consolas, monospace" font-size="11" font-weight="700">3 RLS</text>
+  <line x1="454" y1="230" x2="748" y2="230" stroke="#2C2927"/>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="458" y="262" fill="#C81D35" font-weight="700">PK</text><text x="488" y="262" fill="#F4F0E8" font-weight="700">id</text><text x="744" y="262" text-anchor="end" fill="#A39C93">uuid</text>
+    <text x="458" y="300" fill="#D49B4B" font-weight="700">FK</text><text x="488" y="300" fill="#F4F0E8" font-weight="700">user_id</text><text x="744" y="300" text-anchor="end" fill="#A39C93">uuid?</text>
+    <text x="458" y="338" fill="#F4F0E8">customer_name</text><text x="744" y="338" text-anchor="end" fill="#A39C93">text</text>
+    <text x="458" y="376" fill="#F4F0E8">delivery_address</text><text x="744" y="376" text-anchor="end" fill="#A39C93">text</text>
+    <text x="458" y="414" fill="#F4F0E8">contact_note</text><text x="744" y="414" text-anchor="end" fill="#A39C93">text</text>
+    <text x="458" y="452" fill="#F4F0E8">total_php</text><text x="744" y="452" text-anchor="end" fill="#A39C93">int4</text>
+    <text x="458" y="490" fill="#F4F0E8">status</text><text x="744" y="490" text-anchor="end" fill="#A39C93">text</text>
+    <text x="458" y="528" fill="#F4F0E8">created_at</text><text x="744" y="528" text-anchor="end" fill="#A39C93">timestamptz</text>
+  </g>
+  <rect x="452" y="600" width="298" height="88" rx="10" fill="#0E0D0D" stroke="#2C2927"/>
+  <text x="466" y="622" fill="#C7FF4E" font-family="Consolas, monospace" font-size="11" font-weight="700">RLS ACCESS</text>
+  <text x="466" y="646" fill="#F4F0E8" font-size="12.5">&#8226; Customer: Insert &amp; read own orders</text>
+  <text x="466" y="668" fill="#A39C93" font-size="12.5">&#8226; Admin: Read all &amp; update status</text>
+
+  <!-- Card 3: order_items -->
+  <rect x="820" y="176" width="326" height="528" rx="14" fill="#141313" stroke="#2C2927" stroke-width="1.5"/>
+  <rect x="838" y="176" width="290" height="4" fill="#C7FF4E"/>
+  <text x="840" y="214" fill="#F4F0E8" font-family="Consolas, monospace" font-size="20" font-weight="700">order_items</text>
+  <text x="1126" y="212" text-anchor="end" fill="#C7FF4E" font-family="Consolas, monospace" font-size="11" font-weight="700">2 RLS</text>
+  <line x1="836" y1="230" x2="1130" y2="230" stroke="#2C2927"/>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="840" y="262" fill="#C81D35" font-weight="700">PK</text><text x="870" y="262" fill="#F4F0E8" font-weight="700">id</text><text x="1126" y="262" text-anchor="end" fill="#A39C93">uuid</text>
+    <text x="840" y="300" fill="#D49B4B" font-weight="700">FK</text><text x="870" y="300" fill="#F4F0E8" font-weight="700">order_id</text><text x="1126" y="300" text-anchor="end" fill="#A39C93">uuid</text>
+    <text x="840" y="338" fill="#D49B4B" font-weight="700">FK</text><text x="870" y="338" fill="#F4F0E8" font-weight="700">product_id</text><text x="1126" y="338" text-anchor="end" fill="#A39C93">uuid</text>
+    <text x="840" y="376" fill="#F4F0E8">quantity</text><text x="1126" y="376" text-anchor="end" fill="#A39C93">int4</text>
+    <text x="840" y="414" fill="#F4F0E8">price_php</text><text x="1126" y="414" text-anchor="end" fill="#A39C93">int4</text>
+  </g>
+  <rect x="834" y="600" width="298" height="88" rx="10" fill="#0E0D0D" stroke="#2C2927"/>
+  <text x="848" y="622" fill="#C7FF4E" font-family="Consolas, monospace" font-size="11" font-weight="700">RLS ACCESS</text>
+  <text x="848" y="646" fill="#F4F0E8" font-size="12.5">&#8226; Customer: Insert/Read via own order</text>
+  <text x="848" y="668" fill="#A39C93" font-size="12.5">&#8226; Admin: Read all line items</text>
+
+  <!-- Card 4: products -->
+  <rect x="1202" y="176" width="342" height="528" rx="14" fill="#141313" stroke="#2C2927" stroke-width="1.5"/>
+  <rect x="1220" y="176" width="306" height="4" fill="#D49B4B"/>
+  <text x="1222" y="214" fill="#F4F0E8" font-family="Consolas, monospace" font-size="20" font-weight="700">products</text>
+  <text x="1524" y="212" text-anchor="end" fill="#D49B4B" font-family="Consolas, monospace" font-size="11" font-weight="700">4 RLS</text>
+  <line x1="1218" y1="230" x2="1528" y2="230" stroke="#2C2927"/>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="1222" y="262" fill="#C81D35" font-weight="700">PK</text><text x="1252" y="262" fill="#F4F0E8" font-weight="700">id</text><text x="1524" y="262" text-anchor="end" fill="#A39C93">uuid</text>
+    <text x="1222" y="300" fill="#F4F0E8">name</text><text x="1524" y="300" text-anchor="end" fill="#A39C93">text</text>
+    <text x="1222" y="338" fill="#F4F0E8">category</text><text x="1524" y="338" text-anchor="end" fill="#A39C93">text</text>
+    <text x="1222" y="376" fill="#F4F0E8">price_php</text><text x="1524" y="376" text-anchor="end" fill="#A39C93">int4</text>
+    <text x="1222" y="414" fill="#F4F0E8">stock</text><text x="1524" y="414" text-anchor="end" fill="#A39C93">int4</text>
+    <text x="1222" y="452" fill="#F4F0E8">image_url</text><text x="1524" y="452" text-anchor="end" fill="#A39C93">text</text>
+    <text x="1222" y="490" fill="#F4F0E8">is_available</text><text x="1524" y="490" text-anchor="end" fill="#A39C93">bool</text>
+    <text x="1222" y="528" fill="#F4F0E8">created_at</text><text x="1524" y="528" text-anchor="end" fill="#A39C93">timestamptz</text>
+  </g>
+  <rect x="1216" y="600" width="314" height="88" rx="10" fill="#0E0D0D" stroke="#2C2927"/>
+  <text x="1230" y="622" fill="#C7FF4E" font-family="Consolas, monospace" font-size="11" font-weight="700">RLS ACCESS</text>
+  <text x="1230" y="646" fill="#F4F0E8" font-size="12.5">&#8226; Public: Read drinks catalog</text>
+  <text x="1230" y="668" fill="#A39C93" font-size="12.5">&#8226; Admin: Full Insert / Update / Delete</text>
+
+  <!-- Bottom Role Legend -->
+  <rect x="56" y="736" width="1488" height="104" rx="14" fill="#141313" stroke="#2C2927" stroke-width="1.5"/>
+  <rect x="76" y="736" width="1448" height="3" fill="#C7FF4E"/>
+  <text x="80" y="766" fill="#C7FF4E" font-family="Consolas, monospace" font-size="12" font-weight="700">SIMPLE ROLE ACCESS SUMMARY</text>
+  <text x="80" y="796" fill="#F4F0E8" font-family="Consolas, monospace" font-size="13" font-weight="700">ANONYMOUS</text>
+  <text x="80" y="818" fill="#A39C93" font-size="13">Browse products only.</text>
+  <text x="480" y="796" fill="#D49B4B" font-family="Consolas, monospace" font-size="13" font-weight="700">CUSTOMER (GOOGLE SIGN-IN)</text>
+  <text x="480" y="818" fill="#A39C93" font-size="13">Read catalog, edit own profile, place &amp; track own orders.</text>
+  <text x="1020" y="796" fill="#C7FF4E" font-family="Consolas, monospace" font-size="13" font-weight="700">ADMIN (fredthomasmandaya123@gmail.com)</text>
+  <text x="1020" y="818" fill="#F4F0E8" font-size="13">Full products CRUD + read/update all orders (signed JWT).</text>
+</svg>
