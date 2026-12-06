@@ -647,6 +647,15 @@ class RougeLiquidCanvas {
       return;
     }
 
+    // Never block returning Google OAuth callbacks behind the VIP Door Gate
+    const hasOAuthReturn =
+      /[#&](access_token|refresh_token|error)=/i.test(window.location.hash || "") ||
+      /[?&](code|error)=/i.test(window.location.search || "");
+    if (hasOAuthReturn && !forceReplay) {
+      settleToHero(150);
+      return;
+    }
+
     let seen = false;
     try {
       seen = sessionStorage.getItem("rougeIntroSeen") === "true";

@@ -1,6 +1,6 @@
 // ============================================================================
 // ROUGE — ULTRA-CLEAN 3-TAB IN-APP ADMIN DASHBOARD (admin.js)
-// Bar Counter Walk-In Ordering • No Address Column • 1-Click Status Cycle
+// In-Club Table Queue • Real-Time Sync • Async Supabase Mutations • Hard RBAC
 // ============================================================================
 
 (() => {
@@ -37,11 +37,12 @@
   }
 
   // ==========================================================================
-  // ZERO-RELOAD VIEW SWITCHING + HARD RBAC GUARD
+  // ZERO-RELOAD VIEW SWITCHING + HARD RBAC GUARD (OAUTH-SAFE)
   // ==========================================================================
   window.openAdminDashboard = function openAdminDashboard() {
     if (!isAdminAuthorized()) {
-      if (window.location.hash === "#command" || window.location.hash === "#admin") {
+      const h = (window.location.hash || "").toLowerCase();
+      if (h === "#command" || h === "#admin") {
         history.replaceState(null, "", window.location.pathname + window.location.search);
       }
       if (typeof window.showRougeToast === "function") {
@@ -69,6 +70,11 @@
       history.replaceState(null, "", window.location.pathname + window.location.search + "#command");
     }
 
+    // Refresh authoritative orders & products from Supabase whenever Admin opens
+    if (typeof window.RougeStore.syncFromSupabase === "function") {
+      window.RougeStore.syncFromSupabase(getUser());
+    }
+
     renderAllAdminTabs();
     window.scrollTo({ top: 0, behavior: "instant" });
     return true;
@@ -84,7 +90,8 @@
     adminRoot.hidden = true;
     storefront.hidden = false;
 
-    if (window.location.hash === "#command" || window.location.hash === "#admin") {
+    const h = (window.location.hash || "").toLowerCase();
+    if (h === "#command" || h === "#admin") {
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
 
@@ -103,15 +110,23 @@
   window.handleAdminAuthChanged = function handleAdminAuthChanged(user) {
     if (!window.RougeStore.isAdminUser(user) && isAdminViewOpen()) {
       window.closeAdminDashboard(true);
+    } else if (isAdminViewOpen()) {
+      renderAllAdminTabs();
     }
   };
 
   function handleHashRoute() {
-    const h = window.location.hash.toLowerCase();
+    // NEVER touch OAuth callback hashes (#access_token=... etc.) or run before auth finishes hydrating
+    const rawHash = window.location.hash || "";
+    if (/access_token=|refresh_token=|error=/i.test(rawHash)) return;
+    if (typeof window.isRougeAuthHydrating === "function" && window.isRougeAuthHydrating()) return;
+
+    const h = rawHash.toLowerCase();
     if (h === "#command" || h === "#admin") {
       window.openAdminDashboard();
     }
   }
+  window.checkAdminHashRouteAfterAuth = handleHashRoute;
 
   // ==========================================================================
   // 3-TAB NAVIGATION (Overview / Orders / Beers)
@@ -139,23 +154,33 @@
   function renderOverview() {
     const { products, orders } = window.RougeStore.getState();
     const collectedSales = orders
-      .filter((o) => String(o.status || "").toLowerCase().includes("served"))
+      .filter((o) => !window.RougeStore.isOrderActive(o))
       .reduce((sum, o) => sum + (Number(o.total_php) || 0), 0);
     const pendingCash = orders
-      .filter((o) => !String(o.status || "").toLowerCase().includes("served"))
+      .filter((o) => window.RougeStore.isOrderActive(o))
       .reduce((sum, o) => sum + (Number(o.total_php) || 0), 0);
+    const activeOrdersCount = orders.filter((o) => window.RougeStore.isOrderActive(o)).length;
     const pendingCount = orders.filter((o) => o.status === "Pending").length;
     const lowStockCount = products.filter((p) => Number(p.stock) < 5).length;
 
     if ($("kpiTotalSales")) $("kpiTotalSales").textContent = formatPHP(collectedSales);
     if ($("kpiPendingCashSub")) {
       $("kpiPendingCashSub").textContent =
-        pendingCash > 0 ? `SERVED & PAID • ${formatPHP(pendingCash)} PENDING` : "ALL TABLE CASH COLLECTED";
+        pendingCash > 0
+          ? `SERVED & PAID • ${formatPHP(pendingCash)} PENDING`
+          : orders.length > 0
+            ? "ALL TABLE CASH COLLECTED"
+            : "CASH COLLECTED (SERVED & PAID)";
     }
     if ($("kpiTotalOrders")) $("kpiTotalOrders").textContent = String(orders.length);
     if ($("kpiPendingSub")) $("kpiPendingSub").textContent = `${pendingCount} PENDING`;
     if ($("kpiLowStock")) $("kpiLowStock").textContent = String(lowStockCount);
-    if ($("adminOrdersBadge")) $("adminOrdersBadge").textContent = String(orders.length);
+
+    const badge = $("adminOrdersBadge");
+    if (badge) {
+      badge.textContent = String(activeOrdersCount);
+      badge.classList.toggle("hidden", activeOrdersCount === 0);
+    }
 
     const recentEl = $("recentOrdersList");
     if (!recentEl) return;
@@ -203,9 +228,12 @@
     tbody.innerHTML = orders
       .map((o) => {
         const beersHtml = (o.items || [])
-          .map((i) => `<div>${i.quantity}&times; ${escapeHtml(i.name)} <span class="mono-xs muted">(${formatPHP(i.price_php)})</span></div>`)
+          .map(
+            (i) =>
+              `<div>${i.quantity}&times; ${escapeHtml(i.name)} <span class="mono-xs muted">(${formatPHP(i.price_php)})</span></div>`
+          )
           .join("");
-        const isPaid = String(o.status || "").toLowerCase().includes("served");
+        const isPaid = !window.RougeStore.isOrderActive(o);
         const nextArrow = isPaid ? "✓" : "→";
         const tableTag = formatTableBadge(o.table_number);
         const isBar = tableTag.includes("BAR");
@@ -222,7 +250,7 @@
             <td>${beersHtml}</td>
             <td>
               <strong class="mono-xs accent-absinthe" style="font-size:0.95rem;">${formatPHP(o.total_php)}</strong>
-              <div class="mono-xs muted" style="margin-top:3px;">CASH AT TABLE</div>
+              <div class="mono-xs muted" style="margin-top:3px;">${isPaid ? "CASH COLLECTED" : "CASH AT TABLE"}</div>
             </td>
             <td>
               <button
@@ -297,27 +325,45 @@
   }
 
   // ==========================================================================
-  // ADMIN MUTATION HANDLERS
+  // ADMIN MUTATION HANDLERS (ASYNC WITH ERROR SURFACING)
   // ==========================================================================
-  window.cycleBarOrderStatus = function cycleBarOrderStatus(orderId) {
+  window.cycleBarOrderStatus = async function cycleBarOrderStatus(orderId) {
     if (!isAdminAuthorized()) return;
-    const updated = window.RougeStore.cycleOrderStatus(orderId);
-    if (updated && typeof window.showRougeToast === "function") {
-      window.showRougeToast(`Order ${updated.order_code} → ${updated.status}`);
+    try {
+      const updated = await window.RougeStore.cycleOrderStatus(orderId);
+      if (updated && typeof window.showRougeToast === "function") {
+        window.showRougeToast(`Order ${updated.order_code} → ${updated.status}`);
+      }
+    } catch (err) {
+      if (typeof window.showRougeToast === "function") {
+        window.showRougeToast(`Update failed: ${err?.message || "Check admin permissions"}`);
+      }
     }
   };
 
-  window.stepDrinkStock = function stepDrinkStock(productId, delta) {
+  window.stepDrinkStock = async function stepDrinkStock(productId, delta) {
     if (!isAdminAuthorized()) return;
-    window.RougeStore.adjustStock(productId, delta);
+    try {
+      await window.RougeStore.adjustStock(productId, delta);
+    } catch (err) {
+      if (typeof window.showRougeToast === "function") {
+        window.showRougeToast(`Stock update failed: ${err?.message || "Database error"}`);
+      }
+    }
   };
 
-  window.removeDrink = function removeDrink(productId) {
+  window.removeDrink = async function removeDrink(productId) {
     if (!isAdminAuthorized()) return;
     const prod = window.RougeStore.getState().products.find((p) => p.id === productId);
-    window.RougeStore.deleteProduct(productId);
-    if (prod && typeof window.showRougeToast === "function") {
-      window.showRougeToast(`Deleted ${prod.name}`);
+    try {
+      await window.RougeStore.deleteProduct(productId);
+      if (prod && typeof window.showRougeToast === "function") {
+        window.showRougeToast(`Deleted ${prod.name}`);
+      }
+    } catch (err) {
+      if (typeof window.showRougeToast === "function") {
+        window.showRougeToast(`Delete failed: ${err?.message || "Database error"}`);
+      }
     }
   };
 
@@ -329,14 +375,16 @@
       ? window.RougeStore.getState().products.find((p) => p.id === productId)
       : null;
 
-    $("drinkModalTitle").textContent = prod ? "Edit Beer" : "Add Beer";
-    $("drinkId").value = prod ? prod.id : "";
-    $("drinkName").value = prod ? prod.name : "";
-    $("drinkSpecs").value = prod ? prod.specs : "5.2% ABV • 500ML DRAFT";
-    $("drinkPrice").value = prod ? prod.price_php : 385;
-    $("drinkStock").value = prod ? prod.stock : 12;
-    $("drinkImage").value = prod ? prod.image_url : "./Image_Websites_Assets/chilled-ice-bucket.jpg";
-    $("drinkAvailable").checked = prod ? prod.is_available !== false : true;
+    if ($("drinkModalTitle")) $("drinkModalTitle").textContent = prod ? "Edit Beer" : "Add Beer";
+    if ($("drinkId")) $("drinkId").value = prod ? prod.id : "";
+    if ($("drinkName")) $("drinkName").value = prod ? prod.name : "";
+    if ($("drinkSpecs")) $("drinkSpecs").value = prod ? prod.specs : "5.2% ABV • 500ML DRAFT";
+    if ($("drinkPrice")) $("drinkPrice").value = prod ? prod.price_php : 385;
+    if ($("drinkStock")) $("drinkStock").value = prod ? prod.stock : 12;
+    if ($("drinkImage")) {
+      $("drinkImage").value = prod ? prod.image_url : "./Image_Websites_Assets/chilled-ice-bucket.jpg";
+    }
+    if ($("drinkAvailable")) $("drinkAvailable").checked = prod ? prod.is_available !== false : true;
 
     modal.hidden = false;
   };
@@ -353,23 +401,29 @@
 
     const form = $("drinkForm");
     if (form) {
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!isAdminAuthorized()) return;
 
-        const saved = window.RougeStore.upsertProduct({
-          id: $("drinkId").value || undefined,
-          name: $("drinkName").value,
-          specs: $("drinkSpecs").value,
-          price_php: Number($("drinkPrice").value),
-          stock: Number($("drinkStock").value),
-          image_url: $("drinkImage").value,
-          is_available: $("drinkAvailable").checked
-        });
+        try {
+          const saved = await window.RougeStore.upsertProduct({
+            id: $("drinkId").value || undefined,
+            name: $("drinkName").value,
+            specs: $("drinkSpecs").value,
+            price_php: Number($("drinkPrice").value),
+            stock: Number($("drinkStock").value),
+            image_url: $("drinkImage").value,
+            is_available: $("drinkAvailable").checked
+          });
 
-        window.closeDrinkModal();
-        if (typeof window.showRougeToast === "function") {
-          window.showRougeToast(`Saved ${saved.name} (${formatPHP(saved.price_php)})`);
+          window.closeDrinkModal();
+          if (typeof window.showRougeToast === "function") {
+            window.showRougeToast(`Saved ${saved.name} (${formatPHP(saved.price_php)})`);
+          }
+        } catch (err) {
+          if (typeof window.showRougeToast === "function") {
+            window.showRougeToast(`Save failed: ${err?.message || "Database error"}`);
+          }
         }
       });
     }
@@ -385,6 +439,5 @@
     });
 
     window.addEventListener("hashchange", handleHashRoute);
-    handleHashRoute();
   });
 })();

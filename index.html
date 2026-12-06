@@ -112,6 +112,7 @@
             aria-label="Open Cart"
           >
             <span>CART (<span id="headerCartCount">0</span>)</span>
+            <span id="headerCartDot" class="header-count-dot hidden"></span>
           </button>
         </div>
       </div>
@@ -440,9 +441,14 @@
           </p>
         </div>
 
-        <button type="button" class="btn-primary-crimson full-width" onclick="resetCartAfterReceipt()">
-          ORDER MORE BEERS
-        </button>
+        <div class="receipt-actions-row">
+          <button type="button" class="btn-primary-crimson full-width" onclick="resetCartAfterReceipt()">
+            ORDER MORE BEERS
+          </button>
+          <button type="button" id="dismissReceiptBtn" class="vr-btn-ghost full-width receipt-dismiss-btn" onclick="resetCartAfterReceipt()">
+            &#10005; DISMISS
+          </button>
+        </div>
       </div>
     </aside>
   </div>
@@ -462,6 +468,15 @@
         <p class="vr-auth-subcopy">
           Sign in with your Google account to order cold beers to your table and pay cash when served.
         </p>
+
+        <div id="vrInAppBanner" class="vr-inapp-banner hidden" role="status">
+          <p class="vr-inapp-text">
+            Google Sign-In is blocked inside Messenger/Instagram browsers. Tap the <strong>&#8943;</strong> menu and choose <strong>&ldquo;Open in Chrome / Safari&rdquo;</strong>, or copy the link below.
+          </p>
+          <button type="button" id="vrCopyLinkBtn" class="vr-copy-link-btn mono-micro">
+            COPY LINK
+          </button>
+        </div>
 
         <label class="vr-check-row vr-age-gate-row" id="vrAgeGateLabel">
           <input type="checkbox" id="vrAgeCheckbox" checked />
@@ -508,7 +523,9 @@
         </div>
 
         <div class="account-modal-tabs">
-          <button type="button" class="acct-tab-btn is-active" data-acct-tab="orders">MY ORDERS (<span id="myOrdersCount">0</span>)</button>
+          <button type="button" class="acct-tab-btn is-active" data-acct-tab="orders">
+            MY ORDERS <span id="myOrdersCount" class="acct-count-pill hidden">0</span>
+          </button>
           <button type="button" class="acct-tab-btn" data-acct-tab="profile">ACCOUNT</button>
         </div>
 

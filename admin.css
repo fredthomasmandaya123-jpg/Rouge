@@ -1140,3 +1140,125 @@
   #rougeAdminRoot .rc-container { padding: 20px 14px 56px; }
   #rougeAdminRoot .rc-field-row { grid-template-columns: 1fr; }
 }
+
+
+/* ============================================================================
+   PRODUCTION HARDENING EXTENSIONS: BADGES, RECEIPT DISMISS & IN-APP WARNING
+   ============================================================================ */
+.vr-btn-cart.has-items {
+  border-color: rgba(200, 29, 53, 0.72);
+  background: rgba(200, 29, 53, 0.16);
+}
+
+.header-count-dot {
+  width: 7px;
+  height: 7px;
+  min-width: 7px;
+  min-height: 7px;
+  border-radius: 50%;
+  background: #C81D35;
+  box-shadow: 0 0 10px rgba(200, 29, 53, 0.85);
+  margin-left: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.header-active-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(212, 155, 75, 0.22);
+  border: 1px solid rgba(212, 155, 75, 0.72);
+  color: #D49B4B;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.drink-add-btn.has-in-cart {
+  border-color: rgba(199, 255, 78, 0.65);
+  background: rgba(199, 255, 78, 0.14);
+  color: #C7FF4E;
+}
+
+.drink-add-btn.has-in-cart:hover:not(:disabled) {
+  background: rgba(199, 255, 78, 0.24);
+  color: #F4F0E8;
+}
+
+.receipt-actions-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.receipt-dismiss-btn {
+  width: 100%;
+  height: 42px;
+  justify-content: center;
+}
+
+.vr-inapp-banner {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 155, 75, 0.62);
+  background: rgba(212, 155, 75, 0.11);
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vr-inapp-text {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #F4E4C8;
+}
+
+.vr-copy-link-btn {
+  align-self: flex-start;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 155, 75, 0.75);
+  background: rgba(10, 9, 9, 0.72);
+  color: #D49B4B;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.vr-copy-link-btn:hover {
+  background: #D49B4B;
+  color: #0A0909;
+}
+
+.acct-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 5px;
+  border-radius: 999px;
+  background: rgba(212, 155, 75, 0.22);
+  border: 1px solid rgba(212, 155, 75, 0.65);
+  color: #D49B4B;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.orders-section-label {
+  margin: 4px 0 6px;
+  letter-spacing: 0.12em;
+}
+
+.my-order-card.is-history {
+  opacity: 0.78;
+}
