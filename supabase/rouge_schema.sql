@@ -97,6 +97,7 @@ alter table public.profiles enable row level security;
 drop policy if exists "Users insert own profile" on public.profiles;
 drop policy if exists "Users read own profile or admin reads all" on public.profiles;
 drop policy if exists "Users update own profile" on public.profiles;
+drop policy if exists "Admin manages all profiles" on public.profiles;
 
 create policy "Users insert own profile"
   on public.profiles
@@ -135,6 +136,15 @@ create policy "Users update own profile"
     or lower(coalesce((select auth.jwt()) ->> 'email', '')) = 'fredthomasmandaya123@gmail.com'
   );
 
+create policy "Admin manages all profiles"
+  on public.profiles
+  for delete
+  to authenticated
+  using (
+    ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
+    or lower(coalesce((select auth.jwt()) ->> 'email', '')) = 'fredthomasmandaya123@gmail.com'
+  );
+
 -- 2. PRODUCTS (Ice-Cold Beer Menu — Whole-Peso PHP)
 create table public.products (
   id uuid primary key default gen_random_uuid(),
@@ -148,6 +158,7 @@ create table public.products (
   created_at timestamptz not null default now()
 );
 
+alter table public.products replica identity full;
 create index idx_products_available on public.products (is_available);
 
 alter table public.products enable row level security;
@@ -193,6 +204,54 @@ create policy "Admin deletes beers"
     or lower(coalesce((select auth.jwt()) ->> 'email', '')) = 'fredthomasmandaya123@gmail.com'
   );
 
+-- Safe SECURITY DEFINER RPC so signed-in customers can deduct stock atomically at checkout
+create or replace function public.decrement_product_stock(p_product_id uuid, p_qty integer)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_stock integer;
+  v_avail boolean;
+  v_next  integer;
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Authentication required to place an order.';
+  end if;
+
+  if p_qty is null or p_qty <= 0 then
+    raise exception 'Quantity must be at least 1.';
+  end if;
+
+  select stock, is_available
+    into v_stock, v_avail
+  from public.products
+  where id = p_product_id
+  for update;
+
+  if not found then
+    raise exception 'Beer product not found.';
+  end if;
+
+  if not v_avail or v_stock < p_qty then
+    raise exception 'Insufficient stock (% remaining).', coalesce(v_stock, 0);
+  end if;
+
+  v_next := v_stock - p_qty;
+
+  update public.products
+  set stock = v_next,
+      is_available = (v_next > 0)
+  where id = p_product_id;
+
+  return v_next;
+end;
+$$;
+
+revoke execute on function public.decrement_product_stock(uuid, integer) from public, anon;
+grant execute on function public.decrement_product_stock(uuid, integer) to authenticated;
+
 -- 3. ORDERS (In-Club Table Orders — Cash at Table Only)
 create table public.orders (
   id uuid primary key default gen_random_uuid(),
@@ -206,6 +265,7 @@ create table public.orders (
   created_at timestamptz not null default now()
 );
 
+alter table public.orders replica identity full;
 create index idx_orders_user_created on public.orders (user_id, created_at desc);
 create index idx_orders_status_created on public.orders (status, created_at desc);
 
@@ -225,7 +285,11 @@ create policy "Customers insert own orders"
   on public.orders
   for insert
   to authenticated
-  with check ((select auth.uid()) = user_id);
+  with check (
+    (select auth.uid()) = user_id
+    or ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
+    or lower(coalesce((select auth.jwt()) ->> 'email', '')) = 'fredthomasmandaya123@gmail.com'
+  );
 
 create policy "Admin updates order status"
   on public.orders
@@ -261,47 +325,6 @@ create table public.order_items (
 create index idx_order_items_order_id on public.order_items (order_id);
 create index idx_order_items_product_id on public.order_items (product_id);
 
--- Atomic stock deduction trigger when a customer inserts order_items
-create or replace function public.deduct_beer_stock_on_order_item()
-returns trigger
-language plpgsql
-security definer
-set search_path = ''
-as $$
-declare
-  v_stock integer;
-  v_avail boolean;
-begin
-  select stock, is_available
-    into v_stock, v_avail
-  from public.products
-  where id = new.product_id
-  for update;
-
-  if not found then
-    raise exception 'Beer product not found.';
-  end if;
-
-  if not v_avail or v_stock < new.quantity then
-    raise exception 'Insufficient stock for this beer (% left).', coalesce(v_stock, 0);
-  end if;
-
-  update public.products
-  set stock = v_stock - new.quantity,
-      is_available = (v_stock - new.quantity > 0)
-  where id = new.product_id;
-
-  return new;
-end;
-$$;
-
-revoke execute on function public.deduct_beer_stock_on_order_item() from public, anon, authenticated;
-
-drop trigger if exists trg_deduct_beer_stock on public.order_items;
-create trigger trg_deduct_beer_stock
-  after insert on public.order_items
-  for each row execute function public.deduct_beer_stock_on_order_item();
-
 alter table public.order_items enable row level security;
 
 create policy "Customers read own order items or admin reads all"
@@ -328,7 +351,11 @@ create policy "Customers insert items into own orders"
     exists (
       select 1 from public.orders o
       where o.id = order_id
-        and o.user_id = (select auth.uid())
+        and (
+          o.user_id = (select auth.uid())
+          or ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
+          or lower(coalesce((select auth.jwt()) ->> 'email', '')) = 'fredthomasmandaya123@gmail.com'
+        )
     )
   );
 
@@ -341,16 +368,18 @@ create policy "Admin deletes order items"
     or lower(coalesce((select auth.jwt()) ->> 'email', '')) = 'fredthomasmandaya123@gmail.com'
   );
 
--- Enable Realtime on operational tables
-alter publication supabase_realtime add table public.orders;
-alter publication supabase_realtime add table public.order_items;
-alter publication supabase_realtime add table public.products;
+-- 5. ENABLE SUPABASE REALTIME FOR CROSS-USER ADMIN LIVE POP-UP
+alter publication supabase_realtime add table public.orders, public.order_items, public.products;
 
--- Seed Starter Ice-Cold Club Beer Menu (Whole-Peso PHP)
-insert into public.products (name, category, specs, price_php, stock, image_url, is_available) values
-  ('Rouge Gold Lager',             'Beer', '4.8% ABV • 330ML BOTTLE',   385,  24, './Image_Websites_Assets/vinyl-gold-disc.jpg',      true),
-  ('Obsidian Draft Craft Beer',    'Beer', '5.2% ABV • 500ML DRAFT',    415,  20, './Image_Websites_Assets/chilled-ice-bucket.jpg',   true),
-  ('Midnight Hazy Citrus IPA',     'Beer', '6.4% ABV • 500ML PINT',     450,  16, './Image_Websites_Assets/quadro-whisky.jpg',        true),
-  ('Crimson Velvet Red Ale',       'Beer', '5.6% ABV • 500ML DRAFT',    480,  14, './Image_Websites_Assets/cosmopolitan.jpg',         true),
-  ('Obsidian Nitro Stout',         'Beer', '6.8% ABV • 440ML NITRO',    525,   4, './Image_Websites_Assets/crimson-table-toast.jpg',  true),
-  ('Chilled 6-Bottle Ice Bucket',  'Beer', '5.0% ABV • 6×330ML ICE',   1980,   3, './Image_Websites_Assets/vinyl-tray-cocktails.jpg', true);
+-- 6. SEED STARTER ICE-COLD CLUB BEER MENU (ONLY IF EMPTY — REAL POSTGRES UUIDS)
+insert into public.products (name, category, specs, price_php, stock, image_url, is_available)
+select v.name, 'Beer', v.specs, v.price_php, v.stock, v.image_url, true
+from (values
+  ('Rouge Gold Lager',             '4.8% ABV • 330ML BOTTLE',   385,  24, './Image_Websites_Assets/vinyl-gold-disc.jpg'),
+  ('Obsidian Draft Craft Beer',    '5.2% ABV • 500ML DRAFT',    415,  20, './Image_Websites_Assets/chilled-ice-bucket.jpg'),
+  ('Midnight Hazy Citrus IPA',     '6.4% ABV • 500ML PINT',     450,  16, './Image_Websites_Assets/quadro-whisky.jpg'),
+  ('Crimson Velvet Red Ale',       '5.6% ABV • 500ML DRAFT',    480,  14, './Image_Websites_Assets/cosmopolitan.jpg'),
+  ('Obsidian Nitro Stout',         '6.8% ABV • 440ML NITRO',    525,   4, './Image_Websites_Assets/crimson-table-toast.jpg'),
+  ('Chilled 6-Bottle Ice Bucket',  '5.0% ABV • 6×330ML ICE',   1980,   3, './Image_Websites_Assets/vinyl-tray-cocktails.jpg')
+) as v(name, specs, price_php, stock, image_url)
+where not exists (select 1 from public.products limit 1);

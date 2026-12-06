@@ -14,8 +14,8 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="styles.css?v=20261206-r6" />
+  <link rel="stylesheet" href="admin.css?v=20261206-r6" />
 </head>
 <body>
   <!-- ========================================================================
@@ -289,7 +289,18 @@
             <span class="mono-xs accent-amber">TAB 02 // IN-CLUB TABLE QUEUE</span>
             <h1 class="rc-title serif-brand">Orders</h1>
           </div>
-          <span class="mono-xs muted">1-CLICK STATUS: PENDING &rarr; PREPARING &rarr; SERVED &amp; PAID</span>
+          <div class="rc-orders-head-actions">
+            <span class="mono-xs muted">1-CLICK STATUS: PENDING &rarr; PREPARING &rarr; SERVED &amp; PAID</span>
+            <button
+              type="button"
+              id="adminRefreshOrdersBtn"
+              class="rc-btn-ghost rc-refresh-btn"
+              onclick="refreshAdminOrders()"
+              aria-label="Refresh orders from Supabase"
+            >
+              &#8635; REFRESH
+            </button>
+          </div>
         </div>
 
         <div class="rc-card">
@@ -554,10 +565,10 @@
 
   <!-- Supabase JS SDK + Modular ROUGE Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="src/assetsMap.js"></script>
-  <script src="src/rougeStore.js"></script>
-  <script src="app.js"></script>
-  <script src="admin.js"></script>
-  <script src="src/peepholeCutscene.js"></script>
+  <script src="src/assetsMap.js?v=20261206-r6"></script>
+  <script src="src/rougeStore.js?v=20261206-r6"></script>
+  <script src="app.js?v=20261206-r6"></script>
+  <script src="admin.js?v=20261206-r6"></script>
+  <script src="src/peepholeCutscene.js?v=20261206-r6"></script>
 </body>
 </html>

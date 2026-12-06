@@ -75,18 +75,19 @@
     }
   }
 
-  function showToast(message) {
+  function showToast(message, variant = "") {
     const stack = $("toastStack");
     if (!stack) return;
     const item = document.createElement("div");
-    item.className = "toast-item";
+    item.className = variant === "new-order" ? "toast-item toast-new-order" : "toast-item";
     item.textContent = message;
     stack.appendChild(item);
+    const ttl = variant === "new-order" ? 5200 : 3200;
     setTimeout(() => {
       item.style.opacity = "0";
       item.style.transition = "opacity 0.25s ease";
       setTimeout(() => item.remove(), 260);
-    }, 3200);
+    }, ttl);
   }
   window.showRougeToast = showToast;
 
@@ -800,7 +801,10 @@
     const { products } = window.RougeStore.getState();
 
     if (!products.length) {
-      grid.innerHTML = `<div class="cart-empty-state" style="grid-column:1/-1;">No beers available right now.</div>`;
+      const loading = typeof window.RougeStore.isProductsLoaded === "function" && !window.RougeStore.isProductsLoaded();
+      grid.innerHTML = `<div class="cart-empty-state" style="grid-column:1/-1;">${
+        loading ? "Loading ice-cold beers from bar inventory..." : "No beers available right now."
+      }</div>`;
       return;
     }
 

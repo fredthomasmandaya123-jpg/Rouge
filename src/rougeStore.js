@@ -1,7 +1,7 @@
 // ============================================================================
 // ROUGE — IN-CLUB TABLE ORDERING STORE (CASH AT TABLE ONLY)
 // 4-Table Supabase Sync: profiles, products, orders, order_items
-// Strict Per-User Isolation • Zero Fake Production Orders • Supabase Realtime
+// Strict Supabase Writes on Production • Zero Silent Fallbacks • Live Admin Realtime
 // Currency: 100% Real-Money Philippine Peso (₱ PHP)
 // ============================================================================
 
@@ -63,7 +63,7 @@
     return s === "pending" || s === "preparing";
   }
 
-  function defaultProducts() {
+  function defaultLocalProducts() {
     return [
       {
         id: "beer-01",
@@ -126,7 +126,7 @@
     const now = Date.now();
     return {
       nextOrderNum: 14,
-      products: defaultProducts(),
+      products: defaultLocalProducts(),
       orders: [
         {
           id: "ord-013",
@@ -163,7 +163,7 @@
     };
   }
 
-  // Purge legacy localStorage demo keys on production so stale demo orders never reappear
+  // Purge legacy localStorage demo keys on production so stale demo orders never appear
   if (!IS_LOCAL_HOST) {
     try {
       LEGACY_KEYS.concat([STORE_KEY]).forEach((k) => localStorage.removeItem(k));
@@ -171,8 +171,10 @@
   }
 
   let data = null;
+  let productsLoaded = IS_LOCAL_HOST;
   let activeAuthUser = null;
   let realtimeChannel = null;
+  const seenRealtimeOrderIds = new Set();
   const listeners = new Set();
 
   function emit() {
@@ -187,8 +189,7 @@
 
   function saveStore(next, notify = true) {
     data = next;
-    // Only persist store snapshot to localStorage on localhost dev mode.
-    // On production, Supabase is the single source of truth (zero stale demo orders).
+    // Production never persists fake/cached orders to localStorage — Supabase is the single source of truth.
     if (IS_LOCAL_HOST) {
       try {
         localStorage.setItem(STORE_KEY, JSON.stringify(data));
@@ -198,10 +199,11 @@
   }
 
   function loadStore() {
+    // Production starts with empty products (until Supabase UUID rows load) and ZERO fake orders
     if (!IS_LOCAL_HOST) {
       return {
         nextOrderNum: 100,
-        products: defaultProducts(),
+        products: [],
         orders: []
       };
     }
@@ -241,62 +243,84 @@
       data.nextOrderNum = num + 1;
       return "#RG-" + String(num).padStart(3, "0");
     }
-    // Collision-safe short bar ticket code on production (e.g., #RG-4829)
+    // Collision-safe bar code across concurrent devices (e.g., #RG-4829)
     const rand = Math.floor(1000 + Math.random() * 9000);
     return `#RG-${rand}`;
   }
 
-  // Double-safeguard profile upsert so orders.user_id -> profiles.id FK NEVER fails for new Google users
+  function mapSupabaseOrderRow(o) {
+    const productMap = new Map(data.products.map((p) => [p.id, p.name]));
+    return {
+      id: o.id,
+      order_code: o.order_code || `#RG-${String(o.id).slice(0, 4).toUpperCase()}`,
+      user_id: o.user_id,
+      customer_name: o.customer_name || "ROUGE Guest",
+      table_number: o.table_number || "Bar Counter",
+      payment_method: o.payment_method || "Cash at Table",
+      total_php: Math.max(0, Math.round(Number(o.total_php) || 0)),
+      status: o.status || "Pending",
+      created_at: o.created_at || new Date().toISOString(),
+      items: (o.order_items || []).map((it) => ({
+        product_id: it.product_id,
+        name: it.products?.name || productMap.get(it.product_id) || "Craft Beer",
+        quantity: Math.max(1, Math.round(Number(it.quantity) || 1)),
+        price_php: Math.max(0, Math.round(Number(it.price_php) || 0))
+      }))
+    };
+  }
+
+  // Safe profile upsert right on Google sign-in AND before placing an order so orders.user_id FK NEVER fails
   async function ensureProfile(user) {
     const sb = window.supabaseClient;
     if (!sb || !user || !isUuid(user.id)) return user?.role || "customer";
 
+    const cleanName =
+      user.name ||
+      user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      (user.email ? user.email.split("@")[0] : "ROUGE Guest");
+
     try {
-      const { data: existing, error: selErr } = await sb
+      const { error: upsertErr } = await sb.from("profiles").upsert(
+        {
+          id: user.id,
+          email: user.email || null,
+          full_name: cleanName,
+          avatar_url: user.avatar || user.user_metadata?.avatar_url || null
+        },
+        { onConflict: "id" }
+      );
+
+      if (upsertErr) {
+        console.error("[ROUGE ensureProfile upsert]", upsertErr.code, upsertErr.message);
+      }
+
+      const { data: row, error: selErr } = await sb
         .from("profiles")
         .select("id, role")
         .eq("id", user.id)
         .maybeSingle();
 
       if (selErr) {
-        console.warn("[ROUGE ensureProfile select]", selErr.message);
+        console.error("[ROUGE ensureProfile select]", selErr.code, selErr.message);
       }
 
-      if (!existing) {
-        const defaultRole = isAdminEmail(user.email) ? "admin" : "customer";
-        const { error: insErr } = await sb.from("profiles").insert({
-          id: user.id,
-          email: user.email || null,
-          full_name: user.name || (user.email ? user.email.split("@")[0] : "ROUGE Guest"),
-          avatar_url: user.avatar || null,
-          role: defaultRole
-        });
-        if (insErr && insErr.code !== "23505") {
-          console.warn("[ROUGE ensureProfile insert]", insErr.message);
-        }
-        return defaultRole;
-      }
-
-      // Safe update of display metadata only (never mutates role from client)
-      await sb
-        .from("profiles")
-        .update({
-          email: user.email || null,
-          full_name: user.name || (user.email ? user.email.split("@")[0] : "ROUGE Guest"),
-          avatar_url: user.avatar || null
-        })
-        .eq("id", user.id);
-
-      return existing.role === "admin" || isAdminEmail(user.email) ? "admin" : "customer";
+      return row?.role === "admin" || isAdminEmail(user.email) ? "admin" : "customer";
     } catch (err) {
-      console.warn("[ROUGE ensureProfile]", err);
+      console.error("[ROUGE ensureProfile]", err);
       return isAdminEmail(user.email) ? "admin" : "customer";
     }
   }
 
+  // Always load real Postgres UUID products from Supabase public.products
   async function syncProductsFromSupabase() {
     const sb = window.supabaseClient;
-    if (!sb) return;
+    if (!sb) {
+      productsLoaded = true;
+      emit();
+      return data.products;
+    }
+
     try {
       const { data: remoteProducts, error } = await sb
         .from("products")
@@ -305,8 +329,10 @@
         .order("price_php", { ascending: true });
 
       if (error) {
-        console.warn("[ROUGE syncProducts]", error.message);
-        return;
+        console.error("[ROUGE syncProducts]", error.code, error.message);
+        productsLoaded = true;
+        emit();
+        return data.products;
       }
 
       if (Array.isArray(remoteProducts) && remoteProducts.length > 0) {
@@ -319,71 +345,101 @@
           image_url: p.image_url || "./Image_Websites_Assets/chilled-ice-bucket.jpg",
           is_available: p.is_available !== false
         }));
+      }
+      productsLoaded = true;
+      saveStore(data, true);
+      return data.products;
+    } catch (err) {
+      console.error("[ROUGE syncProducts]", err);
+      productsLoaded = true;
+      emit();
+      return data.products;
+    }
+  }
+
+  // QUERY 1: CUSTOMER STOREFRONT ("My Orders") — strictly filtered by user_id
+  async function fetchOrdersForCustomer(userId) {
+    const sb = window.supabaseClient;
+    if (!userId) {
+      if (!IS_LOCAL_HOST) {
+        data.orders = [];
         saveStore(data, true);
       }
-    } catch (err) {
-      console.warn("[ROUGE syncProducts]", err);
+      return [];
     }
+    if (!sb || !isUuid(userId)) {
+      return data.orders.filter((o) => o.user_id === userId);
+    }
+
+    const { data: rows, error } = await sb
+      .from("orders")
+      .select("*, order_items(*, products(name))")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(100);
+
+    if (error) {
+      console.error("[ROUGE fetchOrdersForCustomer]", error.code, error.message);
+      throw new Error(error.message);
+    }
+
+    data.orders = (rows || []).map(mapSupabaseOrderRow);
+    data.orders.forEach((o) => seenRealtimeOrderIds.add(o.id));
+    saveStore(data, true);
+    return data.orders;
+  }
+
+  // QUERY 2: ADMIN DASHBOARD (#rougeAdminRoot) — ALL users' orders, NO .eq('user_id', ...) filter!
+  async function fetchAllOrdersForAdmin() {
+    const sb = window.supabaseClient;
+    const actor =
+      activeAuthUser ||
+      (typeof window.getRougeCurrentUser === "function" ? window.getRougeCurrentUser() : null);
+
+    if (!isAdminUser(actor)) {
+      return [];
+    }
+
+    if (!sb || !isUuid(actor?.id)) {
+      emit();
+      return data.orders;
+    }
+
+    const { data: rows, error } = await sb
+      .from("orders")
+      .select("*, order_items(*, products(name))")
+      .order("created_at", { ascending: false })
+      .limit(200);
+
+    if (error) {
+      console.error("[ROUGE fetchAllOrdersForAdmin]", error.code, error.message);
+      throw new Error(error.message);
+    }
+
+    data.orders = (rows || []).map(mapSupabaseOrderRow);
+    data.orders.forEach((o) => seenRealtimeOrderIds.add(o.id));
+    saveStore(data, true);
+    return data.orders;
   }
 
   async function syncOrdersFromSupabase(user = activeAuthUser) {
     activeAuthUser = user || null;
-    const sb = window.supabaseClient;
-
-    // Production: NEVER show orders when signed out or without a real Supabase session
     if (!user) {
       if (!IS_LOCAL_HOST) {
         data.orders = [];
         saveStore(data, true);
       }
-      return;
+      return [];
     }
 
-    if (!sb || !isUuid(user.id)) return;
-
     try {
-      const admin = isAdminUser(user);
-      let query = sb
-        .from("orders")
-        .select(
-          "id, order_code, user_id, customer_name, table_number, payment_method, total_php, status, created_at, order_items ( id, product_id, quantity, price_php, products ( name ) )"
-        )
-        .order("created_at", { ascending: false })
-        .limit(100);
-
-      // Strict per-user isolation on storefront (admin fetches all club orders)
-      if (!admin) {
-        query = query.eq("user_id", user.id);
+      if (isAdminUser(user)) {
+        return await fetchAllOrdersForAdmin();
       }
-
-      const { data: remoteOrders, error } = await query;
-      if (error) {
-        console.warn("[ROUGE syncOrders]", error.message);
-        return;
-      }
-
-      const productMap = new Map(data.products.map((p) => [p.id, p.name]));
-      data.orders = (remoteOrders || []).map((o) => ({
-        id: o.id,
-        order_code: o.order_code || `#RG-${String(o.id).slice(0, 4).toUpperCase()}`,
-        user_id: o.user_id,
-        customer_name: o.customer_name || "ROUGE Guest",
-        table_number: o.table_number || "Bar Counter",
-        payment_method: o.payment_method || "Cash at Table",
-        total_php: Math.max(0, Math.round(Number(o.total_php) || 0)),
-        status: o.status || "Pending",
-        created_at: o.created_at || new Date().toISOString(),
-        items: (o.order_items || []).map((it) => ({
-          product_id: it.product_id,
-          name: it.products?.name || productMap.get(it.product_id) || "Craft Beer",
-          quantity: Math.max(1, Math.round(Number(it.quantity) || 1)),
-          price_php: Math.max(0, Math.round(Number(it.price_php) || 0))
-        }))
-      }));
-
-      saveStore(data, true);
+      return await fetchOrdersForCustomer(user.id);
     } catch (err) {
-      console.warn("[ROUGE syncOrders]", err);
+      console.error("[ROUGE syncOrdersFromSupabase]", err);
+      return data.orders;
     }
   }
 
@@ -407,6 +463,7 @@
     realtimeChannel = null;
   }
 
+  // Live Supabase Realtime: when ANY customer inserts an order, pop it up live on Admin + toast!
   function startRealtimeSync(user) {
     activeAuthUser = user || null;
     stopRealtimeSync();
@@ -421,7 +478,7 @@
         if (includeOrders && activeAuthUser && isUuid(activeAuthUser.id)) {
           syncOrdersFromSupabase(activeAuthUser);
         }
-      }, 180);
+      }, 220);
     };
 
     try {
@@ -430,7 +487,28 @@
         .on("postgres_changes", { event: "*", schema: "public", table: "products" }, () => {
           scheduleRefresh(false);
         })
-        .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, () => {
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "orders" }, (payload) => {
+          const newOrder = payload?.new;
+          const isNewUnseen = newOrder?.id && !seenRealtimeOrderIds.has(newOrder.id);
+          if (newOrder?.id) seenRealtimeOrderIds.add(newOrder.id);
+
+          // Wait slightly so the customer's follow-up order_items INSERT has committed before fetching join
+          setTimeout(async () => {
+            if (activeAuthUser && isUuid(activeAuthUser.id)) {
+              await syncOrdersFromSupabase(activeAuthUser);
+              await syncProductsFromSupabase();
+              if (isAdminUser(activeAuthUser) && isNewUnseen && typeof window.showRougeToast === "function") {
+                const tbl = formatTableBadge(newOrder.table_number);
+                const amt = formatPHP(newOrder.total_php);
+                window.showRougeToast(`NEW ORDER • ${tbl} • ${amt}`, "new-order");
+              }
+            }
+          }, 450);
+        })
+        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "orders" }, () => {
+          scheduleRefresh(true);
+        })
+        .on("postgres_changes", { event: "DELETE", schema: "public", table: "orders" }, () => {
           scheduleRefresh(true);
         })
         .on("postgres_changes", { event: "*", schema: "public", table: "order_items" }, () => {
@@ -438,12 +516,13 @@
         })
         .subscribe();
     } catch (err) {
-      console.warn("[ROUGE realtime]", err);
+      console.error("[ROUGE realtime]", err);
     }
   }
 
   function clearUserOrders() {
     activeAuthUser = null;
+    seenRealtimeOrderIds.clear();
     stopRealtimeSync();
     if (!IS_LOCAL_HOST) {
       data.orders = [];
@@ -462,6 +541,7 @@
     isAdminEmail,
     isAdminUser,
     isOrderActive,
+    isProductsLoaded: () => productsLoaded,
     getState: () => data,
     subscribe: (fn) => {
       listeners.add(fn);
@@ -471,6 +551,8 @@
     syncFromSupabase,
     syncProductsFromSupabase,
     syncOrdersFromSupabase,
+    fetchOrdersForCustomer,
+    fetchAllOrdersForAdmin,
     startRealtimeSync,
     stopRealtimeSync,
     clearUserOrders,
@@ -488,7 +570,7 @@
       };
 
       const sb = window.supabaseClient;
-      if (sb && activeAuthUser && isUuid(activeAuthUser.id)) {
+      if (sb && (!IS_LOCAL_HOST || (activeAuthUser && isUuid(activeAuthUser.id)))) {
         const payload = {
           name: clean.name,
           category: "Beer",
@@ -500,14 +582,20 @@
         };
         if (isUuid(clean.id)) {
           const { error } = await sb.from("products").update(payload).eq("id", clean.id);
-          if (error) throw new Error(error.message);
+          if (error) {
+            console.error("[ROUGE upsertProduct update]", error.code, error.message);
+            throw new Error(error.message);
+          }
         } else {
           const { data: inserted, error } = await sb
             .from("products")
             .insert(payload)
             .select("id")
             .single();
-          if (error) throw new Error(error.message);
+          if (error) {
+            console.error("[ROUGE upsertProduct insert]", error.code, error.message);
+            throw new Error(error.message);
+          }
           if (inserted?.id) clean.id = inserted.id;
         }
       }
@@ -529,12 +617,15 @@
       const nextAvail = nextStock === 0 ? false : delta > 0 ? true : p.is_available;
 
       const sb = window.supabaseClient;
-      if (sb && isUuid(p.id) && activeAuthUser && isUuid(activeAuthUser.id)) {
+      if (sb && isUuid(p.id) && (!IS_LOCAL_HOST || (activeAuthUser && isUuid(activeAuthUser.id)))) {
         const { error } = await sb
           .from("products")
           .update({ stock: nextStock, is_available: nextAvail })
           .eq("id", p.id);
-        if (error) throw new Error(error.message);
+        if (error) {
+          console.error("[ROUGE adjustStock]", error.code, error.message);
+          throw new Error(error.message);
+        }
       }
 
       p.stock = nextStock;
@@ -545,17 +636,20 @@
 
     async deleteProduct(productId) {
       const sb = window.supabaseClient;
-      if (sb && isUuid(productId) && activeAuthUser && isUuid(activeAuthUser.id)) {
+      if (sb && isUuid(productId) && (!IS_LOCAL_HOST || (activeAuthUser && isUuid(activeAuthUser.id)))) {
         const { error } = await sb.from("products").delete().eq("id", productId);
         if (error) {
-          // If referenced by historical order_items (ON DELETE RESTRICT), archive it cleanly
           if (error.code === "23503") {
             const { error: archErr } = await sb
               .from("products")
               .update({ is_available: false, stock: 0 })
               .eq("id", productId);
-            if (archErr) throw new Error(archErr.message);
+            if (archErr) {
+              console.error("[ROUGE archiveProduct]", archErr.code, archErr.message);
+              throw new Error(archErr.message);
+            }
           } else {
+            console.error("[ROUGE deleteProduct]", error.code, error.message);
             throw new Error(error.message);
           }
         }
@@ -565,79 +659,100 @@
       saveStore(data, true);
     },
 
-    // --- IN-CLUB TABLE ORDERS (Cash at Table Only) ---
+    // --- IN-CLUB TABLE ORDERS (STRICT SUPABASE WRITE ON PRODUCTION — ZERO SILENT FALLBACK) ---
     async placeOrder({ user, customerName, tableNumber, cartItems }) {
       if (!user || !user.id) {
         throw new Error("Please sign in with Google before placing an order.");
       }
 
-      const items = (cartItems || []).map((ci) => {
-        const prod = data.products.find((p) => p.id === ci.product_id);
-        if (!prod) {
-          throw new Error(`${ci.name || "Selected beer"} is no longer on the menu.`);
-        }
-        const qty = Math.max(1, Math.round(Number(ci.quantity) || 1));
-        if (!prod.is_available || prod.stock <= 0) {
-          throw new Error(`${prod.name} is currently sold out.`);
-        }
-        if (qty > prod.stock) {
-          throw new Error(`Only ${prod.stock} left in stock for ${prod.name}.`);
-        }
-        return {
-          product_id: prod.id,
-          name: prod.name,
-          quantity: qty,
-          price_php: prod.price_php
-        };
-      });
-
-      if (!items.length) {
-        throw new Error("Your cart is empty.");
-      }
-
-      const total_php = items.reduce((sum, it) => sum + it.price_php * it.quantity, 0);
-      const cleanCustomer = String(customerName || user.name || "ROUGE Guest").trim();
-      const cleanTable = String(tableNumber || "").trim();
-      if (!cleanTable) {
-        throw new Error("Please select your table before sending your order.");
-      }
-
       const sb = window.supabaseClient;
-      const useRealDb = Boolean(sb && isUuid(user.id));
+      const mustUseSupabase = !IS_LOCAL_HOST || Boolean(sb && isUuid(user.id));
 
-      if (useRealDb) {
-        // Double-safeguard: guarantee profile row exists before orders FK insert
-        await ensureProfile(user);
-
-        // Ensure products are real Supabase UUIDs before inserting order_items
-        if (items.some((it) => !isUuid(it.product_id))) {
-          await syncProductsFromSupabase();
-          items.forEach((it) => {
-            if (!isUuid(it.product_id)) {
-              const matched = data.products.find(
-                (p) => p.name.toLowerCase() === it.name.toLowerCase() && isUuid(p.id)
-              );
-              if (matched) it.product_id = matched.id;
-            }
-          });
+      if (mustUseSupabase) {
+        if (!sb) {
+          throw new Error("Database connection unavailable. Please refresh and try again.");
         }
 
+        // Verify live Supabase session so auth.uid() matches user_id
+        const { data: sessionData, error: sessErr } = await sb.auth.getSession();
+        const liveSessionUser = sessionData?.session?.user;
+        if (sessErr || !liveSessionUser || !isUuid(liveSessionUser.id)) {
+          console.error("[ROUGE placeOrder session]", sessErr?.code, sessErr?.message);
+          throw new Error("Your Google session expired. Please sign in again to place your order.");
+        }
+
+        // Guarantee real Postgres UUID products are loaded before building order_items
+        if (!data.products.length || data.products.some((p) => !isUuid(p.id))) {
+          await syncProductsFromSupabase();
+        }
+
+        const resolvedItems = (cartItems || []).map((ci) => {
+          let prod = data.products.find((p) => p.id === ci.product_id && isUuid(p.id));
+          if (!prod && ci.name) {
+            prod = data.products.find(
+              (p) => p.name.toLowerCase() === String(ci.name).toLowerCase() && isUuid(p.id)
+            );
+          }
+          if (!prod || !isUuid(prod.id)) {
+            throw new Error(`Could not match "${ci.name || "selected beer"}" in live menu. Please refresh.`);
+          }
+          const qty = Math.max(1, Math.round(Number(ci.quantity) || 1));
+          if (!prod.is_available || prod.stock <= 0) {
+            throw new Error(`${prod.name} is currently sold out.`);
+          }
+          if (qty > prod.stock) {
+            throw new Error(`Only ${prod.stock} left in stock for ${prod.name}.`);
+          }
+          return {
+            product_id: prod.id,
+            name: prod.name,
+            quantity: qty,
+            price_php: prod.price_php
+          };
+        });
+
+        if (!resolvedItems.length) {
+          throw new Error("Your cart is empty.");
+        }
+
+        const total_php = resolvedItems.reduce((sum, it) => sum + it.price_php * it.quantity, 0);
+        const cleanCustomer = String(
+          customerName ||
+            liveSessionUser.user_metadata?.full_name ||
+            liveSessionUser.user_metadata?.name ||
+            user.name ||
+            (liveSessionUser.email ? liveSessionUser.email.split("@")[0] : "ROUGE Guest")
+        ).trim();
+        const cleanTable = String(tableNumber || "").trim();
+        if (!cleanTable) {
+          throw new Error("Please select your table before sending your order.");
+        }
+
+        // Step 1: Safe profile upsert so orders.user_id -> profiles.id FK NEVER fails
+        await ensureProfile({
+          id: liveSessionUser.id,
+          email: liveSessionUser.email,
+          name: cleanCustomer,
+          avatar: liveSessionUser.user_metadata?.avatar_url || user.avatar || null
+        });
+
+        // Step 2: Insert parent row into public.orders with retry on unique order_code collision
         let insertedOrder = null;
         let lastErr = null;
-        for (let attempt = 0; attempt < 3; attempt++) {
+        for (let attempt = 0; attempt < 4; attempt++) {
           const order_code = generateOrderCode();
           const { data: row, error: ordErr } = await sb
             .from("orders")
             .insert({
               order_code,
-              user_id: user.id,
+              user_id: liveSessionUser.id,
               customer_name: cleanCustomer,
               table_number: cleanTable,
               payment_method: "Cash at Table",
               total_php,
               status: "Pending"
             })
-            .select("id, order_code, created_at")
+            .select("*")
             .single();
 
           if (!ordErr && row?.id) {
@@ -645,45 +760,59 @@
             break;
           }
           lastErr = ordErr;
-          if (ordErr?.code !== "23505") break; // retry only on order_code collision
+          console.error("[ROUGE placeOrder orders insert]", ordErr?.code, ordErr?.message);
+          if (ordErr?.code !== "23505") break;
         }
 
         if (!insertedOrder) {
-          throw new Error(lastErr?.message || "Could not create your table order. Please try again.");
+          throw new Error(
+            lastErr?.message
+              ? `Order failed (${lastErr.code || "DB"}): ${lastErr.message}`
+              : "Could not save your order to the bar. Please try again."
+          );
         }
 
-        const itemRows = items
-          .filter((it) => isUuid(it.product_id))
-          .map((it) => ({
-            order_id: insertedOrder.id,
-            product_id: it.product_id,
-            quantity: it.quantity,
-            price_php: it.price_php
-          }));
+        // Step 3: Insert all cart lines into public.order_items using real Postgres UUIDs
+        const itemRows = resolvedItems.map((it) => ({
+          order_id: insertedOrder.id,
+          product_id: it.product_id,
+          quantity: it.quantity,
+          price_php: it.price_php
+        }));
 
-        if (itemRows.length) {
-          const { error: itemsErr } = await sb.from("order_items").insert(itemRows);
-          if (itemsErr) {
-            throw new Error(itemsErr.message || "Could not save beer items (check stock and try again).");
+        const { error: itemsErr } = await sb.from("order_items").insert(itemRows);
+        if (itemsErr) {
+          console.error("[ROUGE placeOrder order_items insert]", itemsErr.code, itemsErr.message);
+          throw new Error(`Order items failed (${itemsErr.code || "DB"}): ${itemsErr.message}`);
+        }
+
+        // Step 4: Deduct stock safely via SECURITY DEFINER RPC decrement_product_stock
+        for (const it of resolvedItems) {
+          const { error: rpcErr } = await sb.rpc("decrement_product_stock", {
+            p_product_id: it.product_id,
+            p_qty: it.quantity
+          });
+          if (rpcErr) {
+            console.error("[ROUGE decrement_product_stock]", rpcErr.code, rpcErr.message);
           }
         }
 
         const created = {
           id: insertedOrder.id,
           order_code: insertedOrder.order_code,
-          user_id: user.id,
+          user_id: liveSessionUser.id,
           customer_name: cleanCustomer,
-          customer_email: String(user.email || "").toLowerCase().trim(),
+          customer_email: String(liveSessionUser.email || "").toLowerCase().trim(),
           table_number: cleanTable,
           payment_method: "Cash at Table",
           total_php,
-          status: "Pending",
+          status: insertedOrder.status || "Pending",
           created_at: insertedOrder.created_at || new Date().toISOString(),
-          items
+          items: resolvedItems
         };
 
-        // Optimistically update local product stock & prepend order, then sync authoritative DB rows
-        items.forEach((it) => {
+        seenRealtimeOrderIds.add(created.id);
+        resolvedItems.forEach((it) => {
           const prod = data.products.find((p) => p.id === it.product_id);
           if (prod) {
             prod.stock = Math.max(0, prod.stock - it.quantity);
@@ -693,14 +822,26 @@
         data.orders = [created, ...data.orders.filter((o) => o.id !== created.id)];
         saveStore(data, true);
 
-        // Background refresh from Supabase to ensure exact stock & order state
+        // Refresh authoritative rows from Supabase in background
         syncProductsFromSupabase();
         syncOrdersFromSupabase(user);
 
         return created;
       }
 
-      // Localhost offline dev flow
+      // Localhost-only offline dev path (non-UUID dev test accounts)
+      const items = (cartItems || []).map((ci) => {
+        const prod = data.products.find((p) => p.id === ci.product_id);
+        if (!prod) throw new Error(`${ci.name || "Selected beer"} is no longer on the menu.`);
+        const qty = Math.max(1, Math.round(Number(ci.quantity) || 1));
+        if (!prod.is_available || prod.stock <= 0) throw new Error(`${prod.name} is currently sold out.`);
+        if (qty > prod.stock) throw new Error(`Only ${prod.stock} left in stock for ${prod.name}.`);
+        return { product_id: prod.id, name: prod.name, quantity: qty, price_php: prod.price_php };
+      });
+
+      if (!items.length) throw new Error("Your cart is empty.");
+
+      const total_php = items.reduce((sum, it) => sum + it.price_php * it.quantity, 0);
       items.forEach((it) => {
         const prod = data.products.find((p) => p.id === it.product_id);
         if (prod) {
@@ -714,9 +855,9 @@
         id: "ord-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
         order_code,
         user_id: user.id,
-        customer_name: cleanCustomer,
+        customer_name: String(customerName || user.name || "ROUGE Guest").trim(),
         customer_email: String(user.email || "").toLowerCase().trim(),
-        table_number: cleanTable,
+        table_number: String(tableNumber || "").trim(),
         payment_method: "Cash at Table",
         total_php,
         status: "Pending",
@@ -736,12 +877,15 @@
       const nextStatus = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length];
 
       const sb = window.supabaseClient;
-      if (sb && isUuid(order.id) && activeAuthUser && isUuid(activeAuthUser.id)) {
+      if (sb && isUuid(order.id) && (!IS_LOCAL_HOST || (activeAuthUser && isUuid(activeAuthUser.id)))) {
         const { error } = await sb
           .from("orders")
           .update({ status: nextStatus })
           .eq("id", order.id);
-        if (error) throw new Error(error.message);
+        if (error) {
+          console.error("[ROUGE cycleOrderStatus]", error.code, error.message);
+          throw new Error(error.message);
+        }
       }
 
       order.status = nextStatus;
@@ -767,9 +911,10 @@
       const restoredItems = [];
 
       const sb = window.supabaseClient;
-      if (sb && isUuid(order.id) && isUuid(actor.id)) {
+      if (sb && isUuid(order.id) && (!IS_LOCAL_HOST || isUuid(actor.id))) {
         const { error: delErr } = await sb.from("orders").delete().eq("id", order.id);
         if (delErr) {
+          console.error("[ROUGE deleteOrder]", delErr.code, delErr.message);
           throw new Error(delErr.message || "Could not remove order from database.");
         }
 
@@ -787,7 +932,7 @@
                 .update({ stock: nextStock, is_available: nextStock > 0 })
                 .eq("id", prod.id);
               if (stockErr) {
-                console.warn("[ROUGE restore stock]", stockErr.message);
+                console.error("[ROUGE restore stock]", stockErr.code, stockErr.message);
               }
             }
           }

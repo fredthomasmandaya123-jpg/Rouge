@@ -81,9 +81,16 @@
       history.replaceState(null, "", window.location.pathname + window.location.search + "#command");
     }
 
-    // Refresh authoritative orders & products from Supabase whenever Admin opens
-    if (typeof window.RougeStore.syncFromSupabase === "function") {
-      window.RougeStore.syncFromSupabase(getUser());
+    // Force fresh cross-user orders & products fetch from Supabase every time Admin opens
+    if (typeof window.RougeStore.fetchAllOrdersForAdmin === "function") {
+      window.RougeStore.fetchAllOrdersForAdmin().catch((err) => {
+        if (typeof window.showRougeToast === "function") {
+          window.showRougeToast(`Orders sync failed: ${err?.message || "Database error"}`);
+        }
+      });
+    }
+    if (typeof window.RougeStore.syncProductsFromSupabase === "function") {
+      window.RougeStore.syncProductsFromSupabase();
     }
 
     renderAllAdminTabs();
@@ -157,7 +164,41 @@
       if (panel) panel.classList.toggle("is-active", key === tab);
     });
 
+    // Always force a fresh all-users fetch when switching to Orders or Overview
+    if ((tab === "orders" || tab === "overview") && typeof window.RougeStore.fetchAllOrdersForAdmin === "function") {
+      window.RougeStore.fetchAllOrdersForAdmin().catch(() => {});
+    }
+    if (tab === "drinks" && typeof window.RougeStore.syncProductsFromSupabase === "function") {
+      window.RougeStore.syncProductsFromSupabase();
+    }
+
     renderAllAdminTabs();
+  };
+
+  window.refreshAdminOrders = async function refreshAdminOrders() {
+    if (!isAdminAuthorized()) return;
+    const btn = $("adminRefreshOrdersBtn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "SYNCING...";
+    }
+    try {
+      await window.RougeStore.syncProductsFromSupabase();
+      const orders = await window.RougeStore.fetchAllOrdersForAdmin();
+      renderAllAdminTabs();
+      if (typeof window.showRougeToast === "function") {
+        window.showRougeToast(`Synced ${orders.length} club order${orders.length === 1 ? "" : "s"}`);
+      }
+    } catch (err) {
+      if (typeof window.showRougeToast === "function") {
+        window.showRougeToast(`Refresh failed: ${err?.message || "Check connection"}`);
+      }
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "↻ REFRESH";
+      }
+    }
   };
 
   // ==========================================================================
@@ -239,12 +280,15 @@
 
     tbody.innerHTML = orders
       .map((o) => {
-        const beersHtml = (o.items || [])
-          .map(
-            (i) =>
-              `<div>${i.quantity}&times; ${escapeHtml(i.name)} <span class="mono-xs muted">(${formatPHP(i.price_php)})</span></div>`
-          )
-          .join("");
+        const beersHtml =
+          o.items && o.items.length
+            ? o.items
+                .map(
+                  (i) =>
+                    `<div>${i.quantity}&times; ${escapeHtml(i.name)} <span class="mono-xs muted">(${formatPHP(i.price_php)})</span></div>`
+                )
+                .join("")
+            : `<span class="mono-xs muted">Bar ticket (${formatPHP(o.total_php)})</span>`;
         const isPaid = !window.RougeStore.isOrderActive(o);
         const nextArrow = isPaid ? "✓" : "→";
         const tableTag = formatTableBadge(o.table_number);
