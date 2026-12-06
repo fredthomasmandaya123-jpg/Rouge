@@ -6,6 +6,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const formatPHP = (n) => window.RougeStore.formatPHP(n);
+  const formatTableBadge = (t) => window.RougeStore.formatTableBadge(t);
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -30,7 +31,7 @@
 
   function statusClass(status) {
     const s = String(status || "Pending").toLowerCase();
-    if (s === "served") return "status-delivered";
+    if (s.includes("served")) return "status-delivered";
     if (s === "preparing") return "status-preparing";
     return "status-pending";
   }
@@ -137,11 +138,20 @@
   // ==========================================================================
   function renderOverview() {
     const { products, orders } = window.RougeStore.getState();
-    const totalSales = orders.reduce((sum, o) => sum + (Number(o.total_php) || 0), 0);
+    const collectedSales = orders
+      .filter((o) => String(o.status || "").toLowerCase().includes("served"))
+      .reduce((sum, o) => sum + (Number(o.total_php) || 0), 0);
+    const pendingCash = orders
+      .filter((o) => !String(o.status || "").toLowerCase().includes("served"))
+      .reduce((sum, o) => sum + (Number(o.total_php) || 0), 0);
     const pendingCount = orders.filter((o) => o.status === "Pending").length;
     const lowStockCount = products.filter((p) => Number(p.stock) < 5).length;
 
-    if ($("kpiTotalSales")) $("kpiTotalSales").textContent = formatPHP(totalSales);
+    if ($("kpiTotalSales")) $("kpiTotalSales").textContent = formatPHP(collectedSales);
+    if ($("kpiPendingCashSub")) {
+      $("kpiPendingCashSub").textContent =
+        pendingCash > 0 ? `SERVED & PAID • ${formatPHP(pendingCash)} PENDING` : "ALL TABLE CASH COLLECTED";
+    }
     if ($("kpiTotalOrders")) $("kpiTotalOrders").textContent = String(orders.length);
     if ($("kpiPendingSub")) $("kpiPendingSub").textContent = `${pendingCount} PENDING`;
     if ($("kpiLowStock")) $("kpiLowStock").textContent = String(lowStockCount);
@@ -152,19 +162,23 @@
 
     const recent5 = orders.slice(0, 5);
     if (!recent5.length) {
-      recentEl.innerHTML = `<div class="muted" style="padding:12px 0;">No bar orders yet.</div>`;
+      recentEl.innerHTML = `<div class="muted" style="padding:12px 0;">No table orders yet.</div>`;
       return;
     }
 
     recentEl.innerHTML = recent5
       .map((o) => {
         const itemSummary = (o.items || []).map((i) => `${i.quantity}× ${i.name}`).join(", ");
+        const tableTag = formatTableBadge(o.table_number);
         return `
           <div class="rc-recent-row">
-            <div>
-              <strong class="mono-xs accent-amber">${escapeHtml(o.order_code || o.id)}</strong>
-              <span style="margin-left:10px;font-weight:600;">${escapeHtml(o.customer_name)}</span>
-              <div class="mono-xs muted" style="margin-top:4px;">${escapeHtml(itemSummary)}</div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <span class="rc-table-badge">${escapeHtml(tableTag)}</span>
+              <div>
+                <strong class="mono-xs accent-amber">${escapeHtml(o.order_code || o.id)}</strong>
+                <span style="margin-left:8px;font-weight:600;">${escapeHtml(o.customer_name)}</span>
+                <div class="mono-xs muted" style="margin-top:3px;">${escapeHtml(itemSummary)}</div>
+              </div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;">
               <strong class="mono-xs accent-absinthe">${formatPHP(o.total_php)}</strong>
@@ -182,7 +196,7 @@
     const { orders } = window.RougeStore.getState();
 
     if (!orders.length) {
-      tbody.innerHTML = `<tr><td colspan="5" class="muted">No orders yet.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" class="muted">No table orders yet.</td></tr>`;
       return;
     }
 
@@ -191,23 +205,31 @@
         const beersHtml = (o.items || [])
           .map((i) => `<div>${i.quantity}&times; ${escapeHtml(i.name)} <span class="mono-xs muted">(${formatPHP(i.price_php)})</span></div>`)
           .join("");
-        const nextArrow = o.status === "Served" ? "✓" : "→";
+        const isPaid = String(o.status || "").toLowerCase().includes("served");
+        const nextArrow = isPaid ? "✓" : "→";
+        const tableTag = formatTableBadge(o.table_number);
+        const isBar = tableTag.includes("BAR");
 
         return `
           <tr>
-            <td><strong class="mono-xs accent-amber">${escapeHtml(o.order_code || o.id)}</strong></td>
             <td>
-              <strong>${escapeHtml(o.customer_name)}</strong>
-              ${o.customer_email ? `<div class="mono-xs muted">${escapeHtml(o.customer_email)}</div>` : ""}
+              <span class="rc-table-badge ${isBar ? "is-bar" : ""}">${escapeHtml(tableTag)}</span>
+            </td>
+            <td>
+              <strong class="mono-xs accent-amber">${escapeHtml(o.order_code || o.id)}</strong>
+              <div style="font-weight:600;margin-top:2px;">${escapeHtml(o.customer_name)}</div>
             </td>
             <td>${beersHtml}</td>
-            <td><strong class="mono-xs accent-absinthe">${formatPHP(o.total_php)}</strong></td>
+            <td>
+              <strong class="mono-xs accent-absinthe" style="font-size:0.95rem;">${formatPHP(o.total_php)}</strong>
+              <div class="mono-xs muted" style="margin-top:3px;">CASH AT TABLE</div>
+            </td>
             <td>
               <button
                 type="button"
                 class="rc-status-cycle-btn status-pill ${statusClass(o.status)}"
                 onclick="cycleBarOrderStatus('${escapeHtml(o.id)}')"
-                title="Click to cycle Pending → Preparing → Served"
+                title="Click to cycle Pending → Preparing → Served & Paid"
               >
                 <span>${escapeHtml(o.status)}</span>
                 <span aria-hidden="true">${nextArrow}</span>

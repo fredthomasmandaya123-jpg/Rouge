@@ -1,13 +1,19 @@
 // ============================================================================
-// ROUGE — ON-THE-SPOT WALK-IN BEER STORE (4-TABLE SUPABASE + LOCALSTORAGE SYNC)
-// Tables: profiles, products, orders, order_items (Zero delivery/address fields)
+// ROUGE — IN-CLUB TABLE ORDERING STORE (CASH AT TABLE ONLY)
+// 4-Table Supabase Sync: profiles, products, orders, order_items
 // Currency: 100% Real-Money Philippine Peso (₱ PHP)
 // ============================================================================
 
 (() => {
-  const STORE_KEY = "rouge_walkin_beer_v3";
+  const STORE_KEY = "rouge_inclub_table_v4";
   const ADMIN_EMAILS = ["fredthomasmandaya123@gmail.com"];
-  const STATUS_CYCLE = ["Pending", "Preparing", "Served"];
+  const STATUS_CYCLE = ["Pending", "Preparing", "Served & Paid"];
+  const TABLE_OPTIONS = [
+    "Table 1", "Table 2", "Table 3", "Table 4",
+    "Table 5", "Table 6", "Table 7", "Table 8",
+    "Table 9", "Table 10", "Table 11", "Table 12",
+    "Bar Counter"
+  ];
 
   const phpFormatter = new Intl.NumberFormat("en-PH", {
     style: "currency",
@@ -17,6 +23,20 @@
 
   function formatPHP(amount) {
     return phpFormatter.format(Math.round(Number(amount) || 0));
+  }
+
+  function formatTableBadge(tableNumber) {
+    const raw = String(tableNumber || "Bar Counter").trim();
+    const m = raw.match(/^table\s*(\d+)$/i);
+    if (m) return `TABLE ${String(m[1]).padStart(2, "0")}`;
+    return raw.toUpperCase();
+  }
+
+  function formatTableDisplay(tableNumber) {
+    const raw = String(tableNumber || "Bar Counter").trim();
+    const m = raw.match(/^table\s*(\d+)$/i);
+    if (m) return `Table ${String(m[1]).padStart(2, "0")}`;
+    return raw;
   }
 
   function isAdminUser(user) {
@@ -36,20 +56,20 @@
       products: [
         {
           id: "beer-01",
-          name: "Obsidian Draft Craft Beer",
-          specs: "5.2% ABV • 500ML DRAFT",
+          name: "Rouge Gold Lager",
+          specs: "4.8% ABV • 330ML BOTTLE",
           price_php: 385,
           stock: 24,
-          image_url: "./Image_Websites_Assets/chilled-ice-bucket.jpg",
+          image_url: "./Image_Websites_Assets/vinyl-gold-disc.jpg",
           is_available: true
         },
         {
           id: "beer-02",
-          name: "Cebu Amber Cold-Pour Lager",
-          specs: "4.8% ABV • 330ML BOTTLE",
+          name: "Obsidian Draft Craft Beer",
+          specs: "5.2% ABV • 500ML DRAFT",
           price_php: 415,
-          stock: 18,
-          image_url: "./Image_Websites_Assets/vinyl-gold-disc.jpg",
+          stock: 20,
+          image_url: "./Image_Websites_Assets/chilled-ice-bucket.jpg",
           is_available: true
         },
         {
@@ -72,16 +92,16 @@
         },
         {
           id: "beer-05",
-          name: "Smoked Oak Dark Stout",
+          name: "Obsidian Nitro Stout",
           specs: "6.8% ABV • 440ML NITRO",
-          price_php: 520,
+          price_php: 525,
           stock: 4,
           image_url: "./Image_Websites_Assets/crimson-table-toast.jpg",
           is_available: true
         },
         {
           id: "beer-06",
-          name: "Chilled 6-Bottle Bar Bucket",
+          name: "Chilled 6-Bottle Ice Bucket",
           specs: "5.0% ABV • 6×330ML ICE",
           price_php: 1980,
           stock: 3,
@@ -96,12 +116,14 @@
           user_id: "seed-u1",
           customer_name: "Marco Soriano",
           customer_email: "marco.soriano@gmail.com",
-          total_php: 1220,
+          table_number: "Table 3",
+          payment_method: "Cash at Table",
+          total_php: 1295,
           status: "Pending",
-          created_at: new Date(now - 1000 * 60 * 9).toISOString(),
+          created_at: new Date(now - 1000 * 60 * 7).toISOString(),
           items: [
-            { product_id: "beer-01", name: "Obsidian Draft Craft Beer", quantity: 2, price_php: 385 },
-            { product_id: "beer-03", name: "Midnight Hazy Citrus IPA", quantity: 1, price_php: 450 }
+            { product_id: "beer-01", name: "Rouge Gold Lager", quantity: 2, price_php: 385 },
+            { product_id: "beer-05", name: "Obsidian Nitro Stout", quantity: 1, price_php: 525 }
           ]
         },
         {
@@ -110,11 +132,13 @@
           user_id: "seed-u2",
           customer_name: "Elena Vance",
           customer_email: "guest.visitor@gmail.com",
+          table_number: "Table 7",
+          payment_method: "Cash at Table",
           total_php: 1980,
           status: "Preparing",
-          created_at: new Date(now - 1000 * 60 * 24).toISOString(),
+          created_at: new Date(now - 1000 * 60 * 21).toISOString(),
           items: [
-            { product_id: "beer-06", name: "Chilled 6-Bottle Bar Bucket", quantity: 1, price_php: 1980 }
+            { product_id: "beer-06", name: "Chilled 6-Bottle Ice Bucket", quantity: 1, price_php: 1980 }
           ]
         },
         {
@@ -123,9 +147,11 @@
           user_id: "seed-u3",
           customer_name: "Camille Reyes",
           customer_email: "camille.reyes@gmail.com",
+          table_number: "Bar Counter",
+          payment_method: "Cash at Table",
           total_php: 960,
-          status: "Served",
-          created_at: new Date(now - 1000 * 60 * 65).toISOString(),
+          status: "Served & Paid",
+          created_at: new Date(now - 1000 * 60 * 52).toISOString(),
           items: [
             { product_id: "beer-04", name: "Crimson Velvet Red Ale", quantity: 2, price_php: 480 }
           ]
@@ -192,10 +218,10 @@
         .order("created_at", { ascending: true });
 
       if (!error && Array.isArray(remoteProducts) && remoteProducts.length > 0) {
-        const isWalkInBeerCatalog = remoteProducts.every(
+        const isPureBeerCatalog = remoteProducts.every(
           (p) => !/Champagne|Whisky|Cosmopolitan|Spritz|Gin/i.test(String(p.name || ""))
         );
-        if (isWalkInBeerCatalog) {
+        if (isPureBeerCatalog) {
           const isInitialSeed = data.products.every((p) => String(p.id).startsWith("beer-"));
           if (isInitialSeed) {
             data.products = remoteProducts.map((p) => ({
@@ -217,7 +243,10 @@
   window.RougeStore = {
     ADMIN_EMAILS,
     STATUS_CYCLE,
+    TABLE_OPTIONS,
     formatPHP,
+    formatTableBadge,
+    formatTableDisplay,
     isAdminUser,
     getState: () => data,
     subscribe: (fn) => {
@@ -292,8 +321,8 @@
       }
     },
 
-    // --- ON-THE-SPOT ORDERS & ORDER_ITEMS (No Delivery / No Address) ---
-    placeOrder({ user, customerName, cartItems }) {
+    // --- IN-CLUB TABLE ORDERS (Cash at Table Only) ---
+    placeOrder({ user, customerName, tableNumber, cartItems }) {
       const items = (cartItems || []).map((ci) => {
         const prod = data.products.find((p) => p.id === ci.product_id);
         return {
@@ -306,7 +335,7 @@
 
       const total_php = items.reduce((sum, it) => sum + it.price_php * it.quantity, 0);
 
-      // Deduct beer stock cleanly
+      // Deduct beer stock
       items.forEach((it) => {
         const prod = data.products.find((p) => p.id === it.product_id);
         if (prod) {
@@ -325,6 +354,8 @@
         user_id: user?.id || null,
         customer_name: String(customerName || user?.name || "ROUGE Guest").trim(),
         customer_email: String(user?.email || "").toLowerCase().trim(),
+        table_number: String(tableNumber || "").trim(),
+        payment_method: "Cash at Table",
         total_php,
         status: "Pending",
         created_at: new Date().toISOString(),
@@ -341,6 +372,8 @@
             order_code: order.order_code,
             user_id: order.user_id,
             customer_name: order.customer_name,
+            table_number: order.table_number,
+            payment_method: order.payment_method,
             total_php: order.total_php,
             status: order.status
           })

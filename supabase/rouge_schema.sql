@@ -1,6 +1,6 @@
 -- ============================================================================
--- ROUGE — ON-THE-SPOT WALK-IN BEER ORDERING 4-TABLE SUPABASE SCHEMA
--- Zero delivery/address fields. Order here, show #RG-XXX code, claim at bar.
+-- ROUGE — IN-CLUB TABLE ORDERING 4-TABLE SUPABASE SCHEMA (CASH AT TABLE ONLY)
+-- Guests inside the club order beers from their table; staff serve & collect PHP cash.
 --
 -- [ profiles ] (1) ──< (many) [ orders ] (1) ──< (many) [ order_items ] (many) >── (1) [ products ]
 -- ============================================================================
@@ -86,7 +86,7 @@ create policy "Users update own profile"
   using ((select auth.uid()) = id)
   with check ((select auth.uid()) = id);
 
--- 2. PRODUCTS (Craft & Draft Beer Menu — Whole-Peso PHP)
+-- 2. PRODUCTS (Ice-Cold Beer Menu — Whole-Peso PHP)
 create table public.products (
   id uuid primary key default gen_random_uuid(),
   name text not null,
@@ -102,11 +102,15 @@ create index idx_products_available on public.products (is_available);
 
 alter table public.products enable row level security;
 
-create policy "Anyone can view beer menu"
+create policy "Anyone can view available beers"
   on public.products
   for select
   to anon, authenticated
-  using (true);
+  using (
+    is_available = true
+    or ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
+    or lower(coalesce((select auth.jwt()) ->> 'email', '')) = 'fredthomasmandaya123@gmail.com'
+  );
 
 create policy "Admin inserts beers"
   on public.products
@@ -139,14 +143,16 @@ create policy "Admin deletes beers"
     or lower(coalesce((select auth.jwt()) ->> 'email', '')) = 'fredthomasmandaya123@gmail.com'
   );
 
--- 3. ORDERS (Walk-In / Counter Claim Orders — No Address Fields)
+-- 3. ORDERS (In-Club Table Orders — Cash at Table Only)
 create table public.orders (
   id uuid primary key default gen_random_uuid(),
   order_code text not null unique,
   user_id uuid references public.profiles (id) on delete set null,
   customer_name text not null,
+  table_number text not null,
+  payment_method text not null default 'Cash at Table',
   total_php integer not null check (total_php >= 0),
-  status text not null default 'Pending' check (status in ('Pending', 'Preparing', 'Served')),
+  status text not null default 'Pending' check (status in ('Pending', 'Preparing', 'Served & Paid')),
   created_at timestamptz not null default now()
 );
 
@@ -184,7 +190,7 @@ create policy "Admin updates order status"
     or lower(coalesce((select auth.jwt()) ->> 'email', '')) = 'fredthomasmandaya123@gmail.com'
   );
 
--- 4. ORDER_ITEMS (Line-Item Junction Linking Orders <-> Beers)
+-- 4. ORDER_ITEMS (Links Each Table Order <-> Exact Beers Ordered)
 create table public.order_items (
   id uuid primary key default gen_random_uuid(),
   order_id uuid not null references public.orders (id) on delete cascade,
@@ -226,11 +232,11 @@ create policy "Customers insert items into own orders"
     )
   );
 
--- Seed Starter Ice-Cold Craft & Draft Beers (Real-Money PHP)
+-- Seed Starter Ice-Cold Club Beer Menu (Whole-Peso PHP)
 insert into public.products (name, specs, price_php, stock, image_url, is_available) values
-  ('Obsidian Draft Craft Beer',      '5.2% ABV • 500ML DRAFT',    385,  24, './Image_Websites_Assets/chilled-ice-bucket.jpg',  true),
-  ('Cebu Amber Cold-Pour Lager',     '4.8% ABV • 330ML BOTTLE',   415,  18, './Image_Websites_Assets/vinyl-gold-disc.jpg',     true),
-  ('Midnight Hazy Citrus IPA',       '6.4% ABV • 500ML PINT',     450,  16, './Image_Websites_Assets/quadro-whisky.jpg',       true),
-  ('Crimson Velvet Red Ale',         '5.6% ABV • 500ML DRAFT',    480,  14, './Image_Websites_Assets/cosmopolitan.jpg',        true),
-  ('Smoked Oak Dark Stout',          '6.8% ABV • 440ML NITRO',    520,   4, './Image_Websites_Assets/crimson-table-toast.jpg', true),
-  ('Chilled 6-Bottle Bar Bucket',    '5.0% ABV • 6×330ML ICE',   1980,   3, './Image_Websites_Assets/vinyl-tray-cocktails.jpg',true);
+  ('Rouge Gold Lager',             '4.8% ABV • 330ML BOTTLE',   385,  24, './Image_Websites_Assets/vinyl-gold-disc.jpg',      true),
+  ('Obsidian Draft Craft Beer',    '5.2% ABV • 500ML DRAFT',    415,  20, './Image_Websites_Assets/chilled-ice-bucket.jpg',   true),
+  ('Midnight Hazy Citrus IPA',     '6.4% ABV • 500ML PINT',     450,  16, './Image_Websites_Assets/quadro-whisky.jpg',        true),
+  ('Crimson Velvet Red Ale',       '5.6% ABV • 500ML DRAFT',    480,  14, './Image_Websites_Assets/cosmopolitan.jpg',         true),
+  ('Obsidian Nitro Stout',         '6.8% ABV • 440ML NITRO',    525,   4, './Image_Websites_Assets/crimson-table-toast.jpg',  true),
+  ('Chilled 6-Bottle Ice Bucket',  '5.0% ABV • 6×330ML ICE',   1980,   3, './Image_Websites_Assets/vinyl-tray-cocktails.jpg', true);

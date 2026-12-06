@@ -483,12 +483,14 @@
 
 .receipt-code {
   font-family: "JetBrains Mono", monospace;
-  font-size: 2.35rem;
+  font-size: 1.45rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: #F4F0E8;
-  text-align: center;
-  padding: 14px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 10px;
   border-radius: 12px;
   background: #141313;
   border: 1px dashed rgba(212, 155, 75, 0.55);
@@ -512,6 +514,113 @@
   border-bottom: 1px solid rgba(244, 240, 232, 0.1);
   font-size: 0.88rem;
   color: #E2DCD2;
+}
+
+/* Quick-Tap Table Picker & Cash-at-Table Badge inside Cart Drawer */
+.table-picker-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.table-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.table-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.table-pick-pill {
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(244, 240, 232, 0.14);
+  background: #141313;
+  color: #CFC8BE;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.table-pick-pill:hover {
+  border-color: #D49B4B;
+  color: #F4F0E8;
+}
+
+.table-pick-pill.is-wide {
+  grid-column: span 4;
+}
+
+.table-pick-pill.is-selected {
+  background: #C81D35;
+  border-color: #C81D35;
+  color: #F4F0E8;
+  box-shadow: 0 0 16px rgba(200, 29, 53, 0.38);
+}
+
+.cash-notice-badge {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(212, 155, 75, 0.12);
+  border: 1px solid rgba(212, 155, 75, 0.42);
+  color: #E7BC78;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+}
+
+.receipt-hero-badges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.receipt-table-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0A0909;
+  background: #D49B4B;
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.receipt-helper-note {
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(244, 240, 232, 0.04);
+  border: 1px solid rgba(244, 240, 232, 0.08);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #CFC8BE;
+}
+
+.inline-table-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(212, 155, 75, 0.18);
+  border: 1px solid rgba(212, 155, 75, 0.45);
+  color: #E7BC78;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .minimal-cart-footer {
@@ -838,6 +947,29 @@
   font-size: 0.88rem;
   color: #E2DCD2;
   border-bottom: 1px solid rgba(244, 240, 232, 0.06);
+}
+
+#rougeAdminRoot .rc-table-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 108px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(212, 155, 75, 0.2);
+  border: 1.5px solid #D49B4B;
+  color: #F4D29A;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+
+#rougeAdminRoot .rc-table-badge.is-bar {
+  background: rgba(200, 29, 53, 0.22);
+  border-color: #C81D35;
+  color: #FFB0BC;
 }
 
 #rougeAdminRoot .rc-status-cycle-btn {

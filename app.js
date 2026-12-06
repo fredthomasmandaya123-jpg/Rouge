@@ -7,7 +7,7 @@
   const SUPABASE_URL = "https://qjjscoogjvgzepdkgxmx.supabase.co";
   const SUPABASE_KEY = "sb_publishable_eAq-nYnrTRtgLk_858CLow_t310cQYH";
   const MEMBER_KEY = "rouge_google_member";
-  const CART_KEY = "rouge_walkin_cart_v3";
+  const CART_KEY = "rouge_inclub_cart_v4";
 
   const supabaseClient =
     window.supabase && typeof window.supabase.createClient === "function"
@@ -17,12 +17,15 @@
 
   let currentUser = null;
   let cart = [];
+  let selectedTable = "";
   let lastReceiptOrder = null;
   let pendingCheckoutAfterAuth = false;
   let act4Timers = [];
 
   const $ = (id) => document.getElementById(id);
   const formatPHP = (n) => window.RougeStore.formatPHP(n);
+  const formatTableBadge = (t) => window.RougeStore.formatTableBadge(t);
+  const formatTableDisplay = (t) => window.RougeStore.formatTableDisplay(t);
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -314,7 +317,7 @@
 
   function statusClass(status) {
     const s = String(status || "Pending").toLowerCase();
-    if (s === "served") return "status-delivered";
+    if (s.includes("served")) return "status-delivered";
     if (s === "preparing") return "status-preparing";
     return "status-pending";
   }
@@ -327,22 +330,27 @@
     if (countEl) countEl.textContent = String(orders.length);
 
     if (!orders.length) {
-      listEl.innerHTML = `<div class="cart-empty-state" style="padding:24px 8px;">No bar orders yet. Add cold beers from the menu to get your counter claim code.</div>`;
+      listEl.innerHTML = `<div class="cart-empty-state" style="padding:24px 8px;">No table orders yet. Pick cold beers from the menu and select your table.</div>`;
       return;
     }
 
     listEl.innerHTML = orders
       .map((o) => {
         const itemsText = (o.items || []).map((it) => `${it.quantity}× ${it.name}`).join(", ");
+        const tableTag = formatTableBadge(o.table_number);
+        const isPaid = String(o.status || "").toLowerCase().includes("served");
         return `
           <div class="my-order-card">
             <div class="my-order-top">
-              <strong class="mono-xs accent-amber">${escapeHtml(o.order_code || o.id)}</strong>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <strong class="mono-xs accent-amber">${escapeHtml(o.order_code || o.id)}</strong>
+                <span class="inline-table-chip">${escapeHtml(tableTag)}</span>
+              </div>
               <span class="status-pill ${statusClass(o.status)}">${escapeHtml(o.status)}</span>
             </div>
             <div style="font-size:0.84rem;color:#E2DCD2;margin-bottom:6px;">${escapeHtml(itemsText)}</div>
             <div class="my-order-top" style="margin:0;">
-              <span class="mono-xs muted">CLAIM AT BAR COUNTER</span>
+              <span class="mono-xs muted">${isPaid ? "CASH PAID AT TABLE" : "CASH DUE ON SERVE"}</span>
               <strong class="mono-xs accent-absinthe">${formatPHP(o.total_php)}</strong>
             </div>
           </div>
@@ -594,16 +602,63 @@
     toggleCart(false);
   };
 
+  function renderTablePicker() {
+    const grid = $("tablePickerGrid");
+    const readout = $("selectedTableReadout");
+    if (!grid) return;
+
+    const options = window.RougeStore.TABLE_OPTIONS || [];
+    grid.innerHTML = options
+      .map((tbl) => {
+        const active = selectedTable === tbl;
+        const isBar = tbl.toLowerCase().includes("bar");
+        const label = isBar ? "BAR COUNTER" : tbl.replace(/^Table\s+/i, "T");
+        return `
+          <button
+            type="button"
+            class="table-pick-pill ${isBar ? "is-wide" : ""} ${active ? "is-selected" : ""}"
+            role="radio"
+            aria-checked="${String(active)}"
+            data-table="${escapeHtml(tbl)}"
+            onclick="selectClubTable('${escapeHtml(tbl)}')"
+          >
+            ${escapeHtml(label)}
+          </button>
+        `;
+      })
+      .join("");
+
+    if (readout) {
+      readout.textContent = selectedTable ? formatTableBadge(selectedTable) : "REQUIRED";
+      readout.style.color = selectedTable ? "#C7FF4E" : "";
+    }
+  }
+
+  window.selectClubTable = function selectClubTable(tableName) {
+    selectedTable = tableName;
+    if ($("cartCheckoutError")) {
+      $("cartCheckoutError").textContent = "";
+      $("cartCheckoutError").classList.add("hidden");
+    }
+    renderTablePicker();
+  };
+
   function renderReceipt() {
     if (!lastReceiptOrder) return;
-    // Always pull live status from store in case Admin updated it
     const live =
       window.RougeStore.getState().orders.find((o) => o.id === lastReceiptOrder.id) || lastReceiptOrder;
     lastReceiptOrder = live;
 
-    if ($("cartDrawerTitle")) $("cartDrawerTitle").textContent = "Bar Claim Receipt";
+    const tableBadge = formatTableBadge(live.table_number);
+    const tableNice = formatTableDisplay(live.table_number);
+
+    if ($("cartDrawerTitle")) $("cartDrawerTitle").textContent = "Table Order Ticket";
     if ($("receiptOrderCode")) $("receiptOrderCode").textContent = live.order_code || live.id;
+    if ($("receiptTableBadge")) $("receiptTableBadge").textContent = tableBadge;
     if ($("receiptTotalValue")) $("receiptTotalValue").textContent = formatPHP(live.total_php);
+    if ($("receiptHelperNote")) {
+      $("receiptHelperNote").textContent = `Our staff is heading to ${tableNice}. Please prepare exact cash if possible.`;
+    }
 
     const pill = $("receiptStatusPill");
     if (pill) {
@@ -654,12 +709,13 @@
     if ($("cartDrawerTitle")) $("cartDrawerTitle").textContent = "Your Cart";
     if (activeView) activeView.classList.remove("hidden");
     if (receiptView) receiptView.classList.add("hidden");
+    renderTablePicker();
 
     const list = $("cartItemsList");
     if (!list) return;
 
     if (!cart.length) {
-      list.innerHTML = `<div class="cart-empty-state">Your cart is empty.<br />Add ice-cold beers from the menu to claim at the bar.</div>`;
+      list.innerHTML = `<div class="cart-empty-state">Your cart is empty.<br />Pick cold beers from the menu and select your table.</div>`;
       return;
     }
 
@@ -683,7 +739,7 @@
       .join("");
   }
 
-  window.placeWalkInOrder = function placeWalkInOrder() {
+  window.placeTableOrder = function placeTableOrder() {
     const errEl = $("cartCheckoutError");
     const setErr = (msg) => {
       if (!errEl) return;
@@ -693,7 +749,12 @@
     setErr("");
 
     if (!cart.length) {
-      setErr("Add at least one beer before placing your order.");
+      setErr("Add at least one beer before sending your order to the bar.");
+      return;
+    }
+
+    if (!selectedTable) {
+      setErr("Please select where you are seated (Table 1–12 or Bar Counter).");
       return;
     }
 
@@ -701,20 +762,21 @@
       pendingCheckoutAfterAuth = true;
       toggleCart(false);
       openAuthModal("orders");
-      showToast("Please sign in with Google to place your bar order.");
+      showToast("Please sign in with Google to send your table order.");
       return;
     }
 
     const order = window.RougeStore.placeOrder({
       user: currentUser,
       customerName: currentUser.name,
+      tableNumber: selectedTable,
       cartItems: cart
     });
 
     cart = [];
     lastReceiptOrder = order;
     saveCart();
-    showToast(`Order ${order.order_code} placed (${formatPHP(order.total_php)}) — Show at bar`);
+    showToast(`Order ${order.order_code} sent for ${formatTableBadge(order.table_number)} (${formatPHP(order.total_php)} Cash)`);
   };
 
   // ==========================================================================
