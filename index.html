@@ -100,7 +100,7 @@
             <span class="vr-status-dot"></span><span>ADMIN</span>
           </button>
 
-          <button id="vrAuthTrigger" class="vr-btn-ghost" type="button" aria-label="Sign In With Google">
+          <button id="rgAuthTrigger" class="vr-btn-ghost" type="button" aria-label="Sign In With Google">
             SIGN IN
           </button>
 
@@ -217,160 +217,6 @@
         <button type="button" class="footer-replay-btn mono-xs" onclick="replayCutscene()">REPLAY INTRO</button>
       </div>
     </footer>
-
-    <!-- SLIDE-OVER CART DRAWER (ONE-CLICK BAR ORDERING + INSTANT RECEIPT) -->
-    <div id="cartOverlay" class="minimal-drawer-overlay" aria-hidden="true">
-      <div class="minimal-drawer-backdrop" onclick="toggleCart(false)"></div>
-      <aside class="minimal-cart-drawer" role="dialog" aria-modal="true" aria-label="Your Beer Cart">
-        <div class="minimal-drawer-head">
-          <div>
-            <span class="mono-xs accent-amber">ROUGE // IN-CLUB TABLE SERVICE</span>
-            <h3 id="cartDrawerTitle" class="serif-brand">Your Cart</h3>
-          </div>
-          <button type="button" class="vr-close-btn" onclick="toggleCart(false)" aria-label="Close Cart">&#10005;</button>
-        </div>
-
-        <!-- Active Cart View (Table Selector + Cash at Table Notice) -->
-        <div id="cartActiveView" class="cart-view-stack">
-          <div id="cartItemsList" class="minimal-cart-items"></div>
-
-          <div class="minimal-cart-footer">
-            <div class="table-picker-block">
-              <div class="table-picker-head">
-                <span class="mono-xs accent-amber">WHERE ARE YOU SEATED? *</span>
-                <span id="selectedTableReadout" class="mono-xs muted">REQUIRED</span>
-              </div>
-              <div id="tablePickerGrid" class="table-picker-grid" role="radiogroup" aria-label="Where are you seated?"></div>
-            </div>
-
-            <div class="cash-notice-badge mono-xs">
-              PAYMENT: CASH AT TABLE &bull; PAY STAFF WHEN SERVED
-            </div>
-
-            <div class="cart-total-row">
-              <span class="mono-xs muted">CASH DUE ON SERVE</span>
-              <strong id="cartTotalValue" class="cart-total-price">₱0</strong>
-            </div>
-
-            <p id="cartCheckoutError" class="cart-error mono-xs hidden" role="alert"></p>
-
-            <button type="button" id="placeOrderBtn" class="btn-primary-crimson full-width" onclick="placeTableOrder()">
-              SEND ORDER TO BAR
-            </button>
-          </div>
-        </div>
-
-        <!-- Instant Order Confirmation Ticket -->
-        <div id="cartReceiptView" class="cart-receipt-wrap hidden">
-          <div class="receipt-card">
-            <span class="mono-xs accent-absinthe">ORDER SENT TO BAR // CASH AT TABLE</span>
-            <div class="receipt-hero-badges">
-              <div id="receiptOrderCode" class="receipt-code">#RG-014</div>
-              <div id="receiptTableBadge" class="receipt-table-badge">TABLE 04</div>
-            </div>
-            <div class="receipt-status-row">
-              <span class="mono-xs muted">STATUS</span>
-              <span id="receiptStatusPill" class="status-pill status-pending">Pending</span>
-            </div>
-            <div id="receiptItemsList" class="receipt-items"></div>
-            <div class="receipt-total-row">
-              <span class="mono-xs muted">CASH DUE ON SERVE</span>
-              <strong id="receiptTotalValue" class="cart-total-price">₱0</strong>
-            </div>
-            <p id="receiptHelperNote" class="receipt-helper-note">
-              Our staff is heading to Table 04. Please prepare exact cash if possible.
-            </p>
-          </div>
-
-          <button type="button" class="btn-primary-crimson full-width" onclick="resetCartAfterReceipt()">
-            ORDER MORE BEERS
-          </button>
-        </div>
-      </aside>
-    </div>
-
-    <!-- GOOGLE-ONLY AUTH & CUSTOMER "MY ORDERS" MODAL -->
-    <div id="vrAuthModal" class="vr-auth-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="vrAuthTitle">
-      <div class="vr-auth-card">
-        <div class="vr-auth-glow" aria-hidden="true"></div>
-        <button id="vrAuthClose" class="vr-close-btn vr-auth-close" type="button" aria-label="Close Sign In">&#10005;</button>
-
-        <!-- Signed-Out View (Google-Only + 21+ Gate) -->
-        <div id="vrAuthSignedOut">
-          <span class="vr-eyebrow">ROUGE // 21+ ACCESS</span>
-          <h2 id="vrAuthTitle" class="vr-auth-title">Enter With Google</h2>
-          <p class="vr-auth-subcopy">
-            Sign in with your Google account to order cold beers to your table and pay cash when served.
-          </p>
-
-          <label class="vr-check-row vr-age-gate-row" id="vrAgeGateLabel">
-            <input type="checkbox" id="vrAgeCheckbox" checked />
-            <span>I confirm I am <strong>21+</strong> legal drinking age</span>
-          </label>
-
-          <div id="vrAuthError" class="vr-auth-banner vr-auth-error" role="alert"></div>
-
-          <button id="vrGoogleBtn" class="vr-google-pill-btn" type="button">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
-              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
-              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
-              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
-            </svg>
-            <span id="vrGoogleBtnLabel">Continue with Google</span>
-          </button>
-
-          <!-- Localhost-only QA switcher -->
-          <div id="vrDevAuthStrip" class="hidden" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(244,240,232,0.1);">
-            <button id="vrDevAdminBtn" type="button" class="vr-btn-admin-full" style="height:36px;font-size:10px;margin-bottom:6px;">
-              LOCAL DEV: SIGN IN AS ADMIN (fredthomasmandaya123@gmail.com)
-            </button>
-            <button id="vrDevGuestBtn" type="button" class="vr-dev-guest-btn" style="margin-top:4px;">
-              Local Dev: Sign in as Guest Customer (guest.visitor@gmail.com)
-            </button>
-          </div>
-
-          <p class="vr-auth-footnote mono-micro">GOOGLE AUTH ONLY &bull; ZERO PASSWORDS STORED</p>
-        </div>
-
-        <!-- Signed-In View (My Orders + Account) -->
-        <div id="vrAuthSignedIn" class="hidden">
-          <span class="vr-eyebrow">ROUGE // GOOGLE ACCOUNT</span>
-          <div class="vr-account-card" style="margin-top:10px;">
-            <img id="vrAccountAvatar" class="vr-account-avatar" alt="Google avatar" />
-            <div class="vr-account-meta">
-              <span class="vr-account-badge mono-micro">
-                <span class="vr-status-dot"></span> <span id="vrAccountRoleLabel">21+ CUSTOMER</span>
-              </span>
-              <strong id="vrAccountName" class="vr-account-name">Member</strong>
-              <span id="vrAccountEmail" class="vr-account-email">member@gmail.com</span>
-            </div>
-          </div>
-
-          <div class="account-modal-tabs">
-            <button type="button" class="acct-tab-btn is-active" data-acct-tab="orders">MY ORDERS (<span id="myOrdersCount">0</span>)</button>
-            <button type="button" class="acct-tab-btn" data-acct-tab="profile">ACCOUNT</button>
-          </div>
-
-          <div id="acctTabOrders" class="acct-tab-panel">
-            <div id="myOrdersList" class="my-orders-list"></div>
-          </div>
-
-          <div id="acctTabProfile" class="acct-tab-panel hidden">
-            <button
-              id="vrAdminPortalLink"
-              type="button"
-              class="vr-btn-admin-full hidden"
-              onclick="openAdminDashboard()"
-              style="margin-bottom:10px;"
-            >
-              <span class="vr-status-dot"></span><span>OPEN ADMIN DASHBOARD</span>
-            </button>
-            <button id="vrSignOutBtn" class="vr-signout-btn" type="button">SIGN OUT</button>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- ========================================================================
@@ -524,6 +370,164 @@
       </form>
     </div>
   </section>
+
+  <!-- ========================================================================
+       SLIDE-OVER CART DRAWER (DIRECT CHILD OF BODY)
+       ======================================================================== -->
+  <div id="cartOverlay" class="minimal-drawer-overlay" aria-hidden="true">
+    <div class="minimal-drawer-backdrop" onclick="toggleCart(false)"></div>
+    <aside class="minimal-cart-drawer" role="dialog" aria-modal="true" aria-label="Your Beer Cart">
+      <div class="minimal-drawer-head">
+        <div>
+          <span class="mono-xs accent-amber">ROUGE // IN-CLUB TABLE SERVICE</span>
+          <h3 id="cartDrawerTitle" class="serif-brand">Your Cart</h3>
+        </div>
+        <button type="button" class="vr-close-btn" onclick="toggleCart(false)" aria-label="Close Cart">&#10005;</button>
+      </div>
+
+      <!-- Active Cart View (Table Selector + Cash at Table Notice) -->
+      <div id="cartActiveView" class="cart-view-stack">
+        <div id="cartItemsList" class="minimal-cart-items"></div>
+
+        <div class="minimal-cart-footer">
+          <div class="table-picker-block">
+            <div class="table-picker-head">
+              <span class="mono-xs accent-amber">WHERE ARE YOU SEATED? *</span>
+              <span id="selectedTableReadout" class="mono-xs muted">REQUIRED</span>
+            </div>
+            <div id="tablePickerGrid" class="table-picker-grid" role="radiogroup" aria-label="Where are you seated?"></div>
+          </div>
+
+          <div class="cash-notice-badge mono-xs">
+            PAYMENT: CASH AT TABLE &bull; PAY STAFF WHEN SERVED
+          </div>
+
+          <div class="cart-total-row">
+            <span class="mono-xs muted">CASH DUE ON SERVE</span>
+            <strong id="cartTotalValue" class="cart-total-price">₱0</strong>
+          </div>
+
+          <p id="cartCheckoutError" class="cart-error mono-xs hidden" role="alert"></p>
+
+          <button type="button" id="placeOrderBtn" class="btn-primary-crimson full-width" onclick="placeTableOrder()">
+            SEND ORDER TO BAR
+          </button>
+        </div>
+      </div>
+
+      <!-- Instant Order Confirmation Ticket -->
+      <div id="cartReceiptView" class="cart-receipt-wrap hidden">
+        <div class="receipt-card">
+          <span class="mono-xs accent-absinthe">ORDER SENT TO BAR // CASH AT TABLE</span>
+          <div class="receipt-hero-badges">
+            <div id="receiptOrderCode" class="receipt-code">#RG-014</div>
+            <div id="receiptTableBadge" class="receipt-table-badge">TABLE 04</div>
+          </div>
+          <div class="receipt-status-row">
+            <span class="mono-xs muted">STATUS</span>
+            <span id="receiptStatusPill" class="status-pill status-pending">Pending</span>
+          </div>
+          <div id="receiptItemsList" class="receipt-items"></div>
+          <div class="receipt-total-row">
+            <span class="mono-xs muted">CASH DUE ON SERVE</span>
+            <strong id="receiptTotalValue" class="cart-total-price">₱0</strong>
+          </div>
+          <p id="receiptHelperNote" class="receipt-helper-note">
+            Our staff is heading to Table 04. Please prepare exact cash if possible.
+          </p>
+        </div>
+
+        <button type="button" class="btn-primary-crimson full-width" onclick="resetCartAfterReceipt()">
+          ORDER MORE BEERS
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       GOOGLE-ONLY AUTH & CUSTOMER "MY ORDERS" MODAL (DIRECT CHILD OF BODY)
+       ======================================================================== -->
+  <div id="rgAuthBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="vrAuthTitle">
+    <div class="rg-auth-card">
+      <div class="vr-auth-glow" aria-hidden="true"></div>
+      <button id="rgAuthClose" class="vr-close-btn rg-auth-close" type="button" aria-label="Close Sign In">&#10005;</button>
+
+      <!-- Signed-Out View (Google-Only + 21+ Gate) -->
+      <div id="rgSignedOutView">
+        <span class="vr-eyebrow">ROUGE // 21+ ACCESS</span>
+        <h2 id="vrAuthTitle" class="vr-auth-title">Enter With Google</h2>
+        <p class="vr-auth-subcopy">
+          Sign in with your Google account to order cold beers to your table and pay cash when served.
+        </p>
+
+        <label class="vr-check-row vr-age-gate-row" id="vrAgeGateLabel">
+          <input type="checkbox" id="vrAgeCheckbox" checked />
+          <span>I confirm I am <strong>21+</strong> legal drinking age</span>
+        </label>
+
+        <div id="vrAuthError" class="vr-auth-banner vr-auth-error" role="alert"></div>
+
+        <button id="vrGoogleBtn" class="vr-google-pill-btn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
+          </svg>
+          <span id="vrGoogleBtnLabel">Continue with Google</span>
+        </button>
+
+        <!-- Localhost-only QA switcher -->
+        <div id="vrDevAuthStrip" class="hidden" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(244,240,232,0.1);">
+          <button id="vrDevAdminBtn" type="button" class="vr-btn-admin-full" style="height:36px;font-size:10px;margin-bottom:6px;">
+            LOCAL DEV: SIGN IN AS ADMIN (fredthomasmandaya123@gmail.com)
+          </button>
+          <button id="vrDevGuestBtn" type="button" class="vr-dev-guest-btn" style="margin-top:4px;">
+            Local Dev: Sign in as Guest Customer (guest.visitor@gmail.com)
+          </button>
+        </div>
+
+        <p class="vr-auth-footnote mono-micro">GOOGLE AUTH ONLY &bull; ZERO PASSWORDS STORED</p>
+      </div>
+
+      <!-- Signed-In View (My Orders + Account) -->
+      <div id="rgSignedInView" class="hidden">
+        <span class="vr-eyebrow">ROUGE // GOOGLE ACCOUNT</span>
+        <div class="vr-account-card" style="margin-top:10px;">
+          <img id="vrAccountAvatar" class="vr-account-avatar" alt="Google avatar" />
+          <div class="vr-account-meta">
+            <span class="vr-account-badge mono-micro">
+              <span class="vr-status-dot"></span> <span id="vrAccountRoleLabel">21+ CUSTOMER</span>
+            </span>
+            <strong id="vrAccountName" class="vr-account-name">Member</strong>
+            <span id="vrAccountEmail" class="vr-account-email">member@gmail.com</span>
+          </div>
+        </div>
+
+        <div class="account-modal-tabs">
+          <button type="button" class="acct-tab-btn is-active" data-acct-tab="orders">MY ORDERS (<span id="myOrdersCount">0</span>)</button>
+          <button type="button" class="acct-tab-btn" data-acct-tab="profile">ACCOUNT</button>
+        </div>
+
+        <div id="acctTabOrders" class="acct-tab-panel">
+          <div id="myOrdersList" class="my-orders-list"></div>
+        </div>
+
+        <div id="acctTabProfile" class="acct-tab-panel hidden">
+          <button
+            id="vrAdminPortalLink"
+            type="button"
+            class="vr-btn-admin-full hidden"
+            onclick="openAdminDashboard()"
+            style="margin-bottom:10px;"
+          >
+            <span class="vr-status-dot"></span><span>OPEN ADMIN DASHBOARD</span>
+          </button>
+          <button id="vrSignOutBtn" class="vr-signout-btn" type="button">SIGN OUT</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notifications -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>

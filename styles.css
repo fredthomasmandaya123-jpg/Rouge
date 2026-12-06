@@ -223,7 +223,7 @@ button {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 50;
+  z-index: 1000;
   padding: 1.05rem 4%;
   transition: background 0.35s var(--ease-expo), border-color 0.35s ease, padding 0.35s var(--ease-expo);
   border-bottom: 1px solid transparent;
@@ -3560,9 +3560,10 @@ body.cutscene-locked {
 }
 
 .peephole-overlay.is-dismissed {
+  display: none !important;
   opacity: 0;
   visibility: hidden;
-  pointer-events: none;
+  pointer-events: none !important;
 }
 
 /* Corner Controls (Sound Toggle + Whisper-Quiet Skip Intro) */
@@ -4154,4 +4155,81 @@ body.cutscene-locked {
   background: #C81D35;
   border-color: #C81D35;
   transform: translateY(-1px);
+}
+
+/* ============================================================================
+   SURGICAL FIX: DECORATIVE POINTER-EVENTS, NAVBAR STACKING & CENTERED 400PX MODAL
+   ============================================================================ */
+.film-grain,
+.fresco-crackle,
+.rim-light,
+.hero-glow,
+.ignition-beam,
+.ignition-flare,
+.smoke-canvas,
+.liquid-caustic-canvas,
+#rougeHandLeft,
+#rougeHandRight,
+.hand-physics-layer {
+  pointer-events: none !important;
+}
+
+#rgAuthTrigger,
+#vrHeaderAdminBtn,
+#openTabBtn {
+  position: relative;
+  z-index: 1001;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#rgAuthBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(6, 5, 5, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+#rgAuthBackdrop.is-open {
+  display: flex;
+}
+
+#rgAuthBackdrop .rg-auth-card {
+  position: relative;
+  z-index: 10000;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 20px;
+  padding: 28px;
+  background: #141313;
+  border: 1px solid rgba(244, 240, 232, 0.14);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+  box-sizing: border-box;
+}
+
+#rgAuthBackdrop .rg-auth-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+}
+
+#rgSignedOutView:not(.hidden),
+#rgSignedInView:not(.hidden) {
+  display: block;
+}
+
+#rgSignedOutView.hidden,
+#rgSignedInView.hidden {
+  display: none !important;
 }

@@ -52,7 +52,7 @@
 
     const storefront = $("rougeStorefrontRoot");
     const adminRoot = $("rougeAdminRoot");
-    const authModal = $("vrAuthModal");
+    const authModal = $("rgAuthBackdrop");
     if (!adminRoot || !storefront) return false;
 
     if (authModal) {

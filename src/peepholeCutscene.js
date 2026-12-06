@@ -473,6 +473,8 @@ class RougeLiquidCanvas {
     if (overlay) {
       overlay.style.transitionDuration = `${fastMs}ms`;
       overlay.classList.add("is-dismissed");
+      overlay.style.display = "none";
+      overlay.style.pointerEvents = "none";
       overlay.setAttribute("aria-hidden", "true");
     }
     if (liquidBg) {
@@ -543,6 +545,8 @@ class RougeLiquidCanvas {
 
     // Reset peephole visual layers
     overlay.style.transitionDuration = "";
+    overlay.style.display = "";
+    overlay.style.pointerEvents = "";
     overlay.classList.remove("is-dismissed", "act-1", "act-2", "act-3", "act-3-snap", "act-4-open");
     overlay.setAttribute("aria-hidden", "false");
     if (gate) gate.classList.add("is-hidden");
@@ -621,6 +625,8 @@ class RougeLiquidCanvas {
       setTimeout(() => {
         isPlaying = false;
         overlay.classList.add("is-dismissed");
+        overlay.style.display = "none";
+        overlay.style.pointerEvents = "none";
         overlay.setAttribute("aria-hidden", "true");
         markSessionSeen();
       }, 4500)
@@ -660,6 +666,8 @@ class RougeLiquidCanvas {
     }
 
     overlay.style.transitionDuration = "";
+    overlay.style.display = "";
+    overlay.style.pointerEvents = "";
     overlay.classList.remove("is-dismissed", "act-1", "act-2", "act-3", "act-3-snap", "act-4-open");
     overlay.setAttribute("aria-hidden", "false");
     gate.classList.remove("is-hidden");

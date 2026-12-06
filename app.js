@@ -249,11 +249,11 @@
   }
 
   function renderAuthUI() {
-    const authBtn = $("vrAuthTrigger");
+    const authBtn = $("rgAuthTrigger");
     const adminBtn = $("vrHeaderAdminBtn");
     const adminModalLink = $("vrAdminPortalLink");
-    const signedOutView = $("vrAuthSignedOut");
-    const signedInView = $("vrAuthSignedIn");
+    const signedOutView = $("rgSignedOutView");
+    const signedInView = $("rgSignedInView");
     const isAdmin = window.RougeStore.isAdminUser(currentUser);
 
     if (adminBtn) adminBtn.classList.toggle("hidden", !isAdmin);
@@ -284,12 +284,13 @@
   }
 
   function openAuthModal(defaultTab = "orders") {
-    const modal = $("vrAuthModal");
+    const modal = $("rgAuthBackdrop");
     if (!modal) return;
     if ($("vrAuthError")) {
       $("vrAuthError").textContent = "";
       $("vrAuthError").classList.remove("is-visible");
     }
+    renderAuthUI();
     if (currentUser) {
       switchAccountTab(defaultTab);
       renderMyOrders();
@@ -300,7 +301,7 @@
   }
 
   function closeAuthModal() {
-    const modal = $("vrAuthModal");
+    const modal = $("rgAuthBackdrop");
     if (!modal) return;
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
@@ -447,16 +448,32 @@
       $("vrDevAuthStrip").classList.remove("hidden");
     }
 
-    if ($("vrAuthTrigger")) $("vrAuthTrigger").addEventListener("click", () => openAuthModal("orders"));
-    if ($("vrAuthClose")) $("vrAuthClose").addEventListener("click", closeAuthModal);
+    const trigger = $("rgAuthTrigger");
+    const closeBtn = $("rgAuthClose");
+    const backdrop = $("rgAuthBackdrop");
+
+    if (trigger) {
+      trigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openAuthModal("orders");
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeAuthModal();
+      });
+    }
     if ($("vrGoogleBtn")) $("vrGoogleBtn").addEventListener("click", handleGoogleSignIn);
     if ($("vrSignOutBtn")) $("vrSignOutBtn").addEventListener("click", () => window.rougeSignOutAll());
     if ($("vrDevAdminBtn")) $("vrDevAdminBtn").addEventListener("click", () => signInDemoAccount("admin"));
     if ($("vrDevGuestBtn")) $("vrDevGuestBtn").addEventListener("click", () => signInDemoAccount("guest"));
 
-    if ($("vrAuthModal")) {
-      $("vrAuthModal").addEventListener("click", (e) => {
-        if (e.target === $("vrAuthModal")) closeAuthModal();
+    if (backdrop) {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeAuthModal();
       });
     }
 
