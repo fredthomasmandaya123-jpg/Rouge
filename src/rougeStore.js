@@ -279,11 +279,9 @@
         const payload = {
           name: clean.name,
           category: clean.category,
-          price: clean.price_php,
           price_php: clean.price_php,
           stock: clean.stock,
           image_url: clean.image_url,
-          is_active: clean.is_available,
           is_available: clean.is_available
         };
         if (isUuid(clean.id)) {
@@ -306,7 +304,7 @@
       const sb = window.supabaseClient;
       if (sb && isUuid(p.id)) {
         sb.from("products")
-          .update({ stock: p.stock, is_available: p.is_available, is_active: p.is_available })
+          .update({ stock: p.stock, is_available: p.is_available })
           .eq("id", p.id)
           .then(() => {})
           .catch(() => {});
@@ -372,9 +370,7 @@
             delivery_address: order.delivery_address,
             contact_note: order.contact_note,
             total_php: order.total_php,
-            total_amount: order.total_php,
-            status: order.status,
-            items: order.items
+            status: order.status
           })
           .select("id")
           .single()
