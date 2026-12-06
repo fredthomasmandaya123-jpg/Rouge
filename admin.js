@@ -8,6 +8,17 @@
   const formatPHP = (n) => window.RougeStore.formatPHP(n);
   const formatTableBadge = (t) => window.RougeStore.formatTableBadge(t);
 
+  // 2-Tap Safe Delete Confirmation state (orderId -> timeoutId)
+  const pendingDeleteTimers = new Map();
+  const deletingOrderIds = new Set();
+
+  const TRASH_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
+
+  function clearAllPendingDeletes() {
+    pendingDeleteTimers.forEach((tid) => clearTimeout(tid));
+    pendingDeleteTimers.clear();
+  }
+
   function escapeHtml(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -85,6 +96,7 @@
     const adminRoot = $("rougeAdminRoot");
     if (!adminRoot || !storefront) return;
 
+    clearAllPendingDeletes();
     closeDrinkModal();
     adminRoot.classList.remove("is-active");
     adminRoot.hidden = true;
@@ -238,6 +250,9 @@
         const tableTag = formatTableBadge(o.table_number);
         const isBar = tableTag.includes("BAR");
 
+        const isConfirming = pendingDeleteTimers.has(o.id);
+        const isDeleting = deletingOrderIds.has(o.id);
+
         return `
           <tr>
             <td>
@@ -253,15 +268,29 @@
               <div class="mono-xs muted" style="margin-top:3px;">${isPaid ? "CASH COLLECTED" : "CASH AT TABLE"}</div>
             </td>
             <td>
-              <button
-                type="button"
-                class="rc-status-cycle-btn status-pill ${statusClass(o.status)}"
-                onclick="cycleBarOrderStatus('${escapeHtml(o.id)}')"
-                title="Click to cycle Pending → Preparing → Served & Paid"
-              >
-                <span>${escapeHtml(o.status)}</span>
-                <span aria-hidden="true">${nextArrow}</span>
-              </button>
+              <div class="rc-order-actions">
+                <button
+                  type="button"
+                  class="rc-status-cycle-btn status-pill ${statusClass(o.status)}"
+                  onclick="cycleBarOrderStatus('${escapeHtml(o.id)}')"
+                  title="Click to cycle Pending → Preparing → Served & Paid"
+                >
+                  <span>${escapeHtml(o.status)}</span>
+                  <span aria-hidden="true">${nextArrow}</span>
+                </button>
+                <button
+                  type="button"
+                  class="rc-order-delete-btn ${isConfirming ? "is-confirming" : ""}"
+                  data-delete-order="${escapeHtml(o.id)}"
+                  ${isDeleting ? "disabled" : ""}
+                  onclick="handleAdminDeleteOrder('${escapeHtml(o.id)}')"
+                  aria-label="Delete order ${escapeHtml(o.order_code || o.id)}"
+                  title="${isConfirming ? "Click again to permanently remove order" : "Remove order"}"
+                >
+                  ${TRASH_ICON_SVG}
+                  <span>${isDeleting ? "..." : isConfirming ? "CONFIRM?" : "DELETE"}</span>
+                </button>
+              </div>
             </td>
           </tr>
         `;
@@ -337,6 +366,43 @@
     } catch (err) {
       if (typeof window.showRougeToast === "function") {
         window.showRougeToast(`Update failed: ${err?.message || "Check admin permissions"}`);
+      }
+    }
+  };
+
+  window.handleAdminDeleteOrder = async function handleAdminDeleteOrder(orderId) {
+    if (!isAdminAuthorized()) return;
+    if (deletingOrderIds.has(orderId)) return;
+
+    // 1st tap: arm CONFIRM? for 3.5 seconds (auto-reverts if ignored)
+    if (!pendingDeleteTimers.has(orderId)) {
+      const tid = setTimeout(() => {
+        pendingDeleteTimers.delete(orderId);
+        renderOrders();
+      }, 3500);
+      pendingDeleteTimers.set(orderId, tid);
+      renderOrders();
+      return;
+    }
+
+    // 2nd tap: execute deletion + smart stock restore
+    clearTimeout(pendingDeleteTimers.get(orderId));
+    pendingDeleteTimers.delete(orderId);
+    deletingOrderIds.add(orderId);
+    renderOrders();
+
+    try {
+      const res = await window.RougeStore.deleteOrder(orderId, getUser());
+      deletingOrderIds.delete(orderId);
+      if (res?.order && typeof window.showRougeToast === "function") {
+        window.showRougeToast(`ORDER ${res.order.order_code || res.order.id} REMOVED`);
+      }
+      renderAllAdminTabs();
+    } catch (err) {
+      deletingOrderIds.delete(orderId);
+      renderOrders();
+      if (typeof window.showRougeToast === "function") {
+        window.showRougeToast(`Delete failed: ${err?.message || "Database permission error"}`);
       }
     }
   };

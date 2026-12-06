@@ -240,6 +240,15 @@ create policy "Admin updates order status"
     or lower(coalesce((select auth.jwt()) ->> 'email', '')) = 'fredthomasmandaya123@gmail.com'
   );
 
+create policy "Admin deletes orders"
+  on public.orders
+  for delete
+  to authenticated
+  using (
+    ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
+    or lower(coalesce((select auth.jwt()) ->> 'email', '')) = 'fredthomasmandaya123@gmail.com'
+  );
+
 -- 4. ORDER_ITEMS (Links Each Table Order <-> Exact Beers Ordered)
 create table public.order_items (
   id uuid primary key default gen_random_uuid(),
@@ -321,6 +330,15 @@ create policy "Customers insert items into own orders"
       where o.id = order_id
         and o.user_id = (select auth.uid())
     )
+  );
+
+create policy "Admin deletes order items"
+  on public.order_items
+  for delete
+  to authenticated
+  using (
+    ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
+    or lower(coalesce((select auth.jwt()) ->> 'email', '')) = 'fredthomasmandaya123@gmail.com'
   );
 
 -- Enable Realtime on operational tables

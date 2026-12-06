@@ -1262,3 +1262,70 @@
 .my-order-card.is-history {
   opacity: 0.78;
 }
+
+
+/* ============================================================================
+   ADMIN ORDERS 2-TAP DELETE ACTION (COMPACT CRIMSON OUTLINE -> SOLID CONFIRM?)
+   ============================================================================ */
+#rougeAdminRoot .rc-order-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+#rougeAdminRoot .rc-order-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 29, 53, 0.72);
+  background: transparent;
+  color: #FF8A99;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+#rougeAdminRoot .rc-order-delete-btn svg {
+  flex-shrink: 0;
+}
+
+#rougeAdminRoot .rc-order-delete-btn:hover:not(:disabled) {
+  border-color: #C81D35;
+  background: rgba(200, 29, 53, 0.16);
+  color: #F4F0E8;
+}
+
+#rougeAdminRoot .rc-order-delete-btn.is-confirming {
+  background: #C81D35;
+  border-color: #C81D35;
+  color: #F4F0E8;
+  box-shadow: 0 0 18px rgba(200, 29, 53, 0.48);
+}
+
+#rougeAdminRoot .rc-order-delete-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+@media (max-width: 600px) {
+  #rougeAdminRoot .rc-order-actions {
+    gap: 6px;
+  }
+  #rougeAdminRoot .rc-order-delete-btn {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 9.5px;
+    gap: 4px;
+  }
+}

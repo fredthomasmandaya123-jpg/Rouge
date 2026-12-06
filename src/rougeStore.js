@@ -749,6 +749,72 @@
       return order;
     },
 
+    async deleteOrder(orderId, actingUser) {
+      const actor =
+        actingUser ||
+        activeAuthUser ||
+        (typeof window.getRougeCurrentUser === "function" ? window.getRougeCurrentUser() : null);
+
+      if (!isAdminUser(actor)) {
+        throw new Error("403 // Admin access required to remove orders.");
+      }
+
+      const order = data.orders.find((o) => o.id === orderId || o.order_code === orderId);
+      if (!order) return null;
+
+      // Smart Stock Rule: restore beer stock ONLY if order was NOT yet served & paid
+      const shouldRestoreStock = isOrderActive(order);
+      const restoredItems = [];
+
+      const sb = window.supabaseClient;
+      if (sb && isUuid(order.id) && isUuid(actor.id)) {
+        const { error: delErr } = await sb.from("orders").delete().eq("id", order.id);
+        if (delErr) {
+          throw new Error(delErr.message || "Could not remove order from database.");
+        }
+
+        if (shouldRestoreStock && Array.isArray(order.items)) {
+          for (const it of order.items) {
+            const qty = Math.max(0, Math.round(Number(it.quantity) || 0));
+            if (qty <= 0) continue;
+            const prod = data.products.find(
+              (p) => p.id === it.product_id || p.name.toLowerCase() === String(it.name || "").toLowerCase()
+            );
+            if (prod && isUuid(prod.id)) {
+              const nextStock = Math.max(0, (Number(prod.stock) || 0) + qty);
+              const { error: stockErr } = await sb
+                .from("products")
+                .update({ stock: nextStock, is_available: nextStock > 0 })
+                .eq("id", prod.id);
+              if (stockErr) {
+                console.warn("[ROUGE restore stock]", stockErr.message);
+              }
+            }
+          }
+        }
+      }
+
+      if (shouldRestoreStock && Array.isArray(order.items)) {
+        order.items.forEach((it) => {
+          const qty = Math.max(0, Math.round(Number(it.quantity) || 0));
+          if (qty <= 0) return;
+          const prod = data.products.find(
+            (p) => p.id === it.product_id || p.name.toLowerCase() === String(it.name || "").toLowerCase()
+          );
+          if (prod) {
+            prod.stock = Math.max(0, (Number(prod.stock) || 0) + qty);
+            if (prod.stock > 0) prod.is_available = true;
+            restoredItems.push({ name: prod.name, qty, stock: prod.stock });
+          }
+        });
+      }
+
+      data.orders = data.orders.filter((o) => o.id !== order.id);
+      saveStore(data, true);
+
+      return { order, restoredStock: shouldRestoreStock, restoredItems };
+    },
+
     // Strict per-user isolation: ONLY orders belonging to currentUser.id
     getOrdersForUser(user) {
       if (!user || !user.id) return [];
