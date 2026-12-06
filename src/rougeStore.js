@@ -392,9 +392,21 @@
   // QUERY 2: ADMIN DASHBOARD (#rougeAdminRoot) — ALL users' orders, NO .eq('user_id', ...) filter!
   async function fetchAllOrdersForAdmin() {
     const sb = window.supabaseClient;
-    const actor =
+    let actor =
       activeAuthUser ||
       (typeof window.getRougeCurrentUser === "function" ? window.getRougeCurrentUser() : null);
+
+    // Check live Supabase session directly in case Admin opened before activeAuthUser settled
+    if (sb && (!actor || !isUuid(actor.id))) {
+      try {
+        const { data: sessData } = await sb.auth.getSession();
+        const su = sessData?.session?.user;
+        if (su && (su.app_metadata?.role === "admin" || isAdminEmail(su.email))) {
+          actor = { id: su.id, email: su.email, role: "admin" };
+          activeAuthUser = actor;
+        }
+      } catch {}
+    }
 
     if (!isAdminUser(actor)) {
       return [];
@@ -541,6 +553,8 @@
     isAdminEmail,
     isAdminUser,
     isOrderActive,
+    isUuid,
+    isLiveSupabaseUser: (u) => Boolean(u && isUuid(u.id) && window.supabaseClient),
     isProductsLoaded: () => productsLoaded,
     getState: () => data,
     subscribe: (fn) => {

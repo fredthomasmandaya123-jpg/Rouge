@@ -268,7 +268,22 @@
       .join("");
   }
 
+  function renderSyncModeBanner() {
+    const banner = $("adminOfflineDevBanner");
+    const livePill = $("adminLiveModePill");
+    const isLive =
+      typeof window.RougeStore.isLiveSupabaseUser === "function" &&
+      window.RougeStore.isLiveSupabaseUser(getUser());
+
+    if (banner) banner.classList.toggle("hidden", isLive);
+    if (livePill) {
+      livePill.textContent = isLive ? "● LIVE SUPABASE" : "OFFLINE DEV MODE";
+      livePill.className = `mono-xs rc-sync-pill ${isLive ? "is-live" : "is-offline"}`;
+    }
+  }
+
   function renderOrders() {
+    renderSyncModeBanner();
     const tbody = $("adminOrdersBody");
     if (!tbody) return;
     const { orders } = window.RougeStore.getState();
@@ -289,7 +304,14 @@
                 )
                 .join("")
             : `<span class="mono-xs muted">Bar ticket (${formatPHP(o.total_php)})</span>`;
+        const statusLower = String(o.status || "Pending").toLowerCase();
         const isPaid = !window.RougeStore.isOrderActive(o);
+        const isPending = statusLower === "pending";
+        const actionLabel = isPaid
+          ? "Served & Paid"
+          : isPending
+            ? "Accept Order"
+            : "Mark Served & Paid";
         const nextArrow = isPaid ? "✓" : "→";
         const tableTag = formatTableBadge(o.table_number);
         const isBar = tableTag.includes("BAR");
@@ -305,6 +327,7 @@
             <td>
               <strong class="mono-xs accent-amber">${escapeHtml(o.order_code || o.id)}</strong>
               <div style="font-weight:600;margin-top:2px;">${escapeHtml(o.customer_name)}</div>
+              <div class="mono-xs muted" style="margin-top:2px;">${escapeHtml(o.status)}</div>
             </td>
             <td>${beersHtml}</td>
             <td>
@@ -319,7 +342,7 @@
                   onclick="cycleBarOrderStatus('${escapeHtml(o.id)}')"
                   title="Click to cycle Pending → Preparing → Served & Paid"
                 >
-                  <span>${escapeHtml(o.status)}</span>
+                  <span>${escapeHtml(actionLabel)}</span>
                   <span aria-hidden="true">${nextArrow}</span>
                 </button>
                 <button

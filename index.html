@@ -14,8 +14,8 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261206-r6" />
-  <link rel="stylesheet" href="admin.css?v=20261206-r6" />
+  <link rel="stylesheet" href="styles.css?v=20261206-r7" />
+  <link rel="stylesheet" href="admin.css?v=20261206-r7" />
 </head>
 <body>
   <!-- ========================================================================
@@ -290,7 +290,7 @@
             <h1 class="rc-title serif-brand">Orders</h1>
           </div>
           <div class="rc-orders-head-actions">
-            <span class="mono-xs muted">1-CLICK STATUS: PENDING &rarr; PREPARING &rarr; SERVED &amp; PAID</span>
+            <span id="adminLiveModePill" class="mono-xs rc-sync-pill is-live">&#9679; LIVE SUPABASE</span>
             <button
               type="button"
               id="adminRefreshOrdersBtn"
@@ -301,6 +301,16 @@
               &#8635; REFRESH
             </button>
           </div>
+        </div>
+
+        <div id="adminOfflineDevBanner" class="rc-offline-banner hidden" role="status">
+          <div>
+            <strong class="mono-xs accent-amber">OFFLINE LOCAL DEV MODE</strong>
+            <p style="margin:4px 0 0;font-size:0.84rem;color:#E2DCD2;">
+              You are signed in with a mock local account (no Supabase JWT), so orders placed from other phones/Gmail accounts won&rsquo;t load here. Sign out and sign in with real Google (<code>fredthomasmandaya123@gmail.com</code>) on <a href="https://rouge.rougefredthomasmandaya123.workers.dev/" target="_blank" rel="noopener" style="color:#C7FF4E;text-decoration:underline;">the live site</a> to see &amp; accept real customer orders.
+            </p>
+          </div>
+          <button type="button" class="rc-btn-crimson" onclick="signOutAdmin()">SIGN OUT &amp; USE GOOGLE</button>
         </div>
 
         <div class="rc-card">
@@ -565,10 +575,10 @@
 
   <!-- Supabase JS SDK + Modular ROUGE Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="src/assetsMap.js?v=20261206-r6"></script>
-  <script src="src/rougeStore.js?v=20261206-r6"></script>
-  <script src="app.js?v=20261206-r6"></script>
-  <script src="admin.js?v=20261206-r6"></script>
-  <script src="src/peepholeCutscene.js?v=20261206-r6"></script>
+  <script src="src/assetsMap.js?v=20261206-r7"></script>
+  <script src="src/rougeStore.js?v=20261206-r7"></script>
+  <script src="app.js?v=20261206-r7"></script>
+  <script src="admin.js?v=20261206-r7"></script>
+  <script src="src/peepholeCutscene.js?v=20261206-r7"></script>
 </body>
 </html>

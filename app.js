@@ -411,6 +411,12 @@
       const { data, error } = await supabaseClient.auth.getSession();
       if (error) {
         console.warn("[ROUGE getSession]", error.message);
+        // Clear stale/revoked local refresh token cleanly so it never loops 400s
+        if (/refresh_token|invalid|expired/i.test(error.message || "")) {
+          try {
+            await supabaseClient.auth.signOut({ scope: "local" });
+          } catch {}
+        }
       }
 
       if (data?.session?.user) {
@@ -631,47 +637,41 @@
       errEl.classList.remove("is-visible");
     }
 
-    // Production: ALWAYS call real Supabase Google OAuth (never silently fake-login)
-    if (!IS_LOCAL_HOST) {
-      if (!supabaseClient) {
-        if (errEl) {
-          errEl.textContent = "Authentication service failed to load. Please refresh and try again.";
-          errEl.classList.add("is-visible");
-        }
-        return;
+    // ALWAYS call real Supabase Google OAuth (both production AND localhost) so real cross-user orders sync!
+    if (!supabaseClient) {
+      if (errEl) {
+        errEl.textContent = "Authentication service failed to load. Please refresh and try again.";
+        errEl.classList.add("is-visible");
       }
+      return;
+    }
 
-      if (googleBtn) googleBtn.disabled = true;
-      if (googleBtnLabel) googleBtnLabel.textContent = "Redirecting to Google...";
+    if (googleBtn) googleBtn.disabled = true;
+    if (googleBtnLabel) googleBtnLabel.textContent = "Redirecting to Google...";
 
-      try {
-        const { error } = await supabaseClient.auth.signInWithOAuth({
-          provider: "google",
-          options: {
-            redirectTo: window.location.origin + "/"
-          }
-        });
-        if (error) {
-          if (errEl) {
-            errEl.textContent = `Google Sign-In error: ${error.message}`;
-            errEl.classList.add("is-visible");
-          }
-          if (googleBtn) googleBtn.disabled = false;
-          if (googleBtnLabel) googleBtnLabel.textContent = "Continue with Google";
+    try {
+      const { error } = await supabaseClient.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: window.location.origin + "/"
         }
-      } catch (err) {
+      });
+      if (error) {
         if (errEl) {
-          errEl.textContent = `Google Sign-In failed: ${err?.message || "Unexpected error"}`;
+          errEl.textContent = `Google Sign-In error: ${error.message}`;
           errEl.classList.add("is-visible");
         }
         if (googleBtn) googleBtn.disabled = false;
         if (googleBtnLabel) googleBtnLabel.textContent = "Continue with Google";
       }
-      return;
+    } catch (err) {
+      if (errEl) {
+        errEl.textContent = `Google Sign-In failed: ${err?.message || "Unexpected error"}`;
+        errEl.classList.add("is-visible");
+      }
+      if (googleBtn) googleBtn.disabled = false;
+      if (googleBtnLabel) googleBtnLabel.textContent = "Continue with Google";
     }
-
-    // Localhost dev convenience
-    signInDemoAccount("guest");
   }
 
   function signInDemoAccount(mode) {

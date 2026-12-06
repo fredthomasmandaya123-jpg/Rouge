@@ -1356,3 +1356,35 @@
   letter-spacing: 0.08em;
   box-shadow: 0 14px 40px rgba(200, 29, 53, 0.45), 0 0 0 1px rgba(212, 155, 75, 0.35);
 }
+
+
+/* Live Supabase vs Offline Local Dev Mode Indicator */
+#rougeAdminRoot .rc-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(199, 255, 78, 0.35);
+  background: rgba(199, 255, 78, 0.1);
+  color: #C7FF4E;
+}
+
+#rougeAdminRoot .rc-sync-pill.is-offline {
+  border-color: rgba(212, 155, 75, 0.55);
+  background: rgba(212, 155, 75, 0.12);
+  color: #D49B4B;
+}
+
+#rougeAdminRoot .rc-offline-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 155, 75, 0.55);
+  background: rgba(212, 155, 75, 0.09);
+}
