@@ -3,1874 +3,540 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROUGE — Underground Cocktail Sanctuary &amp; Cold-Pour Vault | Cebu</title>
+  <title>ROUGE — Cold Craft Beer, Signature Cocktails &amp; Rare Spirits | Cebu</title>
   <meta
     name="description"
-    content="ROUGE is Cebu’s after-hours cocktail sanctuary and cold-pour vault. Reserve a midnight table or order house-crafted cocktails and chilled beers delivered straight to your door."
+    content="ROUGE — Cold craft beer, signature cocktails, and rare spirits delivered straight to your door in Cebu."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
-  <div id="rougeStorefrontRoot">
-  <!-- 3% Animated 35mm Film-Grain Noise Overlay -->
-  <div class="film-grain" aria-hidden="true"></div>
-
   <!-- ========================================================================
-       ADD-ON MODULE: "THE PEEPHOLE TO THE CREATION OF ROUGE" (z-index: 9999)
-       Option A Interactive VIP Door -> 4.5s 4-Act Cutscene -> Zero-Cut Hero Handoff
+       STOREFRONT ROOT (PUBLIC ALCOHOL & BEER ORDERING STORE)
        ======================================================================== -->
-  <div id="peepholeOverlay" class="peephole-overlay" aria-label="ROUGE Speakeasy Entrance">
-    <!-- Top Corner Persistent Sound Toggle -->
-    <button
-      type="button"
-      id="peepholeSoundBtn"
-      class="peephole-corner-pill peephole-sound-pill mono-micro"
-      aria-pressed="false"
-    >
-      SOUND: OFF
-    </button>
+  <div id="rougeStorefrontRoot">
+    <!-- Subtle 3% 35mm Film Grain -->
+    <div class="film-grain" aria-hidden="true"></div>
 
-    <!-- Bottom-Right Whisper-Quiet Skip Intro Pill -->
-    <button
-      type="button"
-      id="peepholeSkipBtn"
-      class="peephole-corner-pill peephole-skip-pill mono-micro"
-    >
-      SKIP INTRO [ESC]
-    </button>
+    <!-- ======================================================================
+         OPENING CUTSCENE: "THE PEEPHOLE TO THE CREATION OF ROUGE"
+         ====================================================================== -->
+    <div id="peepholeOverlay" class="peephole-overlay" aria-label="ROUGE Entrance">
+      <button type="button" id="peepholeSoundBtn" class="peephole-corner-pill peephole-sound-pill mono-micro" aria-pressed="false">
+        SOUND: OFF
+      </button>
+      <button type="button" id="peepholeSkipBtn" class="peephole-corner-pill peephole-skip-pill mono-micro">
+        SKIP INTRO [ESC]
+      </button>
 
-    <!-- Expanding Obsidian Fresco Shutter Frame (Reveals Liquid Canvas & Flash-Cuts) -->
-    <div id="peepholeAperture" class="peephole-aperture">
-      <!-- Act III: Bounded 4-Frame Rapid Strobe Montage (120ms/frame + 3% grain + inner vignette) -->
-      <div id="peepholeFlashWrap" class="peephole-flash-wrap film-photo-frame">
-        <div class="peephole-flash-slide peephole-slide-paper" style="background-color:#2A080D;">
-          <img
-            src="./Image_Websites_Assets/pink-champagne.jpg"
-            alt="Warm glamour pink champagne pour"
-            loading="eager"
-            decoding="async"
-            onerror="this.style.display='none'"
-          />
+      <div id="peepholeAperture" class="peephole-aperture">
+        <div id="peepholeFlashWrap" class="peephole-flash-wrap film-photo-frame">
+          <div class="peephole-flash-slide peephole-slide-paper" style="background-color:#2A080D;">
+            <img src="./Image_Websites_Assets/pink-champagne.jpg" alt="Pink champagne pour" loading="eager" decoding="async" onerror="this.style.display='none'" />
+          </div>
+          <div class="peephole-flash-slide peephole-slide-bw" style="background-color:#151212;">
+            <img src="./Image_Websites_Assets/club-crowd-energy.jpg" alt="Nightlife ambiance" loading="eager" decoding="async" onerror="this.style.display='none'" />
+          </div>
+          <div class="peephole-flash-slide" style="background-color:#261A0E;">
+            <img src="./Image_Websites_Assets/quadro-whisky.jpg" alt="Rare whisky pour" loading="eager" decoding="async" onerror="this.style.display='none'" />
+          </div>
+          <div class="peephole-flash-slide" style="background-color:#2D0A10;">
+            <img src="./Image_Websites_Assets/cosmopolitan.jpg" alt="Crimson cosmopolitan cocktail" loading="eager" decoding="async" onerror="this.style.display='none'" />
+          </div>
         </div>
-        <div class="peephole-flash-slide peephole-slide-bw" style="background-color:#151212;">
-          <img
-            src="./Image_Websites_Assets/club-crowd-energy.jpg"
-            alt="High-contrast nightlife crowd energy"
-            loading="eager"
-            decoding="async"
-            onerror="this.style.display='none'"
-          />
-        </div>
-        <div class="peephole-flash-slide" style="background-color:#261A0E;">
-          <img
-            src="./Image_Websites_Assets/quadro-whisky.jpg"
-            alt="Moody rare spirits whisky silhouette in amber haze"
-            loading="eager"
-            decoding="async"
-            onerror="this.style.display='none'"
-          />
-        </div>
-        <div class="peephole-flash-slide" style="background-color:#2D0A10;">
-          <img
-            src="./Image_Websites_Assets/cosmopolitan.jpg"
-            alt="Vivid crimson cosmopolitan cocktail highlight"
-            loading="eager"
-            decoding="async"
-            onerror="this.style.display='none'"
-          />
+        <div id="peepholePourWrap" class="peephole-pour-wrap mono-micro">
+          <span id="peepholePourReadout">POURING ROUGE VAULT ...... 00%</span>
         </div>
       </div>
 
-      <!-- Act II Bottom Precision Readout -->
-      <div id="peepholePourWrap" class="peephole-pour-wrap mono-micro">
-        <span id="peepholePourReadout">POURING ROUGE VAULT ...... 00%</span>
+      <div class="peephole-act1-layer" aria-hidden="true">
+        <div id="peepholeTicker" class="peephole-ticker mono-micro">CEBU // AFTER HOURS &mdash; 21:57</div>
+        <div class="peephole-slit-glow"></div>
+        <div id="peepholeSlit" class="peephole-slit"></div>
       </div>
-    </div>
 
-    <!-- Act I: Speakeasy Timestamp Ticker & 1px Crimson-Gold Slit -->
-    <div class="peephole-act1-layer" aria-hidden="true">
-      <div id="peepholeTicker" class="peephole-ticker mono-micro">CEBU // AFTER HOURS &mdash; 21:57</div>
-      <div class="peephole-slit-glow"></div>
-      <div id="peepholeSlit" class="peephole-slit"></div>
-    </div>
-
-    <!-- Option A: Interactive VIP Door Trigger (21+ + Sound Ignition) -->
-    <div id="peepholeGate" class="peephole-gate">
-      <div class="fresco-crackle" aria-hidden="true"></div>
-      <div class="peephole-gate-inner">
-        <span class="mono-micro peephole-gate-eyebrow">CEBU // SPEAKEASY VAULT &bull; 42 CRIMSON ALLEY</span>
-        <div class="peephole-pulse-stage">
-          <div class="peephole-gate-hairline" aria-hidden="true"></div>
-          <span class="peephole-pulse-ring" aria-hidden="true"></span>
-          <button
-            type="button"
-            id="peepholeEnterSoundBtn"
-            class="peephole-enter-btn mono-micro"
-          >
-            [ PRESS TO ENTER ROUGE &bull; 21+ &bull; SOUND ON ]
+      <div id="peepholeGate" class="peephole-gate">
+        <div class="fresco-crackle" aria-hidden="true"></div>
+        <div class="peephole-gate-inner">
+          <span class="mono-micro peephole-gate-eyebrow">CEBU // ALCOHOL &amp; COLD-POUR DELIVERY &bull; 21+</span>
+          <div class="peephole-pulse-stage">
+            <div class="peephole-gate-hairline" aria-hidden="true"></div>
+            <span class="peephole-pulse-ring" aria-hidden="true"></span>
+            <button type="button" id="peepholeEnterSoundBtn" class="peephole-enter-btn mono-micro">
+              [ PRESS TO ENTER ROUGE &bull; 21+ &bull; SOUND ON ]
+            </button>
+          </div>
+          <button type="button" id="peepholeEnterSilentBtn" class="peephole-silent-link mono-micro">
+            Enter silently
           </button>
         </div>
-        <button type="button" id="peepholeEnterSilentBtn" class="peephole-silent-link mono-micro">
-          Enter silently
-        </button>
       </div>
     </div>
-  </div>
 
-  <!-- Custom Desktop Magnetic Cursor -->
-  <div id="customCursor" class="custom-cursor" aria-hidden="true">
-    <span id="cursorLabel" class="cursor-label"></span>
-  </div>
+    <!-- ======================================================================
+         1. WHISPER-CLEAN STICKY TOP BAR (MAX 3 RIGHT PILLS — ZERO MENU BLOAT)
+         ====================================================================== -->
+    <header id="siteHeader" class="site-header minimal-header intro-hidden">
+      <div class="nav-inner minimal-nav-inner">
+        <a href="#threshold" class="header-brand" aria-label="ROUGE Home">
+          <svg class="brand-monogram" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" stroke="currentColor" stroke-width="1.25" />
+            <path d="M10 23V9H17.5C20.5 9 22 10.6 22 13.2C22 15.6 20.4 17 17.8 17.3L22.5 23M10 17.2H17.4" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="25" cy="7" r="2" fill="#C81D35" />
+          </svg>
+          <span id="dockedWordmark" class="docked-wordmark serif-brand">ROUGE</span>
+        </a>
 
-  <!-- Whisper-Quiet Sticky Navigation Bar (Awakens in Act IV) -->
-  <header id="siteHeader" class="site-header intro-hidden">
-    <div class="nav-inner">
-      <a href="#threshold" class="header-brand" data-cursor="TOP" aria-label="ROUGE Home">
-        <svg class="brand-monogram" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="28" height="28" stroke="currentColor" stroke-width="1.25" />
-          <path d="M10 23V9H17.5C20.5 9 22 10.6 22 13.2C22 15.6 20.4 17 17.8 17.3L22.5 23M10 17.2H17.4" stroke="currentColor" stroke-width="1.4" />
-          <circle cx="25" cy="7" r="2" fill="#C81D35" />
-        </svg>
-        <span id="dockedWordmark" class="docked-wordmark serif-brand">ROUGE</span>
-      </a>
+        <div class="header-right vr-nav-actions">
+          <button
+            id="vrHeaderAdminBtn"
+            class="vr-btn-admin hidden"
+            type="button"
+            onclick="openAdminDashboard()"
+            aria-label="Open ROUGE Admin Dashboard"
+          >
+            <span class="vr-status-dot"></span><span>ADMIN</span>
+          </button>
 
-      <div class="club-live-pill" aria-label="Live club status">
-        <span class="absinthe-dot" aria-hidden="true"></span>
-        <span class="mono-xs">TONIGHT: DOORS 22:00 &bull; 21+ &bull; CEBU</span>
+          <button id="vrAuthTrigger" class="vr-btn-ghost" type="button" aria-label="Sign In With Google">
+            SIGN IN
+          </button>
+
+          <button
+            type="button"
+            id="openTabBtn"
+            class="vr-btn-ghost vr-btn-cart"
+            onclick="toggleCart(true)"
+            aria-label="Open Cart"
+          >
+            <span>CART (<span id="headerCartCount">0</span>)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         2. HERO: "THE CREATION OF ROUGE" (1 CLEAN CTA: ORDER DRINKS ↓)
+         ====================================================================== -->
+    <section id="threshold" class="threshold-hero creation-hero stage-act-1" aria-label="The Creation of ROUGE">
+      <canvas id="liquidCausticCanvas" class="liquid-caustic-canvas" aria-hidden="true"></canvas>
+      <div class="fresco-crackle" aria-hidden="true"></div>
+      <div class="rim-light rim-light-left" aria-hidden="true"></div>
+      <div class="rim-light rim-light-right" aria-hidden="true"></div>
+      <div class="rim-light rim-light-center" aria-hidden="true"></div>
+      <div id="ignitionBeam" class="ignition-beam" aria-hidden="true"></div>
+      <div id="ignitionFlare" class="ignition-flare" aria-hidden="true"></div>
+      <canvas id="smokeCanvas" class="smoke-canvas" aria-hidden="true"></canvas>
+
+      <div id="creationEyebrow" class="creation-eyebrow mono-micro">
+        ROUGE CEBU // COLD BEER &bull; COCKTAILS &bull; RARE SPIRITS
       </div>
 
-      <div class="header-right vr-nav-actions">
-        <button
-          id="vrHeaderAdminBtn"
-          class="vr-btn-admin hidden"
-          type="button"
-          onclick="openAdminDashboard()"
-          aria-label="Open ROUGE COMMAND Admin Dashboard"
-        >
-          <span class="vr-status-dot"></span><span>ADMIN</span>
-        </button>
-
-        <button id="vrAuthTrigger" class="vr-btn-ghost" type="button" aria-label="Sign In">SIGN IN</button>
-
-        <button
-          type="button"
-          id="openTabBtn"
-          class="vr-btn-ghost"
-          onclick="toggleBarTab(true)"
-          data-cursor="TAB"
-          aria-label="Open Bar Tab"
-        >
-          <span>BAR TAB (<span id="headerTabCount">0</span>)</span>
-        </button>
-
-        <button
-          id="vrMenuTrigger"
-          class="vr-btn-ghost"
-          type="button"
-          aria-expanded="false"
-          aria-controls="vrMenuOverlay"
-          aria-label="Toggle Menu"
-        >
-          MENU
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- FIXED FULLSCREEN ARCHITECTURAL MENU DRAWER (HEIGHT-CAPPED TYPOGRAPHY) -->
-  <div id="vrMenuOverlay" class="vr-menu-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site Navigation">
-    <div class="vr-menu-shell">
-      <div class="vr-menu-header">
-        <span class="vr-eyebrow">NAVIGATION // ROUGE CEBU &bull; AFTER HOURS</span>
-        <button id="vrMenuClose" class="vr-close-btn" type="button" aria-label="Close Menu">&#10005;</button>
+      <!-- Left Wing: Woman's Hand + Crimson Cocktail -->
+      <div id="rougeHandLeft" class="creation-hand creation-hand-left" aria-hidden="true">
+        <div id="rougeHandLeftPhysics" class="hand-physics-layer">
+          <img
+            src="./assets/hand-left-woman-cocktail.png"
+            alt="Woman's hand holding a crimson cocktail coupe"
+            class="hand-art-img blend-dark"
+            loading="eager"
+            decoding="sync"
+            onerror="handleHandFallback(this, 'left')"
+          />
+          <span id="glintGlassLeft" class="specular-micro-glint glint-glass" aria-hidden="true"></span>
+        </div>
       </div>
 
-      <nav aria-label="Primary">
-        <ul class="vr-menu-list">
-          <li class="vr-menu-item">
-            <a class="vr-menu-link" href="#threshold">
-              <span class="vr-menu-link-main"><span class="vr-menu-num">01</span><span class="vr-menu-label">The Threshold</span></span>
-              <span class="vr-menu-meta">HOME</span>
-            </a>
-          </li>
-          <li class="vr-menu-item">
-            <a class="vr-menu-link" href="#pour-ritual">
-              <span class="vr-menu-link-main"><span class="vr-menu-num">02</span><span class="vr-menu-label">The Pour Ritual</span></span>
-              <span class="vr-menu-meta">SIGNATURE</span>
-            </a>
-          </li>
-          <li class="vr-menu-item">
-            <a class="vr-menu-link" href="#vault">
-              <span class="vr-menu-link-main"><span class="vr-menu-num">03</span><span class="vr-menu-label">Cocktails &amp; Spirits Vault</span></span>
-              <span class="vr-menu-meta">SHOP 18</span>
-            </a>
-          </li>
-          <li class="vr-menu-item">
-            <a class="vr-menu-link" href="#cellar-invitation">
-              <span class="vr-menu-link-main"><span class="vr-menu-num">04</span><span class="vr-menu-label">Private Cellar Menu</span></span>
-              <span class="vr-menu-meta">SOMMELIER</span>
-            </a>
-          </li>
-          <li class="vr-menu-item">
-            <a class="vr-menu-link" href="#pulse">
-              <span class="vr-menu-link-main"><span class="vr-menu-num">05</span><span class="vr-menu-label">Tonight's Pulse &amp; Lineup</span></span>
-              <span class="vr-menu-meta">DOORS 22:00</span>
-            </a>
-          </li>
-          <li class="vr-menu-item">
-            <a class="vr-menu-link" href="#velvet-rope">
-              <span class="vr-menu-link-main"><span class="vr-menu-num">06</span><span class="vr-menu-label">VIP Tables &amp; Cellar</span></span>
-              <span class="vr-menu-meta">RESERVE</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <!-- Right Wing: Suited Man's Hand + Watch + Ice-Cold Beer -->
+      <div id="rougeHandRight" class="creation-hand creation-hand-right" aria-hidden="true">
+        <div id="rougeHandRightPhysics" class="hand-physics-layer">
+          <img
+            src="./assets/hand-right-man-suit-beer.png"
+            alt="Suited man's hand with watch holding an ice-cold craft beer"
+            class="hand-art-img blend-dark"
+            loading="eager"
+            decoding="sync"
+            onerror="handleHandFallback(this, 'right')"
+          />
+          <span id="glintWatchRight" class="specular-micro-glint glint-watch" aria-hidden="true"></span>
+        </div>
+      </div>
 
-      <aside class="vr-menu-aside">
-        <span class="vr-eyebrow" id="vrMenuAuthEyebrow">ROUGE // KEYHOLDER ACCESS &bull; 21+</span>
-        <h3 id="vrMenuAuthHeading">Enter With Google</h3>
-        <p id="vrMenuAuthCopy">Continue with Google to sync your PHP Bar Tab, reserve midnight tables, and unlock chilled local delivery.</p>
-        <button id="vrMenuAuthBtn" class="vr-btn-primary" type="button">SIGN IN WITH GOOGLE</button>
-        <button id="vrMenuAdminBtn" class="vr-btn-admin-full hidden" type="button" onclick="openAdminDashboard()">
-          <span class="vr-status-dot"></span><span>OPEN ROUGE COMMAND</span>
-        </button>
-
-        <div class="vr-aside-meta">
-          <div class="vr-aside-row">
-            <span class="vr-eyebrow">TONIGHT'S HOURS</span>
-            <span class="vr-aside-val">THU &ndash; SUN &bull; 22:00 &ndash; 04:00</span>
+      <!-- Center Logo + 2-Line Description + Single Primary CTA -->
+      <div class="threshold-center creation-center">
+        <div class="creation-emblem-wrap" id="heroEmblem">
+          <div class="rouge-reveal-mask" id="rougeRevealMask">
+            <svg id="heroWordmarkSvg" class="creation-wordmark-svg" viewBox="0 0 820 156" role="img" aria-label="ROUGE">
+              <defs>
+                <linearGradient id="rougeAlabasterEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F4F0E8" />
+                  <stop offset="52%" stop-color="#EAE2D6" />
+                  <stop offset="82%" stop-color="#F4F0E8" />
+                  <stop offset="100%" stop-color="#D97A82" />
+                </linearGradient>
+              </defs>
+              <text x="412" y="114" text-anchor="middle" fill="none" stroke="rgba(200, 29, 53, 0.42)" stroke-width="1.2" font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="112" letter-spacing="26">ROUGE</text>
+              <text x="410" y="112" text-anchor="middle" fill="url(#rougeAlabasterEdge)" font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="112" letter-spacing="26">ROUGE</text>
+            </svg>
+            <div class="rouge-specular-sweep" aria-hidden="true"></div>
           </div>
-          <div class="vr-aside-row">
-            <span class="vr-eyebrow">SANCTUARY</span>
-            <span class="vr-aside-val">42 CRIMSON ALLEY, CEBU</span>
+          <div class="hero-crimson-rule creation-act4-item" aria-hidden="true"></div>
+        </div>
+
+        <p class="hero-description creation-act4-item">
+          ROUGE &mdash; Cold craft beer, signature cocktails, and rare spirits delivered straight to your door in Cebu.
+        </p>
+
+        <div class="hero-actions creation-act4-item">
+          <a id="orderDrinksCta" href="#catalog" class="btn-primary-crimson">
+            <span>ORDER DRINKS &darr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. CLEAN ALCOHOL & BEER CATALOG (4 FILTER PILLS + 3-COL GRID)
+         ====================================================================== -->
+    <main id="catalog" class="minimal-catalog-section">
+      <div class="minimal-catalog-wrap">
+        <div class="minimal-catalog-head">
+          <div>
+            <span class="mono-xs accent-amber">CEBU COLD-POUR MENU // REAL-MONEY PHP</span>
+            <h2 class="minimal-catalog-title serif-brand">Order Drinks</h2>
           </div>
-          <div class="vr-aside-tools">
-            <button type="button" id="ambientSoundBtn" class="vr-tool-btn" onclick="toggleAmbientVinyl()">
-              <span id="ambientSoundStatus">OFF &mdash; 118 BPM VINYL</span>
-            </button>
-            <button type="button" class="vr-tool-btn" onclick="replayCutscene()">
-              REPLAY INTRO
-            </button>
+
+          <div class="catalog-filter-pills" role="tablist" aria-label="Filter drinks by category">
+            <button type="button" class="filter-pill is-active" data-cat="ALL" role="tab" aria-selected="true">ALL</button>
+            <button type="button" class="filter-pill" data-cat="Beer" role="tab" aria-selected="false">BEER</button>
+            <button type="button" class="filter-pill" data-cat="Cocktail" role="tab" aria-selected="false">COCKTAILS</button>
+            <button type="button" class="filter-pill" data-cat="Spirit" role="tab" aria-selected="false">SPIRITS</button>
           </div>
         </div>
+
+        <div id="catalogGrid" class="minimal-drinks-grid" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="minimal-footer">
+      <div class="minimal-footer-inner">
+        <span class="mono-xs muted">ROUGE CEBU &bull; 21+ DRINK RESPONSIBLY &bull; ALL PRICES IN PHP (&#8369;)</span>
+        <button type="button" class="footer-replay-btn mono-xs" onclick="replayCutscene()">REPLAY INTRO</button>
+      </div>
+    </footer>
+
+    <!-- ======================================================================
+         SLIDE-OVER CART DRAWER
+         ====================================================================== -->
+    <div id="cartOverlay" class="minimal-drawer-overlay" aria-hidden="true">
+      <div class="minimal-drawer-backdrop" onclick="toggleCart(false)"></div>
+      <aside class="minimal-cart-drawer" role="dialog" aria-modal="true" aria-label="Your Cart">
+        <div class="minimal-drawer-head">
+          <div>
+            <span class="mono-xs accent-amber">ROUGE // CHECKOUT</span>
+            <h3 class="serif-brand">Your Cart</h3>
+          </div>
+          <button type="button" class="vr-close-btn" onclick="toggleCart(false)" aria-label="Close Cart">&#10005;</button>
+        </div>
+
+        <div id="cartItemsList" class="minimal-cart-items"></div>
+
+        <form id="cartCheckoutForm" class="minimal-cart-footer" novalidate>
+          <div class="cart-total-row">
+            <span class="mono-xs muted">TOTAL (PHP)</span>
+            <strong id="cartTotalValue" class="cart-total-price">₱0</strong>
+          </div>
+
+          <div class="cart-field">
+            <label for="checkoutAddress" class="mono-xs muted">DELIVERY ADDRESS (CEBU)</label>
+            <input
+              id="checkoutAddress"
+              type="text"
+              class="minimal-input"
+              placeholder="e.g., IT Park, Lahug, Cebu City"
+              required
+            />
+          </div>
+
+          <div class="cart-field">
+            <label for="checkoutNote" class="mono-xs muted">CONTACT NOTE (OPTIONAL)</label>
+            <input
+              id="checkoutNote"
+              type="text"
+              class="minimal-input"
+              placeholder="Phone number or drop-off instructions"
+            />
+          </div>
+
+          <p id="cartCheckoutError" class="cart-error mono-xs hidden" role="alert"></p>
+
+          <button type="submit" id="placeOrderBtn" class="btn-primary-crimson full-width">
+            PLACE ORDER
+          </button>
+        </form>
       </aside>
     </div>
-  </div>
 
-  <!-- ========================================================================
-       SECTION 1: "THE CREATION OF ROUGE" — 100dvh DARK RENAISSANCE THRESHOLD
-       4-Act Opening Cutscene (3.8s) -> Live 3D Parallax, Curtain Parting & Hover Toast
-       ======================================================================== -->
-  <section id="threshold" class="threshold-hero creation-hero stage-act-1" aria-label="The Creation of ROUGE">
-    <!-- Real-Time HTML5 Liquid Caustic & Carbonation Canvas (Full Brightness in Peephole -> Dims to 0.22 in Act IV) -->
-    <canvas id="liquidCausticCanvas" class="liquid-caustic-canvas" aria-hidden="true"></canvas>
+    <!-- ======================================================================
+         GOOGLE-ONLY AUTH & CUSTOMER "MY ORDERS" MODAL
+         ====================================================================== -->
+    <div id="vrAuthModal" class="vr-auth-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="vrAuthTitle">
+      <div class="vr-auth-card">
+        <div class="vr-auth-glow" aria-hidden="true"></div>
+        <button id="vrAuthClose" class="vr-close-btn vr-auth-close" type="button" aria-label="Close Sign In">&#10005;</button>
 
-    <!-- 4% Dark Plaster / Fresco Crackle Texture Layer -->
-    <div class="fresco-crackle" aria-hidden="true"></div>
-
-    <!-- Dual Baroque Rim Lighting (Left Crimson + Right Amber Lager Gold + Center Aura) -->
-    <div class="rim-light rim-light-left" aria-hidden="true"></div>
-    <div class="rim-light rim-light-right" aria-hidden="true"></div>
-    <div class="rim-light rim-light-center" aria-hidden="true"></div>
-
-    <!-- Act I Central 1px Vertical Crimson Ignition Beam & Act III Ignition Flare -->
-    <div id="ignitionBeam" class="ignition-beam" aria-hidden="true"></div>
-    <div id="ignitionFlare" class="ignition-flare" aria-hidden="true"></div>
-
-    <!-- Midground Atmospheric Smoke / Condensation Particles Canvas (<= 35 particles, 60fps) -->
-    <canvas id="smokeCanvas" class="smoke-canvas" aria-hidden="true"></canvas>
-
-    <!-- Act I Monospace Eyebrow -->
-    <div id="creationEyebrow" class="creation-eyebrow mono-micro">
-      AFTER HOURS // COCKTAILS &bull; COLD BEER &bull; NIGHTCLUB
-    </div>
-
-    <!-- LEFT WING: Poised Woman's Hand (Burgundy Nails, Gold Ring, Diamond Bracelet) + Glowing Crimson Cocktail -->
-    <div id="rougeHandLeft" class="creation-hand creation-hand-left" aria-hidden="true">
-      <div id="rougeHandLeftPhysics" class="hand-physics-layer">
-        <img
-          src="./assets/hand-left-woman-cocktail.png"
-          alt="Slender woman's arm with glossy burgundy nails, thin gold ring, and diamond tennis bracelet holding a glowing crimson cocktail coupe"
-          class="hand-art-img blend-dark"
-          loading="eager"
-          decoding="sync"
-          onerror="handleHandFallback(this, 'left')"
-        />
-        <!-- Act III & Hover-Toast Micro Specular Glint on Crystal Coupe Rim -->
-        <span id="glintGlassLeft" class="specular-micro-glint glint-glass" aria-hidden="true"></span>
-        <!-- Dark-Silhouette Inline SVG Fallback if PNG is missing -->
-        <svg class="hand-svg-fallback hidden" viewBox="0 0 640 420" fill="none">
-          <path d="M0 245 C115 242 215 230 330 198 C375 186 410 196 426 218 C438 234 422 252 388 258 C275 280 140 295 0 302 Z" fill="#181213" stroke="rgba(200,29,53,0.45)" stroke-width="1.5" />
-          <path d="M398 118 H504 C498 168 468 188 451 190 C434 188 404 168 398 118 Z" fill="rgba(200,29,53,0.55)" stroke="#F4F0E8" stroke-opacity="0.45" stroke-width="1.5" />
-          <line x1="451" y1="190" x2="451" y2="275" stroke="#F4F0E8" stroke-opacity="0.45" stroke-width="2" />
-          <ellipse cx="451" cy="278" rx="34" ry="7" stroke="#F4F0E8" stroke-opacity="0.4" stroke-width="1.5" />
-        </svg>
-      </div>
-    </div>
-
-    <!-- RIGHT WING: Tailored Suited Man's Hand (Matte-Black Suit Sleeve, Mechanical Luxury Watch) + Frosted Cold Beer -->
-    <div id="rougeHandRight" class="creation-hand creation-hand-right" aria-hidden="true">
-      <div id="rougeHandRightPhysics" class="hand-physics-layer">
-        <img
-          src="./assets/hand-right-man-suit-beer.png"
-          alt="Tailored matte-black suit sleeve and mechanical luxury watch on a man's wrist gripping an ice-cold frosted dark amber craft beer bottle"
-          class="hand-art-img blend-dark"
-          loading="eager"
-          decoding="sync"
-          onerror="handleHandFallback(this, 'right')"
-        />
-        <!-- Act III & Hover-Toast Micro Specular Glint on Luxury Watch Bezel -->
-        <span id="glintWatchRight" class="specular-micro-glint glint-watch" aria-hidden="true"></span>
-        <!-- Dark-Silhouette Inline SVG Fallback if PNG is missing -->
-        <svg class="hand-svg-fallback hidden" viewBox="0 0 640 420" fill="none">
-          <path d="M640 212 C520 214 420 210 310 196 C272 192 248 214 258 242 C266 264 298 272 346 268 C450 260 545 268 640 278 Z" fill="#17130F" stroke="rgba(212,155,75,0.45)" stroke-width="1.5" />
-          <rect x="172" y="165" width="150" height="58" rx="14" transform="rotate(24 247 194)" fill="rgba(212,155,75,0.28)" stroke="#D49B4B" stroke-opacity="0.6" stroke-width="1.5" />
-        </svg>
-      </div>
-    </div>
-
-    <!-- CENTER CHARGED NEGATIVE SPACE: ROUGE SERIF WORDMARK, DESCRIPTION & DUAL ACTIONS -->
-    <div class="threshold-center creation-center">
-      <!-- Integrated VIP Bouncer 21+ Confirmation Pill -->
-      <div class="bouncer-wrap creation-act4-item">
-        <button
-          type="button"
-          id="ageVerifyPill"
-          class="bouncer-pill verified"
-          onclick="toggleAgePill()"
-          data-cursor="21+"
-          aria-pressed="true"
-        >
-          <span class="bouncer-dot" aria-hidden="true"></span>
-          <span id="ageVerifyText" class="mono-micro">21+ LEGAL DRINKING AGE CONFIRMED &bull; VELVET ROPE OPEN</span>
-        </button>
-      </div>
-
-      <!-- Aristocratic Editorial Serif ROUGE Wordmark (Act III Horizontal Clip-Path + Specular Light Sweep) -->
-      <div class="creation-emblem-wrap" id="heroEmblem">
-        <div class="rouge-reveal-mask" id="rougeRevealMask">
-          <img id="heroLogoImg" class="hero-logo-img hidden" alt="ROUGE" />
-          <svg id="heroWordmarkSvg" class="creation-wordmark-svg" viewBox="0 0 820 156" role="img" aria-label="ROUGE">
-            <defs>
-              <linearGradient id="rougeAlabasterEdge" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#F4F0E8" />
-                <stop offset="52%" stop-color="#EAE2D6" />
-                <stop offset="82%" stop-color="#F4F0E8" />
-                <stop offset="100%" stop-color="#D97A82" />
-              </linearGradient>
-            </defs>
-            <!-- Subtle crimson metallic rim echo -->
-            <text
-              x="412"
-              y="114"
-              text-anchor="middle"
-              fill="none"
-              stroke="rgba(200, 29, 53, 0.42)"
-              stroke-width="1.2"
-              font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif"
-              font-weight="600"
-              font-size="112"
-              letter-spacing="26"
-            >ROUGE</text>
-            <!-- Primary warm alabaster aristocratic serif letterforms -->
-            <text
-              x="410"
-              y="112"
-              text-anchor="middle"
-              fill="url(#rougeAlabasterEdge)"
-              font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif"
-              font-weight="600"
-              font-size="112"
-              letter-spacing="26"
-            >ROUGE</text>
-          </svg>
-          <!-- Single diagonal specular light sweep across letters in Act III -->
-          <div id="rougeLightSweep" class="rouge-light-sweep" aria-hidden="true"></div>
-        </div>
-        <div class="mono-micro creation-coords creation-act4-item">
-          <span>10°18'N 123°53'E &mdash; CEBU</span>
-          <span>COCKTAIL SANCTUARY &amp; COLD-POUR VAULT</span>
-        </div>
-      </div>
-
-      <!-- Thin 48px Crimson Hairline (Act IV) -->
-      <div class="creation-hairline" aria-hidden="true"></div>
-
-      <!-- Masked Website Description Slide-Up (Act IV) -->
-      <div class="creation-desc-mask">
-        <p class="creation-description">
-          ROUGE is Cebu&rsquo;s after-hours cocktail sanctuary and cold-pour vault. Reserve a midnight table or order house-crafted cocktails and chilled beers delivered straight to your door.
-        </p>
-      </div>
-
-      <!-- Dual High-Craft Action Triggers (Act IV) -->
-      <div class="threshold-actions creation-act4-item">
-        <a href="#vault" id="shopHeroCta" class="btn-magnetic btn-rouge-crimson" data-cursor="TOAST">
-          <span>SHOP COCKTAILS &amp; BEER</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-        <a href="#velvet-rope" class="btn-magnetic btn-glass-hero" data-cursor="RESERVE">
-          <span>RESERVE TABLE</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Minimal Animated Scroll Indicator (Act IV) -->
-    <a href="#pour-ritual" class="scroll-pour-cue creation-act4-item" data-cursor="POUR">
-      <span class="mono-micro">SCROLL TO POUR</span>
-      <span class="scroll-arrow" aria-hidden="true">&darr;</span>
-    </a>
-
-    <!-- Whisper-Quiet Cutscene Bypass Trigger -->
-    <button type="button" id="skipIntroBtn" class="creation-skip-btn mono-micro" onclick="skipOpeningCutscene()">
-      SKIP INTRO [ESC]
-    </button>
-  </section>
-
-  <!-- ========================================================================
-       SECTION 2: THE POUR RITUAL (SOL READER-INSPIRED STICKY SENSORY SHOWCASE)
-       ======================================================================== -->
-  <section id="pour-ritual" class="section ritual-section">
-    <div class="container">
-      <div class="section-kicker-row">
-        <span class="mono-xs accent-amber">01 // THE POUR RITUAL</span>
-        <span class="mono-xs muted">EXPERIENCE OVER SPECS &mdash; HOUSE-AGED &amp; WAX-SEALED</span>
-      </div>
-
-      <div class="ritual-split">
-        <!-- Sticky Left Sensory Stage -->
-        <div class="ritual-sticky-col">
-          <div class="ritual-stage-card smoked-glass">
-            <div id="ritualAmbientGlow" class="ritual-ambient-glow" aria-hidden="true"></div>
-
-            <div class="ritual-stage-top">
-              <span id="ritualBatchTag" class="mono-xs">26.5% ABV &bull; 500ML &bull; BATCH 014</span>
-              <span id="ritualIndexTag" class="mono-xs muted">01 / 03</span>
-            </div>
-
-            <div id="ritualPhotoFrame" class="ritual-photo-frame film-photo-frame" data-cursor="POUR">
-              <img
-                id="ritualStageImg"
-                src="./Image_Websites_Assets/quadro-whisky.jpg"
-                alt="Smoked Hinoki Old Fashioned"
-              />
-            </div>
-
-            <!-- Minimalist Hairline Flavor-Profile Gauges -->
-            <div class="flavor-gauges" aria-label="Sensory flavor profile">
-              <div class="gauge-row">
-                <span class="mono-xs">SMOKY</span>
-                <div class="gauge-track"><div id="gaugeSmoky" class="gauge-fill" style="width: 88%;"></div></div>
-                <span id="gaugeSmokyVal" class="mono-xs muted">88</span>
-              </div>
-              <div class="gauge-row">
-                <span class="mono-xs">BITTER</span>
-                <div class="gauge-track"><div id="gaugeBitter" class="gauge-fill" style="width: 64%;"></div></div>
-                <span id="gaugeBitterVal" class="mono-xs muted">64</span>
-              </div>
-              <div class="gauge-row">
-                <span class="mono-xs">CITRUS</span>
-                <div class="gauge-track"><div id="gaugeCitrus" class="gauge-fill" style="width: 42%;"></div></div>
-                <span id="gaugeCitrusVal" class="mono-xs muted">42</span>
-              </div>
-              <div class="gauge-row">
-                <span class="mono-xs">BOTANICAL</span>
-                <div class="gauge-track"><div id="gaugeBotanical" class="gauge-fill" style="width: 55%;"></div></div>
-                <span id="gaugeBotanicalVal" class="mono-xs muted">55</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Scrolling Right Narrative Steps -->
-        <div id="ritualStepsCol" class="ritual-steps-col">
-          <!-- Populated dynamically from RITUAL_DRINKS -->
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       SECTION 3: THE SPIRITS & BOTTLED COCKTAIL VAULT (ANTI-GRID E-COMMERCE)
-       ======================================================================== -->
-  <section id="vault" class="section vault-section">
-    <div class="container">
-      <div class="vault-header">
-        <div>
-          <span class="mono-xs accent-vermilion">02 // THE SPIRITS VAULT</span>
-          <div class="mask-reveal">
-            <h2 class="display-h2">Bottled Afterhours.<br /><span class="serif-italic">Poured to Order.</span></h2>
-          </div>
-        </div>
-
-        <!-- Delivery vs Pick Up at Club Toggle -->
-        <div class="fulfillment-toggle" role="group" aria-label="Fulfillment preference">
-          <button
-            type="button"
-            class="fulfill-btn active"
-            data-fulfill="delivery"
-            onclick="setFulfillmentMode('delivery')"
-            data-cursor="DELIVER"
-          >
-            <span class="mono-xs">DELIVERY</span>
-          </button>
-          <button
-            type="button"
-            class="fulfill-btn"
-            data-fulfill="pickup"
-            onclick="setFulfillmentMode('pickup')"
-            data-cursor="CLUB"
-          >
-            <span class="mono-xs">PICK UP AT CLUB</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Horizontal Architectural Filter Tabs with Monospace Counts -->
-      <div class="vault-filter-bar" role="tablist" aria-label="Spirits vault categories">
-        <button type="button" class="vault-tab active" data-cat="all" onclick="setVaultCategory('all')">
-          <span>ALL</span> <span class="mono-xs">[18]</span>
-        </button>
-        <button type="button" class="vault-tab" data-cat="Bottled Cocktails" onclick="setVaultCategory('Bottled Cocktails')">
-          <span>BOTTLED COCKTAILS</span> <span class="mono-xs">[06]</span>
-        </button>
-        <button type="button" class="vault-tab" data-cat="Rare Spirits" onclick="setVaultCategory('Rare Spirits')">
-          <span>RARE SPIRITS</span> <span class="mono-xs">[05]</span>
-        </button>
-        <button type="button" class="vault-tab" data-cat="Club Packs" onclick="setVaultCategory('Club Packs')">
-          <span>CLUB PACKS</span> <span class="mono-xs">[04]</span>
-        </button>
-        <button type="button" class="vault-tab" data-cat="Zero-Proof" onclick="setVaultCategory('Zero-Proof')">
-          <span>ZERO-PROOF</span> <span class="mono-xs">[03]</span>
-        </button>
-      </div>
-
-      <!-- Anti-Grid Editorial Product Grid -->
-      <div id="vaultGrid" class="vault-grid">
-        <!-- Rendered dynamically (18 realistic items + 2-col wide Bartender's Cut cards) -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       SOL READER CONTRAST BREAK: WARM ALABASTER EDITORIAL TASTING MENU & CELLAR INVITATION
-       Uses wine-watercolor.jpg with mix-blend-mode: multiply on #F4F0E8 paper
-       ======================================================================== -->
-  <section id="cellar-invitation" class="section alabaster-section">
-    <div class="container">
-      <div class="alabaster-card">
-        <div class="alabaster-art-col">
-          <div class="alabaster-art-meta mono-xs">
-            <span>CELLAR ARCHIVE // PLATE 04</span>
-            <span>MANILA VAULT</span>
-          </div>
-          <div class="alabaster-watercolor-stage">
-            <img
-              src="./Image_Websites_Assets/wine-watercolor.jpg"
-              alt="Watercolor illustration of white wine bottle and glass"
-              class="wine-watercolor-multiply"
-              loading="lazy"
-            />
-          </div>
-          <div class="alabaster-art-caption mono-xs">
-            <span>DOMAINE ROUGE &bull; VINTAGE 2022</span>
-            <span>CHILLED TO 10°C</span>
-          </div>
-        </div>
-
-        <div class="alabaster-copy-col">
-          <span class="mono-xs alabaster-kicker">PRIVATE CELLAR INVITATION // LIMITED SEATING</span>
-          <h2 class="alabaster-title">
-            The Sommelier&rsquo;s<br /><span class="serif-italic">Tasting Menu.</span>
-          </h2>
-          <p class="alabaster-lead">
-            Step behind the velvet curtain before midnight for a candlelight three-pour study of our house-aged bottles, Premier Cru rosé, and unfiltered single-vineyard cellar whites.
+        <!-- Signed-Out View (Google-Only + 21+ Gate) -->
+        <div id="vrAuthSignedOut">
+          <span class="vr-eyebrow">ROUGE // 21+ ACCESS</span>
+          <h2 id="vrAuthTitle" class="vr-auth-title">Enter With Google</h2>
+          <p class="vr-auth-subcopy">
+            Sign in with your Google account to place alcohol &amp; beer orders in PHP and track delivery status.
           </p>
 
-          <div class="alabaster-menu-list">
-            <div class="alabaster-course">
-              <div>
-                <span class="mono-xs alabaster-muted">POUR 01 &mdash; CELLAR WHITE</span>
-                <strong>Domaine Rouge Unfiltered White Reserve</strong>
-              </div>
-              <span class="mono-xs">13.0% ABV &bull; 120ML</span>
-            </div>
-            <div class="alabaster-course">
-              <div>
-                <span class="mono-xs alabaster-muted">POUR 02 &mdash; HOUSE-AGED SPIRIT</span>
-                <strong>Smoked Hinoki Cypress Old Fashioned</strong>
-              </div>
-              <span class="mono-xs">28.5% ABV &bull; 65ML</span>
-            </div>
-            <div class="alabaster-course">
-              <div>
-                <span class="mono-xs alabaster-muted">POUR 03 &mdash; MIDNIGHT FINALE</span>
-                <strong>Rose Gold Premier Cru Champagne Spritz</strong>
-              </div>
-              <span class="mono-xs">14.5% ABV &bull; 110ML</span>
-            </div>
-          </div>
+          <label class="vr-check-row vr-age-gate-row" id="vrAgeGateLabel">
+            <input type="checkbox" id="vrAgeCheckbox" checked />
+            <span>I confirm I am <strong>21+</strong> legal drinking age</span>
+          </label>
 
-          <div class="alabaster-actions">
-            <button type="button" class="btn-magnetic btn-obsidian" onclick="openCellarTastingModal()" data-cursor="TASTE">
-              REQUEST CELLAR SEATING
-            </button>
-            <button type="button" class="btn-magnetic btn-alabaster-outline" onclick="addCellarFlightToTab()" data-cursor="ADD +">
-              ADD CELLAR FLIGHT &mdash; &#8369;7,020
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+          <div id="vrAuthError" class="vr-auth-banner vr-auth-error" role="alert"></div>
 
-  <!-- ========================================================================
-       SECTION 4: THE CLUB & TONIGHT'S PULSE (HEAR THE YOUTH CULTURE BLOCK)
-       ======================================================================== -->
-  <section id="pulse" class="section pulse-section">
-    <!-- Oversized Edge-to-Edge Kinetic Ticker / Marquee -->
-    <div class="kinetic-marquee" aria-label="Club announcements">
-      <div class="marquee-track">
-        <span>NO FLASH &bull; GOOD ICE &bull; LATE HOURS &bull; FRIDAY: DJ KENJI SATO &bull; SATURDAY: VINYL SESSION &bull; </span>
-        <span>NO FLASH &bull; GOOD ICE &bull; LATE HOURS &bull; FRIDAY: DJ KENJI SATO &bull; SATURDAY: VINYL SESSION &bull; </span>
-      </div>
-    </div>
-
-    <div class="container">
-      <div class="pulse-header">
-        <div>
-          <span class="absinthe-tag mono-xs">03 // TONIGHT'S PULSE &bull; LIVE ROOM</span>
-          <div class="mask-reveal">
-            <h2 class="display-h2">Raw Sound.<br /><span class="serif-italic">Zero Flash.</span></h2>
-          </div>
-        </div>
-        <p class="pulse-intro">
-          Built around horn-loaded Klipschorn acoustics and a strict no-camera floor policy. Show up for the records, stay for the last pour at 04:00.
-        </p>
-      </div>
-
-      <!-- Asymmetric Editorial Grid: Flash-Lit B&W Nightlife Photos + Event Cards -->
-      <div class="pulse-asymmetric-grid">
-        <!-- Left Tall Flash Nightlife Photo -->
-        <figure class="pulse-photo pulse-photo-tall film-photo-frame parallax-card" data-cursor="PULSE">
-          <img
-            src="./Image_Websites_Assets/club-crowd-energy.jpg"
-            alt="Underground club crowd celebrating around a champagne tower"
-            loading="lazy"
-          />
-          <figcaption class="mono-xs">MAIN FLOOR // 01:40 AM &mdash; RAW ENERGY</figcaption>
-        </figure>
-
-        <!-- Center Event Column -->
-        <div class="pulse-events-stack">
-          <article class="event-card smoked-glass">
-            <div class="event-top">
-              <span class="absinthe-tag mono-xs">TONIGHT &bull; FRI 28 NOV</span>
-              <span class="mono-xs muted">22:00 &ndash; 04:00</span>
-            </div>
-            <h3>RESIDENT NIGHT: KENJI SATO</h3>
-            <p>118 BPM deep house, Tokyo dub plates, and smoked hinoki highballs poured over hand-sawed crystal blocks.</p>
-            <div class="event-meta mono-xs">
-              <span>BOTTLE SERVICE MINIMUM &bull; &#8369;20,420</span>
-              <span>DOOR &bull; GUESTLIST ONLY</span>
-            </div>
-            <div class="event-actions">
-              <button type="button" class="btn-event-primary" onclick="jumpToTableBooking('FRI 28 NOV — Resident Night')" data-cursor="RESERVE">
-                RESERVE TABLE
-              </button>
-              <button type="button" class="btn-event-ghost" onclick="openGuestlistModal('FRI 28 NOV — Resident Night: Kenji Sato')" data-cursor="LIST">
-                JOIN GUESTLIST
-              </button>
-            </div>
-          </article>
-
-          <article class="event-card smoked-glass">
-            <div class="event-top">
-              <span class="mono-xs accent-amber">SAT 29 NOV &bull; ALL-VINYL</span>
-              <span class="mono-xs muted">22:00 &ndash; 04:00</span>
-            </div>
-            <h3>AFTERHOURS: CAMILLE LAURENT</h3>
-            <p>Four hours of French boogie, broken beat, and rare Rhône reds with the vault cellar unlocked until sunrise.</p>
-            <div class="event-meta mono-xs">
-              <span>BOTTLE SERVICE MINIMUM &bull; &#8369;22,330</span>
-              <span>CAPACITY &bull; 110 GUESTS</span>
-            </div>
-            <div class="event-actions">
-              <button type="button" class="btn-event-primary" onclick="jumpToTableBooking('SAT 29 NOV — Afterhours')" data-cursor="RESERVE">
-                RESERVE TABLE
-              </button>
-              <button type="button" class="btn-event-ghost" onclick="openGuestlistModal('SAT 29 NOV — Afterhours: Camille Laurent')" data-cursor="LIST">
-                JOIN GUESTLIST
-              </button>
-            </div>
-          </article>
-        </div>
-
-        <!-- Right Stacked Nightlife Shots -->
-        <div class="pulse-right-media">
-          <figure class="pulse-photo film-photo-frame parallax-card" data-cursor="VINYL">
-            <img
-              src="./Image_Websites_Assets/vinyl-gold-disc.jpg"
-              alt="Glowing gold and crimson vinyl record in dark booth"
-              loading="lazy"
-            />
-            <figcaption class="mono-xs">BOOTH // ROTARY VINYL</figcaption>
-          </figure>
-          <figure class="pulse-photo film-photo-frame parallax-card" data-cursor="POUR">
-            <img
-              src="./Image_Websites_Assets/rouge-bar-interior.jpg"
-              alt="Dimly-lit obsidian cocktail bar interior at ROUGE Manila"
-              loading="lazy"
-            />
-            <figcaption class="mono-xs">BAR // 42 CRIMSON ALLEY</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       SECTION 5: THE VELVET ROPE (INTERACTIVE VIP TABLE & KEYHOLDER CELLAR)
-       ======================================================================== -->
-  <section id="velvet-rope" class="section velvet-section">
-    <div class="container">
-      <div class="velvet-quote-block">
-        <span class="mono-xs accent-amber">04 // THE VELVET ROPE</span>
-        <blockquote class="velvet-quote">
-          &ldquo;Those inside hear the vinyl.<br />
-          <span class="serif-italic muted">Those outside only hear the bass.&rdquo;</span>
-        </blockquote>
-      </div>
-
-      <div class="velvet-split">
-        <!-- Left: Interactive Table & Bottle Pre-Order Selector -->
-        <form id="tableBookingForm" class="velvet-form smoked-glass" onsubmit="handleTableReservation(event)">
-          <div class="velvet-form-head">
-            <span class="mono-xs accent-vermilion">RESERVE MIDNIGHT SEATING</span>
-            <h3>Table &amp; Bottle Pre-Order</h3>
-          </div>
-
-          <div class="selector-group">
-            <label class="mono-xs muted">01. CHOOSE NIGHT</label>
-            <div class="chip-row" id="nightChips">
-              <button type="button" class="arch-chip active" data-night="FRI 28 NOV — Resident Night" onclick="selectBookingChip('night', this)">FRI 28 NOV</button>
-              <button type="button" class="arch-chip" data-night="SAT 29 NOV — Afterhours" onclick="selectBookingChip('night', this)">SAT 29 NOV</button>
-              <button type="button" class="arch-chip" data-night="THU 04 DEC — Jazz Kissa" onclick="selectBookingChip('night', this)">THU 04 DEC</button>
-              <button type="button" class="arch-chip" data-night="FRI 05 DEC — Vault Drop" onclick="selectBookingChip('night', this)">FRI 05 DEC</button>
-            </div>
-          </div>
-
-          <div class="selector-two-col">
-            <div class="selector-group">
-              <label class="mono-xs muted">02. PARTY SIZE</label>
-              <div class="chip-row" id="partyChips">
-                <button type="button" class="arch-chip" data-party="2 Guests" onclick="selectBookingChip('party', this)">2</button>
-                <button type="button" class="arch-chip active" data-party="4 Guests" onclick="selectBookingChip('party', this)">4</button>
-                <button type="button" class="arch-chip" data-party="6 Guests" onclick="selectBookingChip('party', this)">6</button>
-                <button type="button" class="arch-chip" data-party="8+ Guests" onclick="selectBookingChip('party', this)">8+</button>
-              </div>
-            </div>
-
-            <div class="selector-group">
-              <label class="mono-xs muted">03. TABLE ZONE</label>
-              <div class="chip-row" id="zoneChips">
-                <button type="button" class="arch-chip" data-zone="MAIN FLOOR" data-min="15315" onclick="selectBookingChip('zone', this)">MAIN FLOOR</button>
-                <button type="button" class="arch-chip active" data-zone="BOOTH" data-min="22330" onclick="selectBookingChip('zone', this)">BOOTH</button>
-                <button type="button" class="arch-chip" data-zone="PRIVATE CELLAR" data-min="41475" onclick="selectBookingChip('zone', this)">PRIVATE CELLAR</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="selector-group">
-            <label class="mono-xs muted">04. PRE-CHILL BOTTLES AT YOUR TABLE (OPTIONAL)</label>
-            <div class="preorder-bottle-row" id="preorderBottles">
-              <button type="button" class="arch-chip" data-bottle-id="bc-01" onclick="togglePreorderBottle(this)">
-                SMOKED OLD FASHIONED (&#8369;3,065)
-              </button>
-              <button type="button" class="arch-chip" data-bottle-id="bc-02" onclick="togglePreorderBottle(this)">
-                CRIMSON VELVET COSMO (&#8369;2,935)
-              </button>
-              <button type="button" class="arch-chip" data-bottle-id="rs-01" onclick="togglePreorderBottle(this)">
-                ROSE GOLD CHAMPAGNE (&#8369;11,485)
-              </button>
-              <button type="button" class="arch-chip" data-bottle-id="cp-03" onclick="togglePreorderBottle(this)">
-                ICE-COLD CRAFT BEER (&#8369;385)
-              </button>
-            </div>
-          </div>
-
-          <div class="selector-two-col">
-            <div>
-              <label class="mono-xs muted" for="bookingName">GUEST NAME</label>
-              <input type="text" id="bookingName" class="arch-input" placeholder="Full Name" required />
-            </div>
-            <div>
-              <label class="mono-xs muted" for="bookingContact">EMAIL OR MOBILE</label>
-              <input type="text" id="bookingContact" class="arch-input" placeholder="you@domain.com" required />
-            </div>
-          </div>
-
-          <div class="velvet-summary-bar">
-            <div>
-              <span class="mono-xs muted">ESTIMATED TABLE MINIMUM</span>
-              <strong id="bookingMinDisplay" class="mono-md">&#8369;22,330 &bull; BOOTH</strong>
-            </div>
-            <button type="submit" class="btn-magnetic btn-vermilion" data-cursor="CONFIRM">
-              CONFIRM TABLE PASS
-            </button>
-          </div>
-        </form>
-
-        <!-- Right: 3D Tilt Keyholder Membership Metallic Card -->
-        <div class="keyholder-col">
-          <div id="keyholderCard" class="keyholder-card" data-cursor="TILT">
-            <div class="keyholder-glare" id="keyholderGlare" aria-hidden="true"></div>
-            <div class="keyholder-top">
-              <span class="mono-xs">ROUGE // KEYHOLDER VAULT</span>
-              <span class="absinthe-tag mono-xs">INVITE ONLY</span>
-            </div>
-
-            <div class="keyholder-middle">
-              <svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="28" height="28" stroke="#D49B4B" stroke-width="1.25" />
-                <path d="M10 23V9H17.5C20.5 9 22 10.6 22 13.2C22 15.6 20.4 17 17.8 17.3L22.5 23M10 17.2H17.4" stroke="#F4F0E8" stroke-width="1.4" />
-              </svg>
-              <span class="mono-xs muted">LOCKER NO. 014 &mdash; MANILA</span>
-            </div>
-
-            <div class="keyholder-bottom">
-              <div>
-                <span class="mono-xs muted">PRIVATE BOTTLE KEEP</span>
-                <strong class="keyholder-name">CHARRED OAK CELLAR ACCESS</strong>
-              </div>
-              <span class="mono-xs accent-amber">24/7 DROP PRIORITY</span>
-            </div>
-          </div>
-
-          <div class="keyholder-copy">
-            <h3>Private Bottle Lockers &amp; Secret Drops</h3>
-            <p>
-              Keyholders maintain a temperature-controlled charred oak locker inside ROUGE Manila, priority midnight booth entry with no line, and first allocation on numbered single-cask bottlings before public release.
-            </p>
-            <button type="button" class="btn-magnetic btn-ghost" onclick="openLockerModal()" data-cursor="APPLY">
-              APPLY FOR KEYHOLDER LOCKER
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       SECTION 7: ARCHITECTURAL FOOTER
-       ======================================================================== -->
-  <footer class="arch-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <span class="mono-xs muted">CLUB ADDRESS &amp; HOURS</span>
-          <p>42 Crimson Alley, Legazpi Village<br />Makati, Manila 1229</p>
-          <p class="mono-xs muted" style="margin-top:0.65rem;">THU &ndash; SUN &bull; 22:00 &ndash; 04:00<br />CELLAR DELIVERY &bull; DAILY 12:00 &ndash; 02:00</p>
-        </div>
-
-        <div class="footer-col">
-          <span class="mono-xs muted">BOTTLE SHOP</span>
-          <ul>
-            <li><a href="#vault" onclick="setVaultCategory('Bottled Cocktails')">Bottled Cocktails [06]</a></li>
-            <li><a href="#vault" onclick="setVaultCategory('Rare Spirits')">Rare Spirits [05]</a></li>
-            <li><a href="#vault" onclick="setVaultCategory('Club Packs')">Club Packs [04]</a></li>
-            <li><a href="#vault" onclick="setVaultCategory('Zero-Proof')">Zero-Proof Botanicals [03]</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <span class="mono-xs muted">PRIVATE EVENTS &amp; PRESS</span>
-          <ul>
-            <li><a href="#velvet-rope">Midnight Table Bookings</a></li>
-            <li><button type="button" class="footer-link-btn" onclick="openLockerModal()">Keyholder Membership</button></li>
-            <li><button type="button" class="footer-link-btn" onclick="openGuestlistModal('Private Buyout / Press Inquiry')">Private Cellar Buyouts</button></li>
-            <li><a href="mailto:concierge@rougemanila.com">concierge@rougemanila.com</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <span class="mono-xs muted">SECRET COCKTAIL DROPS</span>
-          <p>Numbered single-cask releases and unannounced DJ vinyl sets. Sent once a month.</p>
-          <form id="newsletterForm" class="newsletter-line" onsubmit="handleNewsletterSubmit(event)">
-            <input type="email" id="newsletterEmail" placeholder="YOUR@EMAIL.COM" aria-label="Email for secret drops" required />
-            <button type="submit" class="mono-xs">GET SECRET DROPS &rarr;</button>
-          </form>
-        </div>
-      </div>
-
-      <div class="footer-legal-bar mono-xs muted">
-        <span>&copy; 2026 ROUGE CEBU. ALL RIGHTS RESERVED.</span>
-        <div class="footer-legal-right">
-          <button type="button" id="footerReplayIntroBtn" class="footer-replay-btn mono-xs" onclick="replayPeepholeIntro(false)">
-            [ REPLAY INTRO ]
+          <button id="vrGoogleBtn" class="vr-google-pill-btn" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
+            </svg>
+            <span id="vrGoogleBtnLabel">Continue with Google</span>
           </button>
-          <span class="accent-vermilion">PLEASE DRINK RESPONSIBLY &bull; 21+ ONLY</span>
+
+          <!-- Localhost-only QA switcher (auto-hidden on production hosts) -->
+          <div id="vrDevAuthStrip" class="hidden" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(244,240,232,0.1);">
+            <button id="vrDevAdminBtn" type="button" class="vr-btn-admin-full" style="height:36px;font-size:10px;margin-bottom:6px;">
+              LOCAL DEV: SIGN IN AS ADMIN (fredthomasmandaya123@gmail.com)
+            </button>
+            <button id="vrDevGuestBtn" type="button" class="vr-dev-guest-btn" style="margin-top:4px;">
+              Local Dev: Sign in as Guest Customer (guest.visitor@gmail.com)
+            </button>
+          </div>
+
+          <p class="vr-auth-footnote mono-micro">GOOGLE AUTH ONLY &bull; ZERO PASSWORDS STORED</p>
+        </div>
+
+        <!-- Signed-In View (Profile + My Orders Tab) -->
+        <div id="vrAuthSignedIn" class="hidden">
+          <span class="vr-eyebrow">ROUGE // GOOGLE ACCOUNT</span>
+          <div class="vr-account-card" style="margin-top:10px;">
+            <img id="vrAccountAvatar" class="vr-account-avatar" alt="Google avatar" />
+            <div class="vr-account-meta">
+              <span class="vr-account-badge mono-micro">
+                <span class="vr-status-dot"></span> <span id="vrAccountRoleLabel">21+ CUSTOMER</span>
+              </span>
+              <strong id="vrAccountName" class="vr-account-name">Member</strong>
+              <span id="vrAccountEmail" class="vr-account-email">member@gmail.com</span>
+            </div>
+          </div>
+
+          <div class="account-modal-tabs">
+            <button type="button" class="acct-tab-btn is-active" data-acct-tab="orders">MY ORDERS (<span id="myOrdersCount">0</span>)</button>
+            <button type="button" class="acct-tab-btn" data-acct-tab="profile">ACCOUNT</button>
+          </div>
+
+          <div id="acctTabOrders" class="acct-tab-panel">
+            <div id="myOrdersList" class="my-orders-list"></div>
+          </div>
+
+          <div id="acctTabProfile" class="acct-tab-panel hidden">
+            <button
+              id="vrAdminPortalLink"
+              type="button"
+              class="vr-btn-admin-full hidden"
+              onclick="openAdminDashboard()"
+              style="margin-bottom:10px;"
+            >
+              <span class="vr-status-dot"></span><span>OPEN ADMIN DASHBOARD</span>
+            </button>
+            <button id="vrSignOutBtn" class="vr-signout-btn" type="button">SIGN OUT</button>
+          </div>
         </div>
       </div>
     </div>
-
-    <!-- Massive Edge-to-Edge Brand Wordmark -->
-    <div class="footer-mega-wordmark" aria-hidden="true">ROUGE</div>
-  </footer>
-
-  <!-- Mobile Thumb-Friendly Sticky Bottom Bar -->
-  <div class="mobile-sticky-bar">
-    <button type="button" class="mobile-bar-tab" onclick="toggleBarTab(true)">
-      <span class="mono-xs">BAR TAB (<span id="mobileTabCount">0</span>)</span>
-      <strong id="mobileTabTotal" class="mono-xs">&#8369;0</strong>
-    </button>
-    <a href="#velvet-rope" class="mobile-bar-book mono-xs">BOOK TABLE</a>
   </div>
 
   <!-- ========================================================================
-       PRODUCT QUICK-VIEW OBSIDIAN DETAIL MODAL
+       IN-APP 3-TAB ADMIN DASHBOARD (NO admin.html — ZERO PAGE RELOAD)
+       Strictly guarded for fredthomasmandaya123@gmail.com / role === 'admin'
        ======================================================================== -->
-  <div id="quickViewModal" class="arch-modal hidden" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
-    <div class="modal-backdrop" onclick="closeQuickView()"></div>
-    <div class="modal-panel smoked-glass qv-modal-panel">
-      <div id="qvAmbientGlow" class="qv-ambient-glow" aria-hidden="true"></div>
-      <button type="button" class="icon-close modal-close-pos" onclick="closeQuickView()" aria-label="Close tasting notes">&times;</button>
-      <div id="quickViewContent" class="qv-layout">
-        <!-- Populated dynamically -->
+  <section id="rougeAdminRoot" class="rc-root" hidden aria-label="ROUGE Admin Dashboard">
+    <header class="rc-topbar">
+      <div class="rc-topbar-left">
+        <span class="rc-brand serif-brand">ROUGE</span>
+        <span class="rc-brand-tag mono-xs">ADMIN</span>
       </div>
-    </div>
-  </div>
 
-  <!-- ========================================================================
-       GOOGLE-ONLY VELVET-ROPE KEYHOLDER AUTH MODAL (SUPABASE OAUTH + LOCAL FALLBACK)
-       ======================================================================== -->
-  <div id="vrAuthBackdrop" class="vr-auth-backdrop" aria-hidden="true">
-    <div class="vr-auth-modal" role="dialog" aria-modal="true" aria-labelledby="vrAuthTitle">
-      <div class="vr-auth-glow" aria-hidden="true"></div>
+      <nav class="rc-tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" class="rc-tab is-active" data-admin-tab="overview" role="tab" aria-selected="true">Overview</button>
+        <button type="button" class="rc-tab" data-admin-tab="orders" role="tab" aria-selected="false">Orders <span id="adminOrdersBadge" class="rc-tab-badge">0</span></button>
+        <button type="button" class="rc-tab" data-admin-tab="drinks" role="tab" aria-selected="false">Drinks</button>
+      </nav>
 
-      <div class="vr-auth-top">
-        <div>
-          <span class="vr-eyebrow">ROUGE // KEYHOLDER ACCESS</span>
-          <h2 id="vrAuthTitle" class="vr-auth-title">Enter With Google</h2>
+      <div class="rc-topbar-right">
+        <button type="button" id="backToStoreBtn" class="rc-btn-ghost" onclick="closeAdminDashboard()">&larr; BACK TO STORE</button>
+        <button type="button" id="adminSignOutBtn" class="rc-btn-danger" onclick="signOutAdmin()">SIGN OUT</button>
+      </div>
+    </header>
+
+    <div class="rc-container">
+      <!-- TAB 1: OVERVIEW -->
+      <section id="adminTab-overview" class="rc-panel is-active">
+        <div class="rc-panel-head">
+          <div>
+            <span class="mono-xs accent-amber">TAB 01 // AT A GLANCE</span>
+            <h1 class="rc-title serif-brand">Overview</h1>
+          </div>
         </div>
-        <button id="vrAuthClose" class="vr-close-btn" type="button" aria-label="Close Sign In">&#10005;</button>
-      </div>
 
-      <!-- SIGNED-OUT VIEW: Google-Only Auth + Required 21+ Checkbox -->
-      <div id="vrAuthSignedOut" class="vr-auth-view">
-        <p class="vr-auth-subcopy">
-          Continue with your Google account to sync your PHP Bar Tab, reserve midnight tables, and unlock chilled local delivery.
-        </p>
+        <div class="rc-kpi-grid">
+          <article class="rc-kpi-card">
+            <span class="mono-xs muted">TOTAL SALES (PHP)</span>
+            <strong id="kpiTotalSales" class="rc-kpi-value accent-absinthe">₱0</strong>
+            <span class="mono-xs muted">REAL-MONEY PESO REVENUE</span>
+          </article>
+          <article class="rc-kpi-card">
+            <span class="mono-xs muted">TOTAL ORDERS</span>
+            <strong id="kpiTotalOrders" class="rc-kpi-value">0</strong>
+            <span id="kpiPendingSub" class="mono-xs accent-amber">0 PENDING</span>
+          </article>
+          <article class="rc-kpi-card">
+            <span class="mono-xs muted">LOW STOCK DRINKS</span>
+            <strong id="kpiLowStock" class="rc-kpi-value accent-crimson">0</strong>
+            <span class="mono-xs muted">STOCK UNDER 5 UNITS</span>
+          </article>
+        </div>
 
-        <div id="vrAuthError" class="vr-auth-error" role="alert"></div>
+        <div class="rc-card" style="margin-top:20px;">
+          <div class="rc-card-head">
+            <h2 class="rc-card-title">Recent 5 Orders</h2>
+            <button type="button" class="rc-link-btn mono-xs" onclick="switchAdminTab('orders')">VIEW ALL ORDERS &rarr;</button>
+          </div>
+          <div id="recentOrdersList" class="rc-recent-list"></div>
+        </div>
+      </section>
 
-        <label class="vr-check-row vr-age-gate-row">
-          <input id="vrAgeCheck" type="checkbox" />
-          <span>I confirm I am of legal drinking age (21+ in the Philippines).</span>
+      <!-- TAB 2: ORDERS -->
+      <section id="adminTab-orders" class="rc-panel">
+        <div class="rc-panel-head">
+          <div>
+            <span class="mono-xs accent-amber">TAB 02 // FULFILLMENT</span>
+            <h1 class="rc-title serif-brand">Orders</h1>
+          </div>
+        </div>
+
+        <div class="rc-card">
+          <div class="rc-table-wrap">
+            <table class="rc-table">
+              <thead>
+                <tr>
+                  <th>ORDER</th>
+                  <th>CUSTOMER</th>
+                  <th>DRINKS ORDERED</th>
+                  <th>DELIVERY ADDRESS</th>
+                  <th>TOTAL (₱)</th>
+                  <th>STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: DRINKS -->
+      <section id="adminTab-drinks" class="rc-panel">
+        <div class="rc-panel-head">
+          <div>
+            <span class="mono-xs accent-amber">TAB 03 // MENU INVENTORY</span>
+            <h1 class="rc-title serif-brand">Drinks</h1>
+          </div>
+          <button type="button" id="addDrinkBtn" class="rc-btn-crimson" onclick="openDrinkModal()">+ ADD DRINK</button>
+        </div>
+
+        <div id="adminDrinksList" class="rc-drinks-list"></div>
+      </section>
+    </div>
+
+    <!-- Add / Edit Drink Modal -->
+    <div id="drinkModal" class="rc-modal" hidden role="dialog" aria-modal="true" aria-label="Add or Edit Drink">
+      <div class="rc-modal-backdrop" onclick="closeDrinkModal()"></div>
+      <form id="drinkForm" class="rc-modal-panel">
+        <div class="rc-modal-head">
+          <h3 id="drinkModalTitle" class="serif-brand">Add Drink</h3>
+          <button type="button" class="vr-close-btn" onclick="closeDrinkModal()" aria-label="Close">&#10005;</button>
+        </div>
+
+        <input type="hidden" id="drinkId" />
+
+        <label class="rc-field">
+          <span class="mono-xs muted">DRINK NAME</span>
+          <input id="drinkName" type="text" class="rc-input" required placeholder="e.g., Obsidian Draft Craft Beer" />
         </label>
 
-        <button id="vrGoogleBtn" class="vr-google-pill-btn" type="button">
-          <svg class="vr-google-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/>
-            <path fill="#FBBC05" d="M5.28 14.29a7.2 7.2 0 0 1 0-4.58v-3.1H1.28a12 12 0 0 0 0 10.78l4-3.1z"/>
-            <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1c.95-2.84 3.6-4.95 6.72-4.95z"/>
-          </svg>
-          <span id="vrGoogleBtnText">Continue with Google</span>
-        </button>
+        <div class="rc-field-row">
+          <label class="rc-field">
+            <span class="mono-xs muted">CATEGORY</span>
+            <select id="drinkCategory" class="rc-input">
+              <option value="Beer">Beer</option>
+              <option value="Cocktail">Cocktail</option>
+              <option value="Spirit">Spirit</option>
+            </select>
+          </label>
 
-        <p class="vr-auth-footnote mono-micro">
-          GOOGLE AUTHENTICATION ONLY &bull; 21+ VERIFIED
-        </p>
+          <label class="rc-field">
+            <span class="mono-xs muted">PRICE (₱ PHP)</span>
+            <input id="drinkPrice" type="number" min="0" step="5" class="rc-input" required placeholder="385" />
+          </label>
 
-        <!-- Localhost-only Dev Mode helpers for verifying Admin unlock vs Non-Admin restriction -->
-        <div id="vrDevAuthStrip" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(244,240,232,0.1);">
-          <button type="button" id="vrDevAdminBtn" class="vr-dev-guest-btn" style="color:#C7FF4E; margin-top:0;">
-            Local Dev: Sign in as Admin (fredthomasmandaya123@gmail.com)
-          </button>
-          <button type="button" id="vrDevGuestBtn" class="vr-dev-guest-btn">
-            Local Dev: Switch to Non-Admin Guest (guest.visitor@gmail.com)
-          </button>
-        </div>
-      </div>
-
-      <!-- SIGNED-IN ACCOUNT VIEW: Profile Photo, Name, Email & Sign Out -->
-      <div id="vrAuthSignedIn" class="vr-auth-view hidden">
-        <div class="vr-account-card">
-          <img id="vrAccountAvatar" class="vr-account-avatar" src="" alt="Google profile photo" />
-          <div class="vr-account-meta">
-            <span class="vr-account-badge mono-micro">
-              <span class="vr-status-dot"></span> GOOGLE KEYHOLDER &bull; 21+
-            </span>
-            <strong id="vrAccountName" class="vr-account-name">Elena Vance</strong>
-            <span id="vrAccountEmail" class="vr-account-email">elena.vance@gmail.com</span>
-          </div>
+          <label class="rc-field">
+            <span class="mono-xs muted">STOCK</span>
+            <input id="drinkStock" type="number" min="0" step="1" class="rc-input" required placeholder="12" />
+          </label>
         </div>
 
-        <p class="vr-auth-subcopy" style="margin-bottom: 18px;">
-          Your PHP Bar Tab, midnight table passes, and Cebu chilled delivery preferences are synced to your Google account.
-        </p>
-
-        <button id="vrAdminPortalLink" type="button" class="vr-btn-primary hidden" onclick="openAdminDashboard()" style="margin-bottom:10px;">
-          OPEN ROUGE COMMAND
-        </button>
-        <button id="vrSignOutBtn" class="vr-signout-btn" type="button">
-          SIGN OUT OF ROUGE
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div id="vrToast" class="vr-toast" role="status" aria-live="polite"></div>
-
-  <!-- ========================================================================
-       GUESTLIST / KEYHOLDER LOCKER MODAL
-       ======================================================================== -->
-  <div id="conciergeModal" class="arch-modal hidden" role="dialog" aria-modal="true" aria-labelledby="conciergeTitle">
-    <div class="modal-backdrop" onclick="closeConciergeModal()"></div>
-    <div class="modal-panel modal-panel-sm smoked-glass">
-      <button type="button" class="icon-close modal-close-pos" onclick="closeConciergeModal()" aria-label="Close modal">&times;</button>
-      <span id="conciergeEyebrow" class="mono-xs accent-absinthe">GUESTLIST // DOOR ACCESS</span>
-      <h3 id="conciergeTitle" class="modal-title">Join Guestlist</h3>
-      <p id="conciergeDesc" class="muted" style="font-size:0.9rem; margin:0 0 1.25rem;"></p>
-      <form id="conciergeForm" class="concierge-form" onsubmit="handleConciergeSubmit(event)">
-        <input type="text" id="conciergeName" class="arch-input" placeholder="Full Name" required />
-        <input type="email" id="conciergeEmail" class="arch-input" placeholder="Email Address" required />
-        <input type="text" id="conciergeHandle" class="arch-input" placeholder="Instagram / Referral (Optional)" />
-        <button type="submit" id="conciergeSubmitBtn" class="btn-magnetic btn-vermilion" style="width:100%; justify-content:center;">
-          REQUEST ENTRY PASS
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       SECTION 6: SLIDE-OVER "BAR TAB" CART DRAWER (MINIMALIST RECEIPT LEDGER)
-       ======================================================================== -->
-  <aside id="barTabDrawer" class="bar-tab-drawer" aria-hidden="true" aria-label="Bar Tab Cart">
-    <div class="drawer-backdrop" onclick="toggleBarTab(false)"></div>
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <div>
-          <span class="mono-xs accent-amber">LEDGER // ROUGE MANILA</span>
-          <h3>Your Bar Tab</h3>
-        </div>
-        <button type="button" class="icon-close" onclick="toggleBarTab(false)" aria-label="Close bar tab">&times;</button>
-      </div>
-
-      <!-- Fulfillment Mode Switch inside Drawer -->
-      <div class="drawer-fulfill-switch">
-        <button type="button" class="drawer-mode-btn active" data-fulfill="delivery" onclick="setFulfillmentMode('delivery')">
-          <span class="mono-xs">LOCAL 60-MIN DELIVERY</span>
-        </button>
-        <button type="button" class="drawer-mode-btn" data-fulfill="pickup" onclick="setFulfillmentMode('pickup')">
-          <span class="mono-xs">CHILLED AT MY TABLE TONIGHT</span>
-        </button>
-      </div>
-
-      <!-- Free Delivery / Thermal Ice-Pack Progress Bar (₱5,100 Threshold) -->
-      <div class="ice-progress-box">
-        <div class="ice-progress-top mono-xs">
-          <span id="iceProgressText">ADD &#8369;5,100 FOR FREE DELIVERY + THERMAL ICE PACK</span>
-          <span id="iceProgressPct">0%</span>
-        </div>
-        <div class="ice-progress-track">
-          <div id="iceProgressFill" class="ice-progress-fill" style="width: 0%;"></div>
-        </div>
-      </div>
-
-      <!-- Monospace Line Items -->
-      <div id="barTabItems" class="drawer-items"></div>
-
-      <!-- Crystal Ice Upsell Row -->
-      <div id="iceUpsellBox" class="ice-upsell">
-        <div>
-          <span class="mono-xs accent-amber">BARTENDER ESSENTIAL</span>
-          <strong>Hand-Carved Crystal Ice Cubes (6 Blocks)</strong>
-          <span class="mono-xs muted">&#8369;765 &bull; CLEAR SLOW-MELT</span>
-        </div>
-        <button type="button" class="upsell-add-btn mono-xs" onclick="addCrystalIceUpsell()" data-cursor="ADD +">
-          + ADD &#8369;765
-        </button>
-      </div>
-
-      <!-- Ledger Footer & Checkout -->
-      <form id="barTabCheckoutForm" class="drawer-footer" onsubmit="handleTabCheckout(event)">
-        <div class="ledger-totals mono-xs">
-          <div class="ledger-row">
-            <span class="muted">SUBTOTAL</span>
-            <span id="tabSubtotal">&#8369;0</span>
-          </div>
-          <div class="ledger-row">
-            <span class="muted" id="tabDeliveryLabel">60-MIN CHILLED COURIER</span>
-            <span id="tabDeliveryFee">&#8369;0</span>
-          </div>
-          <div class="ledger-row ledger-grand">
-            <span>TOTAL DUE</span>
-            <strong id="tabGrandTotal">&#8369;0</strong>
-          </div>
-        </div>
-
-        <label class="age-check-row">
-          <input type="checkbox" id="tabAgeCheck" checked required />
-          <span class="mono-xs muted">I CONFIRM I AM 21+ OF LEGAL DRINKING AGE</span>
+        <label class="rc-field">
+          <span class="mono-xs muted">IMAGE URL / PATH</span>
+          <input id="drinkImage" type="text" class="rc-input" placeholder="./Image_Websites_Assets/cosmopolitan.jpg" />
         </label>
 
-        <button type="submit" id="tabCheckoutBtn" class="btn-magnetic btn-vermilion" style="width:100%; justify-content:center;" data-cursor="SETTLE">
-          SETTLE BAR TAB
-        </button>
+        <label class="rc-check">
+          <input id="drinkAvailable" type="checkbox" checked />
+          <span>Available for customer ordering</span>
+        </label>
+
+        <div class="rc-modal-actions">
+          <button type="button" class="rc-btn-ghost" onclick="closeDrinkModal()">Cancel</button>
+          <button type="submit" class="rc-btn-crimson">Save Drink</button>
+        </div>
       </form>
     </div>
-  </aside>
+  </section>
 
   <!-- Toast Notifications -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  </div><!-- /#rougeStorefrontRoot -->
-
-  <!-- ========================================================================
-       UNIFIED IN-APP ADMIN WORKSPACE: "ROUGE COMMAND" (MOUNTED INSIDE INDEX.HTML)
-       Hidden & RBAC-locked for all guests; unlocked automatically for admin email
-       ======================================================================== -->
-  <section id="rougeAdminRoot" class="rc-root" hidden aria-label="ROUGE COMMAND Admin Dashboard">
-    <div class="cmd-film-grain" aria-hidden="true"></div>
-<div id="adminShell" class="cmd-shell">
-    <!-- Mobile Sidebar Backdrop -->
-    <div id="sidebarBackdrop" class="sidebar-backdrop hidden" onclick="toggleMobileSidebar(false)"></div>
-
-    <!-- LEFT COLLAPSIBLE SIDEBAR (248px Desktop, Drawer < 1024px) -->
-    <aside id="cmdSidebar" class="cmd-sidebar" aria-label="ROUGE COMMAND Navigation">
-      <div class="sidebar-head">
-        <a href="#overview" class="sidebar-brand" onclick="switchModule('overview'); return false;">
-          <span class="serif-wordmark">ROUGE</span>
-          <span class="mono-xs accent-crimson">// OPS</span>
-        </a>
-        <button type="button" class="icon-btn sidebar-close-mobile" onclick="toggleMobileSidebar(false)" aria-label="Close sidebar">&#10005;</button>
-      </div>
-
-      <nav class="sidebar-nav">
-        <button type="button" class="nav-item active" data-module="overview" onclick="switchModule('overview')">
-          <span class="nav-item-left"><span class="mono-xs nav-num">01</span><span>Tonight's Pulse</span></span>
-          <span class="nav-badge badge-absinthe mono-xs" id="badgeOverview">LIVE</span>
-        </button>
-        <button type="button" class="nav-item" data-module="dispatch" onclick="switchModule('dispatch')">
-          <span class="nav-item-left"><span class="mono-xs nav-num">02</span><span>Order Dispatch</span></span>
-          <span class="nav-badge badge-amber mono-xs" id="badgeDispatch">0</span>
-        </button>
-        <button type="button" class="nav-item" data-module="inventory" onclick="switchModule('inventory')">
-          <span class="nav-item-left"><span class="mono-xs nav-num">03</span><span>Vault Inventory</span></span>
-          <span class="nav-badge badge-crimson mono-xs" id="badgeLowStock">0</span>
-        </button>
-        <button type="button" class="nav-item" data-module="floor" onclick="switchModule('floor')">
-          <span class="nav-item-left"><span class="mono-xs nav-num">04</span><span>VIP Floor Plan</span></span>
-          <span class="nav-badge mono-xs" id="badgeFloor">0/12</span>
-        </button>
-        <button type="button" class="nav-item" data-module="lineup" onclick="switchModule('lineup')">
-          <span class="nav-item-left"><span class="mono-xs nav-num">05</span><span>Club &amp; Storefront</span></span>
-          <span class="nav-badge mono-xs" id="badgeEvents">3</span>
-        </button>
-        <button type="button" class="nav-item" data-module="crm" onclick="switchModule('crm')">
-          <span class="nav-item-left"><span class="mono-xs nav-num">06</span><span>Google Keyholders</span></span>
-          <span class="nav-badge mono-xs" id="badgeMembers">0</span>
-        </button>
-        <button type="button" class="nav-item" data-module="audit" onclick="switchModule('audit')">
-          <span class="nav-item-left"><span class="mono-xs nav-num">07</span><span>Audit &amp; Pricing</span></span>
-          <span class="nav-badge mono-xs" id="badgeAudit">CSV</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <button type="button" id="backToStorefrontBtn" class="storefront-switch-btn mono-xs" onclick="closeAdminDashboard()">
-          <span>&larr; BACK TO STOREFRONT</span>
-        </button>
-        <div class="sidebar-meta mono-xs muted">CEBU SANCTUARY &bull; PHP (&#8369;)</div>
-      </div>
-    </aside>
-
-    <!-- RIGHT WORKSPACE -->
-    <div class="cmd-main">
-      <!-- STICKY TOP COMMAND BAR (64px) -->
-      <header class="cmd-topbar">
-        <div class="topbar-left">
-          <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open navigation">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <line x1="3" y1="7" x2="21" y2="7"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="17" x2="21" y2="17"></line>
-            </svg>
-          </button>
-
-          <button type="button" id="doorsTogglePill" class="doors-pill is-open mono-xs" onclick="toggleClubDoors()">
-            <span class="live-dot"></span>
-            <span id="doorsStatusText">CLUB STATUS: DOORS OPEN</span>
-          </button>
-        </div>
-
-        <div class="topbar-right">
-          <button type="button" class="cmdk-trigger mono-xs" onclick="openCmdPalette()">
-            <span>SEARCH OPS...</span>
-            <kbd>&#8984;K</kbd>
-          </button>
-
-          <div class="revenue-pill mono-xs" title="Live Tonight's PHP Revenue">
-            <span class="muted">TONIGHT</span>
-            <strong id="topbarRevenue" class="accent-absinthe">&#8369;0</strong>
-          </div>
-
-          <button type="button" id="notifBellBtn" class="icon-btn notif-btn" onclick="toggleNotifDrawer(true)" aria-label="Notifications">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
-            <span id="notifUnreadBadge" class="notif-count mono-xs">0</span>
-          </button>
-
-          <div class="admin-avatar-chip" id="adminAvatarChip">
-            <img id="adminChipImg" src="" alt="Admin avatar" />
-            <div class="admin-chip-meta">
-              <span id="adminChipName" class="admin-chip-name">Fred</span>
-              <span class="mono-xs accent-absinthe" style="font-size:9px;">ADMIN</span>
-            </div>
-            <button type="button" class="chip-signout-btn mono-xs" onclick="signOutAdmin()" title="Sign out of ROUGE COMMAND">OUT</button>
-          </div>
-        </div>
-      </header>
-
-      <!-- WORKSPACE CONTENT PANELS -->
-      <main class="cmd-content">
-        <!-- ================================================================
-             MODULE 1: EXECUTIVE OVERVIEW ("TONIGHT'S PULSE")
-             ================================================================ -->
-        <section id="mod-overview" class="cmd-module active" aria-label="Executive Overview">
-          <div class="module-head">
-            <div>
-              <span class="mono-xs accent-amber">01 // EXECUTIVE OVERVIEW</span>
-              <h2 class="module-title">Tonight&rsquo;s Pulse</h2>
-            </div>
-            <div class="module-head-actions">
-              <button type="button" class="btn-ghost-pill mono-xs" onclick="simulateIncomingOrder()">+ SIMULATE LIVE ORDER</button>
-              <button type="button" class="btn-crimson-pill mono-xs" onclick="exportCSV('sales')">EXPORT SALES CSV</button>
-            </div>
-          </div>
-
-          <!-- 4 Live PHP KPI Cards -->
-          <div class="kpi-grid">
-            <article class="kpi-card">
-              <div class="kpi-top">
-                <span class="mono-xs muted">TONIGHT&rsquo;S REVENUE</span>
-                <span class="kpi-delta positive mono-xs">+18.4% VS FRI</span>
-              </div>
-              <div id="kpiRevenue" class="kpi-value mono-num">&#8369;0</div>
-              <svg id="kpiSparkline" class="kpi-sparkline" viewBox="0 0 180 34" preserveAspectRatio="none" aria-hidden="true"></svg>
-            </article>
-
-            <article class="kpi-card">
-              <div class="kpi-top">
-                <span class="mono-xs muted">ACTIVE BAR TABS &amp; DELIVERIES</span>
-                <span class="live-dot"></span>
-              </div>
-              <div id="kpiActiveOrders" class="kpi-value mono-num">0</div>
-              <div id="kpiOrderSplit" class="kpi-sub mono-xs muted">0 Delivery &bull; 0 Club Table</div>
-            </article>
-
-            <article class="kpi-card">
-              <div class="kpi-top">
-                <span class="mono-xs muted">VIP TABLES OCCUPIED</span>
-                <span class="mono-xs accent-crimson">FLOOR LIVE</span>
-              </div>
-              <div id="kpiTables" class="kpi-value mono-num">0 / 12</div>
-              <div id="kpiTableSpend" class="kpi-sub mono-xs muted">Active Min-Spend: &#8369;0</div>
-            </article>
-
-            <article class="kpi-card">
-              <div class="kpi-top">
-                <span class="mono-xs muted">LIVE GOOGLE KEYHOLDERS</span>
-                <span class="mono-xs accent-absinthe">21+ VERIFIED</span>
-              </div>
-              <div id="kpiMembers" class="kpi-value mono-num">0</div>
-              <div id="kpiMemberSub" class="kpi-sub mono-xs muted">0 Black Card &bull; 0 Keyholders</div>
-            </article>
-          </div>
-
-          <!-- Revenue Chart + Top Performing Pours -->
-          <div class="overview-split">
-            <article class="glass-panel chart-panel">
-              <div class="panel-head">
-                <div>
-                  <span class="mono-xs muted">REVENUE &amp; POUR VELOCITY</span>
-                  <h3 class="panel-title">Live PHP Earnings Stream</h3>
-                </div>
-                <div class="chart-controls">
-                  <div class="seg-group" id="chartRangeGroup">
-                    <button type="button" class="seg-btn active mono-xs" data-range="hourly" onclick="setChartRange('hourly')">TONIGHT</button>
-                    <button type="button" class="seg-btn mono-xs" data-range="weekly" onclick="setChartRange('weekly')">7 NIGHTS</button>
-                  </div>
-                  <div class="seg-group" id="chartChannelGroup">
-                    <button type="button" class="seg-btn active mono-xs" data-channel="all" onclick="setChartChannel('all')">ALL</button>
-                    <button type="button" class="seg-btn mono-xs" data-channel="delivery" onclick="setChartChannel('delivery')">60-MIN</button>
-                    <button type="button" class="seg-btn mono-xs" data-channel="table" onclick="setChartChannel('table')">TABLE</button>
-                  </div>
-                </div>
-              </div>
-              <div class="chart-stage" id="revenueChartStage">
-                <svg id="revenueChartSvg" class="revenue-svg" viewBox="0 0 720 250" preserveAspectRatio="none"></svg>
-                <div id="chartTooltip" class="chart-tooltip hidden mono-xs"></div>
-              </div>
-              <div class="chart-legend mono-xs muted">
-                <span><i class="legend-dot dot-crimson"></i> Club Table Service</span>
-                <span><i class="legend-dot dot-amber"></i> 60-Min Chilled Delivery</span>
-              </div>
-            </article>
-
-            <article class="glass-panel">
-              <div class="panel-head">
-                <div>
-                  <span class="mono-xs muted">BESTSELLERS</span>
-                  <h3 class="panel-title">Top Performing Pours</h3>
-                </div>
-              </div>
-              <div id="topPoursList" class="top-pours-list"></div>
-            </article>
-          </div>
-
-          <!-- Live Activity Feed -->
-          <article class="glass-panel">
-            <div class="panel-head">
-              <div>
-                <span class="mono-xs accent-absinthe">LIVE STREAM</span>
-                <h3 class="panel-title">Real-Time Venue Activity</h3>
-              </div>
-              <button type="button" class="btn-ghost-pill mono-xs" onclick="switchModule('audit')">FULL AUDIT LOG &rarr;</button>
-            </div>
-            <div id="overviewActivityFeed" class="activity-feed"></div>
-          </article>
-        </section>
-
-        <!-- ================================================================
-             MODULE 2: LIVE ORDER & BAR TAB DISPATCH (KANBAN + LIST TOGGLE)
-             ================================================================ -->
-        <section id="mod-dispatch" class="cmd-module" aria-label="Order Dispatch">
-          <div class="module-head">
-            <div>
-              <span class="mono-xs accent-amber">02 // ORDER &amp; BAR TAB DISPATCH</span>
-              <h2 class="module-title">Live Fulfillment Pipeline</h2>
-            </div>
-            <div class="module-head-actions">
-              <div class="seg-group">
-                <button type="button" class="seg-btn active mono-xs" data-dispatch-view="kanban" onclick="setDispatchView('kanban')">KANBAN</button>
-                <button type="button" class="seg-btn mono-xs" data-dispatch-view="list" onclick="setDispatchView('list')">LIST</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="filter-bar" id="dispatchFilters">
-            <button type="button" class="filter-pill active mono-xs" data-filter="ALL" onclick="setDispatchFilter('ALL')">ALL</button>
-            <button type="button" class="filter-pill mono-xs" data-filter="delivery" onclick="setDispatchFilter('delivery')">60-MIN DELIVERY</button>
-            <button type="button" class="filter-pill mono-xs" data-filter="pickup" onclick="setDispatchFilter('pickup')">CHILLED AT TABLE</button>
-            <button type="button" class="filter-pill mono-xs" data-filter="PAID" onclick="setDispatchFilter('PAID')">PAID</button>
-            <button type="button" class="filter-pill mono-xs" data-filter="PENDING" onclick="setDispatchFilter('PENDING')">PENDING</button>
-          </div>
-
-          <div id="dispatchBoard" class="kanban-board"></div>
-        </section>
-
-        <!-- ================================================================
-             MODULE 3: SPIRITS, COCKTAILS & BEER VAULT INVENTORY (FULL CRUD)
-             ================================================================ -->
-        <section id="mod-inventory" class="cmd-module" aria-label="Vault Inventory">
-          <div class="module-head">
-            <div>
-              <span class="mono-xs accent-amber">03 // VAULT INVENTORY (FULL CRUD)</span>
-              <h2 class="module-title">Spirits, Cocktails &amp; Cold Beer</h2>
-            </div>
-            <div class="module-head-actions">
-              <input type="search" id="invSearchInput" class="cmd-input" placeholder="Filter by drink or SKU..." oninput="renderInventory()" />
-              <button type="button" class="btn-crimson-pill mono-xs" onclick="openDrinkModal()">+ ADD DRINK</button>
-            </div>
-          </div>
-
-          <div class="glass-panel table-panel">
-            <div class="table-scroll">
-              <table class="cmd-table">
-                <thead>
-                  <tr class="mono-xs muted">
-                    <th>DRINK &amp; SKU</th>
-                    <th>CATEGORY</th>
-                    <th>PRICE (&#8369;)</th>
-                    <th>STOCK</th>
-                    <th>STATUS</th>
-                    <th>ACTIONS</th>
-                  </tr>
-                </thead>
-                <tbody id="inventoryTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================================================================
-             MODULE 4: INTERACTIVE VIP CLUB FLOOR PLAN & TABLE RESERVATIONS
-             ================================================================ -->
-        <section id="mod-floor" class="cmd-module" aria-label="VIP Floor Plan">
-          <div class="module-head">
-            <div>
-              <span class="mono-xs accent-amber">04 // INTERACTIVE FLOOR MAP</span>
-              <h2 class="module-title">VIP Club Floor &amp; Reservations</h2>
-            </div>
-            <div class="floor-legend mono-xs">
-              <span><i class="legend-dot dot-open"></i> AVAILABLE</span>
-              <span><i class="legend-dot dot-amber"></i> RESERVED</span>
-              <span><i class="legend-dot dot-crimson"></i> SEATED</span>
-              <span><i class="legend-dot dot-absinthe"></i> MIN SPEND MET</span>
-            </div>
-          </div>
-
-          <div class="floor-split">
-            <div class="glass-panel floor-map-panel">
-              <div class="dj-booth-bar mono-xs">ANALOG DJ BOOTH &bull; KLIPSCHORN SOUND WALL</div>
-
-              <div class="floor-zone">
-                <div class="zone-label mono-xs muted">ZONE 01 // MAIN FLOOR (&#8369;15,315 MIN)</div>
-                <div class="table-nodes-grid" id="zoneMainFloor"></div>
-              </div>
-
-              <div class="floor-zone">
-                <div class="zone-label mono-xs muted">ZONE 02 // VELVET BOOTH (&#8369;22,330 MIN)</div>
-                <div class="table-nodes-grid zone-5" id="zoneVelvetBooth"></div>
-              </div>
-
-              <div class="floor-zone">
-                <div class="zone-label mono-xs muted">ZONE 03 // PRIVATE CELLAR (&#8369;41,475 MIN)</div>
-                <div class="table-nodes-grid zone-3" id="zonePrivateCellar"></div>
-              </div>
-            </div>
-
-            <aside class="glass-panel table-inspector" id="tableInspector">
-              <!-- Populated when clicking any table node -->
-            </aside>
-          </div>
-        </section>
-
-        <!-- ================================================================
-             MODULE 5: CLUB NIGHTS, DJ LINEUP & STOREFRONT EXPERIENCE CONTROL
-             ================================================================ -->
-        <section id="mod-lineup" class="cmd-module" aria-label="Club Nights and Storefront Controls">
-          <div class="module-head">
-            <div>
-              <span class="mono-xs accent-amber">05 // PROGRAMMING &amp; LIVE SITE CONTROLS</span>
-              <h2 class="module-title">Club Nights &amp; Storefront Sync</h2>
-            </div>
-            <button type="button" class="btn-crimson-pill mono-xs" onclick="openEventModal()">+ ADD CLUB NIGHT</button>
-          </div>
-
-          <div class="lineup-split">
-            <article class="glass-panel">
-              <div class="panel-head">
-                <div>
-                  <span class="mono-xs muted">UPCOMING CALENDAR</span>
-                  <h3 class="panel-title">DJ Lineup &amp; Club Nights</h3>
-                </div>
-              </div>
-              <div id="eventsList" class="events-admin-list"></div>
-            </article>
-
-            <form id="storefrontControlForm" class="glass-panel control-form" onsubmit="saveStorefrontControls(event)">
-              <div class="panel-head">
-                <div>
-                  <span class="mono-xs accent-absinthe">REAL-TIME SYNC TO INDEX.HTML</span>
-                  <h3 class="panel-title">Live Storefront Controls</h3>
-                </div>
-              </div>
-
-              <div class="form-field">
-                <label class="mono-xs muted" for="ctrlHeaderBanner">TOP HEADER STATUS BANNER</label>
-                <input type="text" id="ctrlHeaderBanner" class="cmd-input full" required />
-              </div>
-
-              <div class="form-field">
-                <label class="mono-xs muted" for="ctrlMarquee">KINETIC CLUB MARQUEE TEXT</label>
-                <textarea id="ctrlMarquee" class="cmd-input full" rows="3" required></textarea>
-              </div>
-
-              <div class="toggle-row">
-                <div>
-                  <strong>Opening Creation of ROUGE Cutscene</strong>
-                  <span class="mono-xs muted" id="ctrlCutsceneLabel">ENABLED (FULL 4-ACT INTRO)</span>
-                </div>
-                <button type="button" id="ctrlCutsceneBtn" class="switch-pill active mono-xs" onclick="toggleCutsceneSetting()">ENABLED</button>
-              </div>
-
-              <div class="toggle-row">
-                <div>
-                  <strong>Storefront Online Ordering</strong>
-                  <span class="mono-xs muted" id="ctrlDeliveryLabel">ACCEPTING 60-MIN DELIVERIES</span>
-                </div>
-                <button type="button" id="ctrlDeliveryBtn" class="switch-pill active mono-xs" onclick="toggleDeliverySetting()">OPEN</button>
-              </div>
-
-              <button type="submit" class="btn-crimson-pill mono-xs full-btn">PUSH LIVE TO STOREFRONT</button>
-            </form>
-          </div>
-        </section>
-
-        <!-- ================================================================
-             MODULE 6: GOOGLE KEYHOLDERS & VIP MEMBER CRM
-             ================================================================ -->
-        <section id="mod-crm" class="cmd-module" aria-label="Google Keyholders CRM">
-          <div class="module-head">
-            <div>
-              <span class="mono-xs accent-amber">06 // GOOGLE KEYHOLDER CRM</span>
-              <h2 class="module-title">Authenticated VIP Members</h2>
-            </div>
-            <div class="module-head-actions">
-              <input type="search" id="crmSearchInput" class="cmd-input" placeholder="Search name, email, locker..." oninput="renderMembers()" />
-              <button type="button" class="btn-ghost-pill mono-xs" onclick="exportCSV('guestlist')">EXPORT VIP CSV</button>
-            </div>
-          </div>
-
-          <div class="glass-panel table-panel">
-            <div class="table-scroll">
-              <table class="cmd-table">
-                <thead>
-                  <tr class="mono-xs muted">
-                    <th>GOOGLE KEYHOLDER</th>
-                    <th>TIER</th>
-                    <th>LOCKER #</th>
-                    <th>ORDERS</th>
-                    <th>LIFETIME SPEND</th>
-                    <th>ACTIONS</th>
-                  </tr>
-                </thead>
-                <tbody id="membersTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================================================================
-             MODULE 7: AUDIT LOGS, PRICING RULES & EXPORT CENTER
-             ================================================================ -->
-        <section id="mod-audit" class="cmd-module" aria-label="Audit Logs and Pricing Rules">
-          <div class="module-head">
-            <div>
-              <span class="mono-xs accent-amber">07 // FINANCIAL SETTINGS &amp; COMPLIANCE</span>
-              <h2 class="module-title">Pricing Rules, Exports &amp; Audit Log</h2>
-            </div>
-          </div>
-
-          <div class="audit-top-grid">
-            <form id="pricingRulesForm" class="glass-panel control-form" onsubmit="savePricingRules(event)">
-              <div class="panel-head">
-                <div>
-                  <span class="mono-xs muted">GLOBAL PHP CURRENCY RULES</span>
-                  <h3 class="panel-title">Delivery &amp; Table Minimums</h3>
-                </div>
-              </div>
-
-              <div class="form-grid-3">
-                <div class="form-field">
-                  <label class="mono-xs muted" for="ruleFreeThreshold">FREE DELIVERY (&#8369;)</label>
-                  <input type="number" id="ruleFreeThreshold" class="cmd-input full" min="0" step="5" required />
-                </div>
-                <div class="form-field">
-                  <label class="mono-xs muted" for="ruleDeliveryFee">LOCAL FEE (&#8369;)</label>
-                  <input type="number" id="ruleDeliveryFee" class="cmd-input full" min="0" step="5" required />
-                </div>
-                <div class="form-field">
-                  <label class="mono-xs muted" for="ruleVipMin">VIP TABLE MIN (&#8369;)</label>
-                  <input type="number" id="ruleVipMin" class="cmd-input full" min="0" step="5" required />
-                </div>
-              </div>
-
-              <div class="payment-toggles">
-                <label class="pay-check mono-xs"><input type="checkbox" id="payGcash" /> GCASH</label>
-                <label class="pay-check mono-xs"><input type="checkbox" id="payCard" /> CREDIT / DEBIT CARD</label>
-                <label class="pay-check mono-xs"><input type="checkbox" id="payCod" /> CASH ON DELIVERY</label>
-              </div>
-
-              <button type="submit" class="btn-crimson-pill mono-xs">SAVE FINANCIAL RULES</button>
-            </form>
-
-            <article class="glass-panel export-panel">
-              <div class="panel-head">
-                <div>
-                  <span class="mono-xs muted">1-CLICK CSV EXPORT CENTER</span>
-                  <h3 class="panel-title">Download Operational Reports</h3>
-                </div>
-              </div>
-              <p class="muted" style="font-size:0.86rem; margin:0 0 1rem;">
-                Generate clean UTF-8 CSV spreadsheets with real Philippine Peso (&#8369;) figures for accounting, bar inventory reconciliation, or tonight&rsquo;s door list.
-              </p>
-              <div class="export-actions">
-                <button type="button" class="btn-ghost-pill mono-xs" onclick="exportCSV('sales')">&#8595; PHP SALES REPORT (.CSV)</button>
-                <button type="button" class="btn-ghost-pill mono-xs" onclick="exportCSV('inventory')">&#8595; VAULT INVENTORY SHEET (.CSV)</button>
-                <button type="button" class="btn-ghost-pill mono-xs" onclick="exportCSV('guestlist')">&#8595; VIP KEYHOLDER GUESTLIST (.CSV)</button>
-              </div>
-            </article>
-          </div>
-
-          <article class="glass-panel">
-            <div class="panel-head">
-              <div>
-                <span class="mono-xs muted">IMMUTABLE SECURITY LEDGER</span>
-                <h3 class="panel-title">Security &amp; Activity Audit Log</h3>
-              </div>
-              <div class="filter-bar compact" id="auditFilterBar">
-                <button type="button" class="filter-pill active mono-xs" data-audit="ALL" onclick="setAuditFilter('ALL')">ALL</button>
-                <button type="button" class="filter-pill mono-xs" data-audit="AUTH" onclick="setAuditFilter('AUTH')">AUTH</button>
-                <button type="button" class="filter-pill mono-xs" data-audit="ORDER" onclick="setAuditFilter('ORDER')">ORDER</button>
-                <button type="button" class="filter-pill mono-xs" data-audit="INVENTORY" onclick="setAuditFilter('INVENTORY')">INVENTORY</button>
-                <button type="button" class="filter-pill mono-xs" data-audit="FLOOR" onclick="setAuditFilter('FLOOR')">FLOOR</button>
-                <button type="button" class="filter-pill mono-xs" data-audit="SETTINGS" onclick="setAuditFilter('SETTINGS')">SETTINGS</button>
-              </div>
-            </div>
-            <div id="auditLogList" class="audit-log-list"></div>
-          </article>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       SLIDE-OVER ORDER DETAIL DRAWER + BAR TICKET VIEW
-       ======================================================================== -->
-  <aside id="orderDetailDrawer" class="slide-drawer" aria-hidden="true">
-    <div class="drawer-backdrop" onclick="closeOrderDrawer()"></div>
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <div>
-          <span class="mono-xs accent-amber">ORDER LEDGER</span>
-          <h3 id="drawerOrderId">#RG-0000</h3>
-        </div>
-        <button type="button" class="icon-btn" onclick="closeOrderDrawer()" aria-label="Close order details">&#10005;</button>
-      </div>
-      <div id="orderDrawerBody" class="drawer-body"></div>
-    </div>
-  </aside>
-
-  <!-- ========================================================================
-       REAL-TIME NOTIFICATION BELL DRAWER
-       ======================================================================== -->
-  <aside id="notifDrawer" class="slide-drawer" aria-hidden="true">
-    <div class="drawer-backdrop" onclick="toggleNotifDrawer(false)"></div>
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <div>
-          <span class="mono-xs accent-crimson">LIVE ALERTS</span>
-          <h3>Notifications</h3>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn-ghost-pill mono-xs" onclick="markNotificationsRead()">MARK READ</button>
-          <button type="button" class="icon-btn" onclick="toggleNotifDrawer(false)" aria-label="Close notifications">&#10005;</button>
-        </div>
-      </div>
-      <div id="notifDrawerList" class="drawer-body"></div>
-    </div>
-  </aside>
-
-  <!-- ========================================================================
-       ADD / EDIT DRINK MODAL (INVENTORY CRUD)
-       ======================================================================== -->
-  <div id="drinkModal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-labelledby="drinkModalTitle">
-    <div class="modal-backdrop" onclick="closeDrinkModal()"></div>
-    <div class="modal-panel">
-      <div class="modal-head">
-        <div>
-          <span class="mono-xs accent-amber">VAULT CATALOG CRUD</span>
-          <h3 id="drinkModalTitle">Add New Drink</h3>
-        </div>
-        <button type="button" class="icon-btn" onclick="closeDrinkModal()" aria-label="Close drink modal">&#10005;</button>
-      </div>
-
-      <form id="drinkForm" class="drink-form" onsubmit="handleDrinkSubmit(event)">
-        <input type="hidden" id="drinkId" />
-        <div class="form-grid-2">
-          <div class="form-field">
-            <label class="mono-xs muted" for="drinkName">DRINK NAME</label>
-            <input type="text" id="drinkName" class="cmd-input full" placeholder="Smoked Hinoki Old Fashioned" required />
-          </div>
-          <div class="form-field">
-            <label class="mono-xs muted" for="drinkCategory">CATEGORY</label>
-            <select id="drinkCategory" class="cmd-input full">
-              <option value="Bottled Cocktails">Bottled Cocktails</option>
-              <option value="Rare Spirits">Rare Spirits</option>
-              <option value="Cold Beer">Cold Beer</option>
-              <option value="Club Packs">Club Packs</option>
-              <option value="Zero-Proof">Zero-Proof</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-grid-4">
-          <div class="form-field">
-            <label class="mono-xs muted" for="drinkPrice">PRICE (&#8369;)</label>
-            <input type="number" id="drinkPrice" class="cmd-input full" min="0" step="5" value="3065" required />
-          </div>
-          <div class="form-field">
-            <label class="mono-xs muted" for="drinkAbv">ABV %</label>
-            <input type="text" id="drinkAbv" class="cmd-input full" value="24.5% ABV" required />
-          </div>
-          <div class="form-field">
-            <label class="mono-xs muted" for="drinkVolume">VOLUME</label>
-            <input type="text" id="drinkVolume" class="cmd-input full" value="500ML" required />
-          </div>
-          <div class="form-field">
-            <label class="mono-xs muted" for="drinkStock">STOCK QTY</label>
-            <input type="number" id="drinkStock" class="cmd-input full" min="0" value="12" required />
-          </div>
-        </div>
-
-        <div class="form-grid-3">
-          <div class="form-field">
-            <label class="mono-xs muted" for="drinkBatch">BATCH #</label>
-            <input type="text" id="drinkBatch" class="cmd-input full" value="BATCH 024" />
-          </div>
-          <div class="form-field">
-            <label class="mono-xs muted" for="drinkGlow">AMBIENT GLOW HEX</label>
-            <div class="glow-picker">
-              <input type="color" id="drinkGlow" value="#D49B4B" />
-              <span id="drinkGlowHex" class="mono-xs">#D49B4B</span>
-            </div>
-          </div>
-          <div class="form-field">
-            <label class="mono-xs muted" for="drinkImage">IMAGE ASSET</label>
-            <select id="drinkImage" class="cmd-input full" onchange="updateDrinkImgPreview()">
-              <option value="./Image_Websites_Assets/quadro-whisky.jpg">quadro-whisky.jpg</option>
-              <option value="./Image_Websites_Assets/cosmopolitan.jpg">cosmopolitan.jpg</option>
-              <option value="./Image_Websites_Assets/pink-champagne.jpg">pink-champagne.jpg</option>
-              <option value="./Image_Websites_Assets/vinyl-tray-cocktails.jpg">vinyl-tray-cocktails.jpg</option>
-              <option value="./Image_Websites_Assets/chilled-ice-bucket.jpg">chilled-ice-bucket.jpg</option>
-              <option value="./Image_Websites_Assets/whiskey-bottle-art.jpg">whiskey-bottle-art.jpg</option>
-              <option value="./Image_Websites_Assets/grapefruit-coupe-art.jpg">grapefruit-coupe-art.jpg</option>
-              <option value="./Image_Websites_Assets/crimson-table-toast.jpg">crimson-table-toast.jpg</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="sliders-preview-grid">
-          <div class="flavor-sliders">
-            <label class="slider-row mono-xs"><span>SMOKY</span><input type="range" id="slSmoky" min="0" max="100" value="65" /><span id="slSmokyVal">65</span></label>
-            <label class="slider-row mono-xs"><span>BITTER</span><input type="range" id="slBitter" min="0" max="100" value="55" /><span id="slBitterVal">55</span></label>
-            <label class="slider-row mono-xs"><span>CITRUS</span><input type="range" id="slCitrus" min="0" max="100" value="70" /><span id="slCitrusVal">70</span></label>
-            <label class="slider-row mono-xs"><span>BOTANICAL</span><input type="range" id="slBotanical" min="0" max="100" value="60" /><span id="slBotanicalVal">60</span></label>
-          </div>
-          <div class="drink-img-preview">
-            <img id="drinkPreviewImg" src="./Image_Websites_Assets/quadro-whisky.jpg" alt="Drink preview" />
-          </div>
-        </div>
-
-        <div class="modal-actions">
-          <button type="button" class="btn-ghost-pill mono-xs" onclick="closeDrinkModal()">CANCEL</button>
-          <button type="submit" class="btn-crimson-pill mono-xs">SAVE TO VAULT</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       ADD / EDIT CLUB NIGHT MODAL
-       ======================================================================== -->
-  <div id="eventModal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
-    <div class="modal-backdrop" onclick="closeEventModal()"></div>
-    <div class="modal-panel modal-sm">
-      <div class="modal-head">
-        <div>
-          <span class="mono-xs accent-amber">CLUB PROGRAMMING</span>
-          <h3 id="eventModalTitle">Schedule Club Night</h3>
-        </div>
-        <button type="button" class="icon-btn" onclick="closeEventModal()" aria-label="Close event modal">&#10005;</button>
-      </div>
-      <form id="eventForm" class="drink-form" onsubmit="handleEventSubmit(event)">
-        <input type="hidden" id="evId" />
-        <div class="form-field">
-          <label class="mono-xs muted" for="evTitle">EVENT TITLE</label>
-          <input type="text" id="evTitle" class="cmd-input full" placeholder="FRI — RESIDENT NIGHT" required />
-        </div>
-        <div class="form-grid-2">
-          <div class="form-field">
-            <label class="mono-xs muted" for="evDj">HEADLINER / DJ</label>
-            <input type="text" id="evDj" class="cmd-input full" placeholder="DJ KENJI SATO" required />
-          </div>
-          <div class="form-field">
-            <label class="mono-xs muted" for="evDate">DATE</label>
-            <input type="text" id="evDate" class="cmd-input full" placeholder="FRI 05 DEC" required />
-          </div>
-        </div>
-        <div class="form-grid-2">
-          <div class="form-field">
-            <label class="mono-xs muted" for="evTime">DOOR HOURS</label>
-            <input type="text" id="evTime" class="cmd-input full" value="22:00 – 04:00" required />
-          </div>
-          <div class="form-field">
-            <label class="mono-xs muted" for="evMin">MIN SPEND (&#8369;)</label>
-            <input type="number" id="evMin" class="cmd-input full" value="22330" min="0" step="5" required />
-          </div>
-        </div>
-        <div class="form-field">
-          <label class="mono-xs muted" for="evDesc">PROGRAM NOTES</label>
-          <textarea id="evDesc" class="cmd-input full" rows="2" placeholder="Vinyl dub plates &amp; smoked hinoki pours"></textarea>
-        </div>
-        <label class="pay-check mono-xs"><input type="checkbox" id="evFeatured" checked /> FEATURED ON STOREFRONT</label>
-        <div class="modal-actions">
-          <button type="button" class="btn-ghost-pill mono-xs" onclick="closeEventModal()">CANCEL</button>
-          <button type="submit" class="btn-crimson-pill mono-xs">SAVE EVENT</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       ⌘K COMMAND PALETTE MODAL
-       ======================================================================== -->
-  <div id="cmdPalette" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Quick Command Search">
-    <div class="modal-backdrop" onclick="closeCmdPalette()"></div>
-    <div class="palette-panel">
-      <div class="palette-input-row">
-        <span class="mono-xs accent-crimson">&#8984;K</span>
-        <input type="text" id="cmdPaletteInput" class="palette-input" placeholder="Jump to module, #RG-0419, Table B2, Quadro Whisky..." oninput="renderCmdPaletteResults()" />
-        <button type="button" class="icon-btn" onclick="closeCmdPalette()" aria-label="Close search">ESC</button>
-      </div>
-      <div id="cmdPaletteResults" class="palette-results"></div>
-    </div>
-  </div>
-
-  <!-- Obsidian Toast Stack -->
-  <div id="adminToasts" class="toast-stack" aria-live="polite"></div>
-  </section>
-
-  <!-- Supabase JS v2 (Live Google OAuth for ROUGE Keyholder Access) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-  <script>
-    window.ROUGE_SUPABASE_URL = "https://qjjscoogjvgzepdkgxmx.supabase.co";
-    window.ROUGE_SUPABASE_KEY = "sb_publishable_eAq-nYnrTRtgLk_858CLow_t310cQYH";
-    if (window.supabase && typeof window.supabase.createClient === "function") {
-      window.supabaseClient = window.supabase.createClient(
-        window.ROUGE_SUPABASE_URL,
-        window.ROUGE_SUPABASE_KEY,
-        {
-          auth: {
-            persistSession: true,
-            autoRefreshToken: true,
-            detectSessionInUrl: true
-          }
-        }
-      );
-    }
-  </script>
+  <!-- Supabase JS SDK + Modular ROUGE Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="src/assetsMap.js"></script>
   <script src="src/rougeStore.js"></script>
   <script src="app.js"></script>
-  <script src="src/peepholeCutscene.js"></script>
   <script src="admin.js"></script>
+  <script src="src/peepholeCutscene.js"></script>
 </body>
 </html>
