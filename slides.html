@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROUGE — Interactive Presentation Deck (10 Slides)</title>
-  <meta name="description" content="Interactive 10-slide presentation deck for ROUGE — In-Club Beer Ordering (Cash at Table), 3-Tab Admin, and 4-Table Supabase Schema." />
+  <title>ROUGE — Interactive Presentation Deck (8 Slides)</title>
+  <meta name="description" content="Interactive 8-slide presentation deck for ROUGE — In-Club Beer Ordering (Cash at Table), 3-Tab Admin, and 4-Table Supabase Schema." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -526,7 +526,7 @@
     <div class="deck-dots" id="deckDots" aria-label="Slide progress"></div>
 
     <div class="deck-bar-right">
-      <span id="deckCounter" class="deck-counter">01 / 10</span>
+      <span id="deckCounter" class="deck-counter">01 / 08</span>
       <button type="button" id="notesToggleBtn" class="deck-btn" onclick="toggleNotes()">NOTES (N)</button>
       <button type="button" id="fsToggleBtn" class="deck-btn" onclick="toggleFullscreen()">FULLSCREEN (F)</button>
       <a href="./ROUGE_Presentation.pptx" download="ROUGE_Presentation.pptx" class="deck-btn deck-btn-crimson">
@@ -535,343 +535,242 @@
     </div>
   </header>
 
-  <!-- 10 Interactive Slides -->
+    <!-- 8 Concise Interactive Slides -->
   <main class="deck-stage" id="deckStage">
 
     <!-- SLIDE 1: COVER -->
-    <section class="slide is-active" data-notes="OPENING PITCH (0:00 - 0:45)
-• 'ROUGE is an in-club luxury beer ordering web app built for real Philippine Peso commerce.'
-• Guests already seated inside the club browse ice-cold beers on their phone, tap their table (Table 1–12 or Bar Counter), and pay cash when waitstaff arrive.
-• Everything lives on one site (index.html), backed by a clean 4-table Supabase PostgreSQL database with 12 active RLS policies.">
+    <section class="slide is-active" data-notes="COVER PITCH (0:30)
+• ROUGE is an in-club beer ordering web app built for real Philippine Peso (₱) cash-at-table service.
+• Guests browse cold beers, tap Table 1–12 or Bar Counter, sign in with Google, and pay cash when waitstaff arrive.
+• Single unified site backed by 4 normalized Supabase Postgres tables, RLS security, and live Realtime Admin pop-ups.">
       <div class="split-45-55">
         <div>
           <span class="badge-tag b-crimson">IN-CLUB BEER ORDERING &bull; CASH AT TABLE</span>
           <h1 class="cover-wordmark">ROUGE</h1>
           <div class="cover-rule"></div>
-          <p class="cover-lead">Ice-Cold Beer Served Straight to Your Table &mdash; Order on Your Phone, Pay Cash When Served</p>
+          <p class="cover-lead">Ice-Cold Beer Served to Your Table &mdash; Order on Your Phone, Pay Cash When Served</p>
           <p class="slide-sub">
-            Cinematic 4.5s Web Audio opening cutscene, single-site 3-Tab Waitstaff Admin, Google-Only 21+ Login, and a textbook 4-table Supabase PostgreSQL backend.
+            Single-site storefront + 3-Tab Waitstaff Admin, Google-Only 21+ Login, 4-table Supabase PostgreSQL schema with Realtime sync, and Cloudflare Workers edge hosting.
           </p>
           <div class="stat-mini-grid">
             <div class="stat-mini"><strong>&#8369;385+</strong><span>REAL-MONEY PHP</span></div>
-            <div class="stat-mini"><strong class="t-amber">3 TABS</strong><span>IN-APP ADMIN</span></div>
-            <div class="stat-mini"><strong class="t-absinthe">4 TABLES</strong><span>POSTGRES + RLS</span></div>
+            <div class="stat-mini"><strong class="t-amber">3 TABS</strong><span>LIVE ADMIN</span></div>
+            <div class="stat-mini"><strong class="t-absinthe">4 TABLES</strong><span>RLS + REALTIME</span></div>
           </div>
         </div>
         <div>
-          <img class="frame-img b-crimson" src="./assets/slide-hero-live.png" alt="Creation of ROUGE live hero" />
-          <span class="caption">CREATION OF ROUGE HERO &bull; SINGLE-SITE ARCHITECTURE &bull; LIVE ON CLOUDFLARE WORKERS</span>
+          <img class="frame-img b-crimson" src="./assets/slide-hero-live.png" alt="ROUGE Live Production Hero" />
+          <span class="caption">LIVE PRODUCTION HERO &bull; SINGLE-SITE ARCHITECTURE</span>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 2: PRODUCT EVOLUTION -->
-    <section class="slide" data-notes="WHY WE SIMPLIFIED
-• Panels love hearing real engineering tradeoffs.
-• Our first build had home delivery, 7 admin modules, and 9+ database tables — too noisy for someone sitting in a dimly lit nightclub.
-• Stripping it down to pure in-club beer ordering + Cash at Table cut over 4,600 lines of bloat and shrank the database to 4 textbook tables.">
+    <!-- SLIDE 2: STOREFRONT & COLD BEER MENU -->
+    <section class="slide" data-notes="STOREFRONT & CATALOG
+• Every beer loads directly from Supabase public.products with real Postgres UUIDs.
+• Prices are whole-peso integers (int4, CHECK >= 0) with zero $ symbols anywhere.">
       <div class="slide-head">
-        <span class="eyebrow">01 // ITERATIVE ENGINEERING &amp; UX DISCIPLINE</span>
-        <h2 class="slide-title">How We Cut 70% Bloat Into a 2-Second Club Ordering Flow</h2>
-        <p class="slide-sub">Real product engineering is knowing what to remove &mdash; streamlining ROUGE from a heavy multi-module site into pure speed.</p>
-      </div>
-      <div class="grid-2">
-        <article class="card c-crimson">
-          <span class="card-kicker t-crimson">EARLY PROTOTYPE (BLOATED)</span>
-          <h3>Heavy Multi-Mode Site</h3>
-          <ul>
-            <li>Fullscreen hamburger MENU drawer + club ticker</li>
-            <li>Separate <code>admin.html</code> site with 7 heavy modules</li>
-            <li>12-table floor map, DJ lineups, scrolling marquee</li>
-            <li>Home delivery address &amp; phone checkout forms</li>
-            <li>9+ complex database tables hard to explain live</li>
-            <li>Over 7,000 lines of mixed UI and styling code</li>
-          </ul>
-        </article>
-        <article class="card c-absinthe">
-          <span class="card-kicker t-absinthe">FINAL LIVE BUILD (STREAMLINED)</span>
-          <h3>In-Club Cash-at-Table Speed</h3>
-          <ul>
-            <li>Max 3 header pills: <strong>ADMIN</strong>, Google Member, <strong>CART (0)</strong></li>
-            <li>Unified <code>index.html</code> with zero-reload 3-Tab Admin</li>
-            <li>Pure Cold Beer menu with ABV/pour specs &amp; &#8369; PHP prices</li>
-            <li>2-second Table Picker (T1&ndash;T12 / Bar) + Cash at Table</li>
-            <li>Textbook 4-table normalized Postgres schema + 12 RLS</li>
-            <li>Over 4,600 lines of bloat cut &mdash; zero visual clutter</li>
-          </ul>
-        </article>
-      </div>
-      <div class="grid-4">
-        <div class="card c-amber"><span class="card-kicker t-amber">-70% UI CLUTTER</span><p>Cut menus, delivery forms &amp; 4 unused admin tabs</p></div>
-        <div class="card c-amber"><span class="card-kicker t-amber">4,600+ LINES CUT</span><p>Lean, maintainable modular ES6 codebase</p></div>
-        <div class="card c-amber"><span class="card-kicker t-amber">2-SEC CHECKOUT</span><p>Tap beer &rarr; tap Table 04 &rarr; Send Order to Bar</p></div>
-        <div class="card c-amber"><span class="card-kicker t-amber">4 CLEAN TABLES</span><p><code>profiles &rarr; orders &rarr; order_items &larr; products</code></p></div>
-      </div>
-    </section>
-
-    <!-- SLIDE 3: DESIGN SYSTEM & BEER MENU -->
-    <section class="slide" data-notes="DESIGN SYSTEM & BEER MENU
-• Highlight whole-peso int4 storage with CHECK (price_php >= 0) so floating-point rounding bugs cannot happen.
-• Mention live stock deduction on checkout and automatic LOW STOCK alerts below 5 units.">
-      <div class="slide-head">
-        <span class="eyebrow">02 // VISUAL SYSTEM &amp; LOCALIZED COMMERCE</span>
-        <h2 class="slide-title">Obsidian Palette &amp; Pure Ice-Cold Beer Menu (&#8369; PHP)</h2>
-        <p class="slide-sub">Every price is stored as a whole-peso integer (<code>int4, CHECK &gt;= 0</code>) and formatted via <code>Intl.NumberFormat('en-PH')</code> with zero <code>$</code> symbols.</p>
+        <span class="eyebrow">01 // STOREFRONT &amp; LOCALIZED CATALOG</span>
+        <h2 class="slide-title">Dark-Luxury UI &amp; Cold Beer Menu (&#8369; PHP)</h2>
+        <p class="slide-sub">Minimal 3-pill sticky header, zero-file Web Audio opening intro, and whole-peso integer pricing (0 $ symbols).</p>
       </div>
       <div class="split-45-55">
         <article class="card c-amber">
-          <span class="card-kicker t-amber">DARK-LUXURY DESIGN TOKENS</span>
-          <div class="swatch-list" style="margin-top:12px;">
-            <div class="swatch-row"><span class="swatch-dot" style="background:#0A0909"></span><div><strong>#0A0909</strong> Obsidian Pitch &mdash; <span class="t-ash">Canvas + 3% film grain</span></div></div>
-            <div class="swatch-row"><span class="swatch-dot" style="background:#141313"></span><div><strong>#141313</strong> Smoked Glass &mdash; <span class="t-ash">Cards &amp; 400px modal</span></div></div>
-            <div class="swatch-row"><span class="swatch-dot" style="background:#C81D35"></span><div><strong>#C81D35</strong> Rouge Crimson &mdash; <span class="t-ash">CTAs, Admin, Preparing</span></div></div>
-            <div class="swatch-row"><span class="swatch-dot" style="background:#D49B4B"></span><div><strong>#D49B4B</strong> Aged Amber &mdash; <span class="t-ash">Table badges, Pending</span></div></div>
-            <div class="swatch-row"><span class="swatch-dot" style="background:#C7FF4E"></span><div><strong>#C7FF4E</strong> Electric Absinthe &mdash; <span class="t-ash">Cash totals, Served &amp; Paid</span></div></div>
-            <div class="swatch-row"><span class="swatch-dot" style="background:#F4F0E8"></span><div><strong>#F4F0E8</strong> Warm Alabaster &mdash; <span class="t-ash">Editorial serif &amp; primary ink</span></div></div>
+          <span class="card-kicker t-amber">BRAND SYSTEM &amp; INTERFACE</span>
+          <div class="swatch-list" style="margin-bottom:14px;">
+            <div class="swatch-row"><span class="swatch-box" style="background:#0A0909;"></span><strong>#0A0909</strong><span>Obsidian Pitch canvas</span></div>
+            <div class="swatch-row"><span class="swatch-box" style="background:#141313;"></span><strong>#141313</strong><span>Smoked Glass cards &amp; 400px modal</span></div>
+            <div class="swatch-row"><span class="swatch-box" style="background:#C81D35;"></span><strong>#C81D35</strong><span>Rouge Crimson CTAs, active table &amp; delete</span></div>
+            <div class="swatch-row"><span class="swatch-box" style="background:#D49B4B;"></span><strong>#D49B4B</strong><span>Aged Amber table badges, Pending &amp; specs</span></div>
+            <div class="swatch-row"><span class="swatch-box" style="background:#C7FF4E;"></span><strong>#C7FF4E</strong><span>Electric Absinthe cash totals &amp; Served &amp; Paid</span></div>
           </div>
+          <ul>
+            <li>Clean 3-pill sticky header: <strong>ADMIN</strong> (admin-only), <strong>SIGN IN / Member</strong>, <strong>CART (0)</strong>.</li>
+            <li>21+ entry gate with Web Audio intro (zero MP3s) that auto-skips on OAuth return.</li>
+            <li>Real-money <code>Intl.NumberFormat('en-PH')</code> PHP formatting everywhere.</li>
+          </ul>
         </article>
         <article class="card c-absinthe">
-          <span class="card-kicker t-absinthe">LIVE IN-CLUB BEER CATALOG (public.products)</span>
-          <div class="deck-table-wrap">
-            <table class="deck-table">
-              <thead>
-                <tr><th>BEER NAME</th><th>SPECS</th><th class="num">PRICE</th><th class="num">STOCK</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Rouge Gold Lager</td><td class="mono t-ash">4.8% ABV &bull; 330ML</td><td class="mono num t-absinthe">&#8369;385</td><td class="mono num">24</td></tr>
-                <tr><td>Obsidian Draft Craft Beer</td><td class="mono t-ash">5.2% ABV &bull; 500ML</td><td class="mono num t-absinthe">&#8369;415</td><td class="mono num">20</td></tr>
-                <tr><td>Midnight Hazy Citrus IPA</td><td class="mono t-ash">6.4% ABV &bull; 500ML</td><td class="mono num t-absinthe">&#8369;450</td><td class="mono num">16</td></tr>
-                <tr><td>Crimson Velvet Red Ale</td><td class="mono t-ash">5.6% ABV &bull; 500ML</td><td class="mono num t-absinthe">&#8369;480</td><td class="mono num">14</td></tr>
-                <tr><td>Obsidian Nitro Stout</td><td class="mono t-ash">6.8% ABV &bull; 440ML NITRO</td><td class="mono num t-absinthe">&#8369;525</td><td class="mono num t-crimson">4 LOW</td></tr>
-                <tr><td>Chilled 6-Bottle Ice Bucket</td><td class="mono t-ash">5.0% ABV &bull; 6&times;330ML</td><td class="mono num t-absinthe">&#8369;1,980</td><td class="mono num t-crimson">3 LOW</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <span class="card-kicker t-absinthe">LIVE BEER CATALOG (public.products &mdash; REAL UUIDs)</span>
+          <table class="deck-table">
+            <thead>
+              <tr><th>Beer Name</th><th>Specs</th><th class="num">Price</th><th class="num">Stock</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Rouge Gold Lager</td><td class="mono-cell">4.8% ABV &bull; 330ML</td><td class="num price-cell">&#8369;385</td><td class="num mono-cell">24</td></tr>
+              <tr><td>Obsidian Draft Craft Beer</td><td class="mono-cell">5.2% ABV &bull; 500ML</td><td class="num price-cell">&#8369;415</td><td class="num mono-cell">20</td></tr>
+              <tr><td>Midnight Hazy Citrus IPA</td><td class="mono-cell">6.4% ABV &bull; 500ML</td><td class="num price-cell">&#8369;450</td><td class="num mono-cell">16</td></tr>
+              <tr><td>Crimson Velvet Red Ale</td><td class="mono-cell">5.6% ABV &bull; 500ML</td><td class="num price-cell">&#8369;480</td><td class="num mono-cell">14</td></tr>
+              <tr><td>Obsidian Nitro Stout</td><td class="mono-cell">6.8% ABV &bull; 440ML NITRO</td><td class="num price-cell">&#8369;525</td><td class="num low-cell">4 LOW</td></tr>
+              <tr><td>Chilled 6-Bottle Ice Bucket</td><td class="mono-cell">5.0% ABV &bull; 6&times;330ML ICE</td><td class="num price-cell">&#8369;1,980</td><td class="num low-cell">3 LOW</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:12px;">Live stock clamps cart quantities, flags LOW (&lt;5) beers automatically, and deducts atomically in Postgres via <code>decrement_product_stock</code> RPC.</p>
         </article>
       </div>
     </section>
 
-    <!-- SLIDE 4: OPENING CUTSCENE -->
-    <section class="slide" data-notes="CUTSCENE WALKTHROUGH
-• Click [PRESS TO ENTER ROUGE • 21+ • SOUND ON] during the live demo.
-• Zero MP3 audio files — 100% Web Audio API synthesis (55Hz sub-bass, pink-noise pour, ice clink, kick).
-• Once dismissed or skipped, #peepholeOverlay switches to display:none + pointer-events:none so it never blocks header clicks.">
+    <!-- SLIDE 3: CASH-AT-TABLE CART & GOOGLE AUTH -->
+    <section class="slide" data-notes="GUEST FLOW & AUTH
+• Left: Cart Drawer with required Table 1–12 / Bar Counter selector and PAYMENT: CASH AT TABLE notice.
+• Right: 400px centered Google modal with 21+ check and Messenger/Instagram WebView warning.
+• On checkout, cart & card badges reset atomically to 0, and My Orders strictly filters by user_id separating Active vs History.">
       <div class="slide-head">
-        <span class="eyebrow">03 // SIGNATURE MOTION &amp; AUDIO</span>
-        <h2 class="slide-title">The 4.5-Second Creation of ROUGE Opening Cutscene</h2>
-        <p class="slide-sub">Zero-file Web Audio API sound design + real-time HTML5 Canvas fluid optics + GPU-composited choreography.</p>
-      </div>
-      <div class="grid-4">
-        <article class="card c-crimson">
-          <span class="card-kicker t-crimson">00 // VIP DOOR GATE</span>
-          <h3>21+ &amp; Audio Unlock</h3>
-          <ul>
-            <li>Confirms 21+ &amp; unlocks browser audio in one tap</li>
-            <li>ZERO MP3 files: live Web Audio synthesis</li>
-            <li>55 Hz sub-bass, pink-noise pour, ice clink &amp; kick</li>
-          </ul>
-        </article>
-        <article class="card c-amber">
-          <span class="card-kicker t-amber">ACT I&ndash;II // 0.0&ndash;2.0s</span>
-          <h3>Slit &amp; Liquid Canvas</h3>
-          <ul>
-            <li>1px crimson-gold slit opens as clock ticks 21:57 &rarr; 22:00</li>
-            <li>Real-time HTML5 Canvas caustics + ~34 bubbles</li>
-            <li>Precision pour readout climbs smoothly to 100%</li>
-          </ul>
-        </article>
-        <article class="card c-absinthe">
-          <span class="card-kicker t-absinthe">ACT III // 2.0&ndash;2.6s</span>
-          <h3>120ms Strobe Cut</h3>
-          <ul>
-            <li>Four preloaded frames at 120ms &mdash; zero blank flashes</li>
-            <li>3% animated 35mm film grain &amp; vignette</li>
-            <li>Chromatic crimson/absinthe snap into hero stage</li>
-          </ul>
-        </article>
-        <article class="card c-crimson">
-          <span class="card-kicker t-crimson">ACT IV // 2.6&ndash;4.5s</span>
-          <h3>Creation of ROUGE</h3>
-          <ul>
-            <li>Cocktail hand (left) vs. suited watch &amp; beer (right)</li>
-            <li>3D opposing mouse parallax + CTA hover-toast glint</li>
-            <li>Reveals single ORDER BEERS CTA &amp; 3-pill navbar</li>
-          </ul>
-        </article>
-      </div>
-      <div class="code-strip">
-        GPU-ONLY (transform / opacity / clip-path) &nbsp;|&nbsp; DISMISSED: display: none; pointer-events: none; &nbsp;|&nbsp; sessionStorage 0.5s refresh &nbsp;|&nbsp; ESC &amp; prefers-reduced-motion
-      </div>
-    </section>
-
-    <!-- SLIDE 5: IN-CLUB CHECKOUT & GOOGLE MODAL -->
-    <section class="slide" data-notes="GUEST CHECKOUT & GOOGLE LOGIN
-• Guests inside a dark club never type a delivery address or credit card number.
-• They tap T4 (Table 04), sign in with Google (400px centered modal, zero passwords stored), hit SEND ORDER TO BAR, and immediately see #RG-014 + TABLE 04 + Cash Due on Serve.">
-      <div class="slide-head">
-        <span class="eyebrow">04 // GUEST EXPERIENCE &amp; GOOGLE-ONLY AUTH</span>
+        <span class="eyebrow">02 // GUEST EXPERIENCE &amp; GOOGLE-ONLY AUTH</span>
         <h2 class="slide-title">2-Second Cash-at-Table Cart &amp; Centered Google Login</h2>
-        <p class="slide-sub">Live production captures: quick-tap table grid (<code>T1&ndash;T12</code> / Bar Counter) + clean 400px Google-Only 21+ sign-in modal.</p>
+        <p class="slide-sub">Zero delivery addresses, zero passwords, atomic cart reset on submit, and Messenger/Instagram WebView detection.</p>
       </div>
       <div class="grid-2" style="margin-bottom:14px;">
         <div>
           <img class="frame-img b-amber" src="./assets/slide-cart-table.png" alt="Live Production Cart Drawer with Table 4 Selected" />
-          <span class="caption">LIVE PRODUCTION CART: T4 SELECTED &bull; CASH AT TABLE &bull; &#8369;910 DUE</span>
+          <span class="caption">LIVE CART: T4 SELECTED &bull; CASH AT TABLE &bull; &#8369;910 DUE</span>
         </div>
         <div>
           <img class="frame-img b-crimson" src="./assets/slide-google-modal.png" alt="Live Production 400px Centered Google Sign-In Modal" />
-          <span class="caption">LIVE PRODUCTION AUTH: 400px CENTERED GOOGLE MODAL (ZERO PASSWORDS)</span>
+          <span class="caption">LIVE AUTH: 400px GOOGLE MODAL + IN-APP BROWSER GUARD</span>
         </div>
       </div>
       <div class="grid-4">
-        <article class="card c-amber"><span class="card-kicker t-amber">01 // PICK BEERS</span><p>Tap <strong>+ ADD</strong> on cold beers; adjust &minus; / + steppers in Cart.</p></article>
-        <article class="card c-crimson"><span class="card-kicker t-crimson">02 // TAP TABLE</span><p>Required <em>Where are you seated?</em> grid (<strong>T1&ndash;T12 + Bar</strong>).</p></article>
-        <article class="card c-ink"><span class="card-kicker t-ink">03 // GOOGLE 21+</span><p>One-tap <strong>Continue with Google</strong> + 21+ check; no passwords.</p></article>
-        <article class="card c-absinthe"><span class="card-kicker t-absinthe">04 // TABLE TICKET</span><p>Deducts stock &amp; displays <strong>#RG-014 + TABLE 04</strong> + My Orders.</p></article>
+        <article class="card c-amber"><span class="card-kicker t-amber">01 // PICK &amp; TAP TABLE</span><p>Add beers (<code>IN CART</code> badge) &rarr; tap <strong>T1&ndash;T12</strong> or <strong>Bar Counter</strong>.</p></article>
+        <article class="card c-crimson"><span class="card-kicker t-crimson">02 // GOOGLE 21+ GATE</span><p>Real Supabase Google OAuth + Messenger/IG <strong>COPY LINK</strong> guard.</p></article>
+        <article class="card c-ink"><span class="card-kicker t-ink">03 // ATOMIC RESET</span><p>Clears cart, <code>rouge_cart</code> &amp; badges &rarr; shows <strong>#RG-XXXX + &#10005; DISMISS</strong>.</p></article>
+        <article class="card c-absinthe"><span class="card-kicker t-absinthe">04 // MY ORDERS SPLIT</span><p>Separates Active vs History; badge hides when <strong>Served &amp; Paid</strong>.</p></article>
       </div>
     </section>
 
-    <!-- SLIDE 6: WAITSTAFF ADMIN DASHBOARD -->
-    <section class="slide" data-notes="WAITSTAFF ADMIN TOUR
-• Point to the live screenshot: TABLE # is the boldest element on every row so waitstaff know instantly where to walk.
-• Clicking Served & Paid immediately counts that table's cash into TOTAL SALES (PHP) on Overview (verified live jump ₱960 -> ₱1,485).">
+    <!-- SLIDE 4: LIVE 3-TAB WAITSTAFF ADMIN -->
+    <section class="slide" data-notes="WAITSTAFF ADMIN
+• Highlight fetchAllOrdersForAdmin() with NO user_id filter + Supabase Realtime INSERT pop-up toast ('NEW ORDER • TABLE XX • ₱XXX').
+• Highlight 2-tap DELETE -> CONFIRM? (3.5s auto-revert): restores beer stock automatically if Pending/Preparing, and skips restocking if already Served & Paid.">
       <div class="slide-head">
-        <span class="eyebrow">05 // SINGLE-SITE WAITSTAFF ADMIN</span>
-        <h2 class="slide-title">3-Tab In-App Admin Queue &mdash; Live Production Capture</h2>
-        <p class="slide-sub">Auto-unlocks inside <code>index.html</code> ONLY for <code>fredthomasmandaya123@gmail.com</code> with zero reload and instant storefront sync.</p>
+        <span class="eyebrow">03 // REALTIME IN-APP ADMIN</span>
+        <h2 class="slide-title">3-Tab Waitstaff Admin &mdash; Live Orders, Accept &amp; 2-Tap Delete</h2>
+        <p class="slide-sub">Auto-unlocks inside <code>index.html</code> ONLY for <code>fredthomasmandaya123@gmail.com</code> with Realtime cross-user order pop-ups.</p>
       </div>
       <div class="split-60-40">
         <div>
-          <img class="frame-img b-absinthe" src="./assets/slide-admin-orders.png" alt="Waitstaff Admin Orders Queue" />
-          <span class="caption">LIVE CAPTURE: Bold TABLE 04 / TABLE 03 / TABLE 07 / BAR COUNTER badges + 1-click Pending &rarr; Preparing &rarr; Served &amp; Paid</span>
+          <img class="frame-img b-absinthe" src="./assets/slide-admin-orders.png" alt="Live Admin Orders Queue with Refresh and 2-Tap Delete" />
+          <span class="caption">LIVE ADMIN ORDERS: TABLE BADGE &bull; &#8635; REFRESH &bull; ACCEPT &rarr; SERVED &amp; PAID &bull; 2-TAP DELETE</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;">
           <article class="card c-absinthe">
             <span class="card-kicker t-absinthe">TAB 01 // OVERVIEW</span>
-            <p>3 KPI cards: <strong>TOTAL SALES (PHP)</strong> counts cash collected from <em>Served &amp; Paid</em> tables, <strong>TOTAL ORDERS</strong>, <strong>LOW STOCK BEERS</strong> (&lt;5), plus Recent 5 Orders.</p>
+            <p>Live KPIs: <strong>TOTAL SALES (&#8369;)</strong> cash collected from <em>Served &amp; Paid</em>, <strong>TOTAL ORDERS</strong>, <strong>LOW STOCK BEERS</strong> (&lt;5) + Recent 5 Orders.</p>
           </article>
           <article class="card c-amber">
             <span class="card-kicker t-amber">TAB 02 // ORDERS</span>
-            <p>Waitstaff-first 5 columns: bold <strong>TABLE #</strong> badge, Order # &amp; Guest, Beers Ordered, <strong>Cash to Collect (&#8369;)</strong>, and 1-click <strong>Pending &rarr; Preparing &rarr; Served &amp; Paid</strong>.</p>
+            <p>Cross-user live queue (<strong>&#9679; LIVE SUPABASE</strong> + <strong>&#8635; REFRESH</strong>). 1-click <strong>Accept Order &rarr; Mark Served &amp; Paid</strong>, Realtime <code>NEW ORDER</code> toast &amp; 2-tap <strong>DELETE &rarr; CONFIRM?</strong> (auto-restores stock on Pending/Preparing).</p>
           </article>
           <article class="card c-crimson">
             <span class="card-kicker t-crimson">TAB 03 // BEERS</span>
-            <p>Full inventory CRUD: inline &minus; / + stock steppers, <strong>+ ADD BEER</strong>, Edit modal (Name, Specs, PHP Price, Stock, Available), Delete &amp; <strong>&larr; BACK TO STORE</strong>.</p>
+            <p>Full Postgres inventory CRUD: inline &minus; / + stock steppers, <strong>+ ADD BEER</strong>, Edit modal, Delete &amp; <strong>&larr; BACK TO STORE</strong>.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 7: 4-TABLE SUPABASE SCHEMA -->
-    <section class="slide" data-notes="EXPLAINING THE 4 TABLES
-• Walk left to right: profiles (Google users + role) -> orders (order_code, table_number, payment_method='Cash at Table', total_php, status) -> order_items (junction table with quantity & price_php snapshot) <- products (beer menu, specs, price_php, stock).
-• Explain why order_items freezes price_php: if you raise a beer's price next week, past receipts stay accurate.">
+    <!-- SLIDE 5: DATABASE SCHEMA (4 NORMALIZED TABLES) -->
+    <section class="slide" data-notes="DATABASE SCHEMA WALKTHROUGH
+• Walk left-to-right: profiles (Google users + role) -> orders (order_code, user_id, table_number, payment_method='Cash at Table', total_php, status) -> order_items (order_id CASCADE, product_id RESTRICT, quantity, price_php snapshot) <- products (name, category='Beer', specs, price_php, stock, is_available).
+• Explain why order_items freezes price_php: changing menu prices later never alters historical receipts.">
       <div class="slide-head">
-        <span class="eyebrow">06 // DATABASE ARCHITECTURE</span>
-        <h2 class="slide-title">Textbook 4-Table Normalized Supabase PostgreSQL Schema</h2>
-        <p class="slide-sub">Zero redundant tables &mdash; every Primary Key, Foreign Key, integer PHP price, and RLS rule maps cleanly to one job.</p>
+        <span class="eyebrow">04 // DATABASE SCHEMA (SUPABASE POSTGRESQL)</span>
+        <h2 class="slide-title">Textbook 4-Table Normalized Schema &amp; Foreign Keys</h2>
+        <p class="slide-sub">Zero redundant tables &mdash; strict UUID primary keys, whole-peso <code>int4</code> prices, <code>CHECK</code> constraints, and referential integrity.</p>
       </div>
-      <img class="frame-img" src="./ROUGE_Database_Schema.png" alt="4-Table Supabase PostgreSQL Schema Diagram" style="max-height:460px;" />
+      <img class="frame-img" src="./ROUGE_Database_Schema.png" alt="ROUGE 4-Table Supabase PostgreSQL Schema Diagram" style="max-height:460px;background:#0D0C0C;" />
       <div class="code-strip">
-        profiles (1:N) orders [ON DELETE SET NULL] &nbsp;&bull;&nbsp; orders (1:N) order_items [CASCADE] &nbsp;&bull;&nbsp; products (1:N) order_items [RESTRICT + price_php snapshot]
+        profiles (1:N) orders (ON DELETE SET NULL) &nbsp;&bull;&nbsp; orders (1:N) order_items (ON DELETE CASCADE) &nbsp;&bull;&nbsp; products (1:N) order_items (ON DELETE RESTRICT, freezes price_php)
       </div>
     </section>
 
-    <!-- SLIDE 8: SECURITY & 12 RLS POLICIES -->
-    <section class="slide" data-notes="SECURITY DEFENSE
-• If asked 'What if someone opens DevTools or types #command?':
-  Hiding the ADMIN button is only UI polish. PostgreSQL RLS checks the server-signed JWT claim app_metadata.role = 'admin', which users cannot edit or forge (unlike user_metadata).
-• Wrapping auth.uid() and auth.jwt() inside (SELECT ...) eliminated all 19 auth_rls_initplan warnings.">
+    <!-- SLIDE 6: DATABASE SECURITY, RPC & REALTIME -->
+    <section class="slide" data-notes="DATABASE SECURITY & REALTIME
+• No recursive subqueries on profiles (prevents infinite recursion error).
+• Regular customers cannot UPDATE products directly or DELETE any order; stock deduction runs safely through the authenticated-only decrement_product_stock RPC.
+• Cross-user RLS dry-run verified Customer INSERT + RPC + blocked DELETE, and Admin SELECT/UPDATE/DELETE across all users.">
       <div class="slide-head">
-        <span class="eyebrow">07 // SECURITY ARCHITECTURE</span>
-        <h2 class="slide-title">Defense-in-Depth: 12 Active PostgreSQL RLS Policies</h2>
-        <p class="slide-sub">Hiding the ADMIN button is UI polish. Every operational read and write is locked inside PostgreSQL against signed JWT claims.</p>
+        <span class="eyebrow">05 // DATABASE SECURITY &amp; REALTIME</span>
+        <h2 class="slide-title">Non-Recursive RLS, Atomic Stock RPC &amp; Live Sync</h2>
+        <p class="slide-sub">Every table is locked at the PostgreSQL layer using signed JWT claims &mdash; 0 Security Advisor DB warnings, 0 RLS recursion.</p>
       </div>
       <div class="grid-3">
-        <article class="card c-amber">
-          <span class="card-kicker t-amber">LAYER 01 // FRONTEND GUARD</span>
-          <h3>Zero-Leak UI &amp; Router</h3>
+        <article class="card c-absinthe">
+          <span class="card-kicker t-absinthe">01 // NON-RECURSIVE RLS</span>
+          <h3>Signed JWT Access Control</h3>
           <ul>
-            <li>ADMIN pill stays hidden for guests &amp; logged-out users</li>
-            <li>Direct <code>#command</code> / <code>#admin</code> hash attempts strip immediately</li>
-            <li><code>openAdminDashboard()</code> checks role before mounting</li>
-            <li>Fires <code>403 // ADMIN ACCESS REQUIRED</code> toast</li>
+            <li>RLS enabled across all 4 tables (14+ optimized policies)</li>
+            <li>Uses <code>(SELECT auth.uid())</code> &amp; <code>(SELECT auth.jwt())</code> &mdash; 0 initplan warnings</li>
+            <li>Customers: SELECT products; INSERT/SELECT own orders only; DELETE strictly denied</li>
+            <li>Admin (<code>fredthomasmandaya123@gmail.com</code>): full ALL access</li>
+          </ul>
+        </article>
+        <article class="card c-amber">
+          <span class="card-kicker t-amber">02 // TRIGGERS &amp; ATOMIC RPC</span>
+          <h3>Safe Writes &amp; Stock Integrity</h3>
+          <ul>
+            <li><code>on_auth_user_created &rarr; handle_new_user()</code> auto-creates <code>public.profiles</code> on Google signup</li>
+            <li><code>protect_profile_role()</code> blocks non-admin role escalation via JWT</li>
+            <li><code>decrement_product_stock(uuid, qty)</code> SECURITY DEFINER RPC locks row (<code>FOR UPDATE</code>) and deducts atomically</li>
           </ul>
         </article>
         <article class="card c-crimson">
-          <span class="card-kicker t-crimson">LAYER 02 // IDENTITY GATE</span>
-          <h3>Google OAuth + 21+</h3>
+          <span class="card-kicker t-crimson">03 // REALTIME &amp; CROSS-USER</span>
+          <h3>Instant Admin Pop-Up Sync</h3>
           <ul>
-            <li>Zero password fields or stored password hashes</li>
-            <li>Verified Google email &amp; profile via Supabase Auth</li>
-            <li>Mandatory 21+ confirmation checkbox before sign-in</li>
-            <li>DB trigger auto-assigns <code>admin</code> only for whitelisted email</li>
-          </ul>
-        </article>
-        <article class="card c-absinthe">
-          <span class="card-kicker t-absinthe">LAYER 03 // DATABASE LOCK</span>
-          <h3>PostgreSQL RLS + JWT</h3>
-          <ul>
-            <li>RLS enabled on all 4 tables (12 optimized policies)</li>
-            <li>Guests only read/insert own rows via <code>(SELECT auth.uid())</code></li>
-            <li>Admin writes verify immutable <code>app_metadata.role = 'admin'</code></li>
-            <li>0 Security &amp; 0 <code>auth_rls_initplan</code> Advisor warnings</li>
+            <li><code>REPLICA IDENTITY FULL</code> on <code>orders</code> &amp; <code>products</code></li>
+            <li><code>supabase_realtime</code> publication on <code>orders</code>, <code>order_items</code> &amp; <code>products</code></li>
+            <li>Customer filters <code>.eq('user_id', uid)</code>; Admin runs <code>fetchAllOrdersForAdmin()</code></li>
+            <li>Admin receives live <code>NEW ORDER</code> toast &amp; <code>&#8635; REFRESH</code> sync</li>
           </ul>
         </article>
       </div>
       <div class="code-strip">
-        ((SELECT auth.jwt()) -&gt; 'app_metadata' -&gt;&gt; 'role') = 'admin' &nbsp;&nbsp;|&nbsp;&nbsp; Customer Ownership: (SELECT auth.uid()) = user_id
+        lower(coalesce((SELECT auth.jwt()) -&gt;&gt; 'email', '')) = 'fredthomasmandaya123@gmail.com' &nbsp;|&nbsp; Customer: (SELECT auth.uid()) = user_id
       </div>
     </section>
 
-    <!-- SLIDE 9: REAL BUGS SOLVED & QA -->
-    <section class="slide" data-notes="REAL DEBUGGING STORIES
-• Mentioning real bugs you diagnosed and fixed proves engineering authenticity.
-• Highlight the centered 400px Google modal fix (direct child of body, display:none/flex, z-index 1000 header) and the 3-viewport verification (1440x900, 1366x768, 390x844) with 0 console errors.">
+    <!-- SLIDE 7: EDGE ARCHITECTURE & QA -->
+    <section class="slide" data-notes="DEPLOYMENT & QA
+• Cache-busted CSS/JS (?v=20261206-r7) ensures Cloudflare Workers deploys propagate immediately to customer phones.
+• Verified end-to-end with real cross-user Supabase transactions and 3-viewport browser QA.">
       <div class="slide-head">
-        <span class="eyebrow">08 // DEBUGGING &amp; VERIFICATION</span>
-        <h2 class="slide-title">Real Production Bugs Diagnosed &amp; Multi-Viewport QA</h2>
-        <p class="slide-sub">Every production issue uncovered during testing was fixed at its root cause and re-verified live in the browser.</p>
+        <span class="eyebrow">06 // DEPLOYMENT &amp; VERIFICATION</span>
+        <h2 class="slide-title">Git-to-Edge Stack &amp; End-to-End Production QA</h2>
+        <p class="slide-sub">Zero build step: automated GitHub &rarr; Cloudflare Workers edge deploy paired with managed Supabase PostgreSQL.</p>
       </div>
-      <div class="grid-2">
-        <article class="card c-amber"><span class="card-kicker t-amber">BUG 01 // CLOUDFLARE NXDOMAIN</span><p>Diagnosed DNS error via Cloudflare API and resolved registered subdomain <code>rouge.rougefredthomasmandaya123.workers.dev</code>.</p></article>
-        <article class="card c-absinthe"><span class="card-kicker t-absinthe">BUG 02 // SUPABASE RLS INITPLAN</span><p>Performance Advisor flagged 19 <code>auth_rls_initplan</code> warnings &rarr; refactored to <code>((SELECT auth.jwt()) -&gt; ...)</code> dropping warnings to <strong>0</strong>.</p></article>
-        <article class="card c-crimson"><span class="card-kicker t-crimson">BUG 03 // UNCLICKABLE SIGN IN &amp; MODAL</span><p>Moved <code>#rgAuthBackdrop</code> directly under <code>&lt;body&gt;</code>, hard-capped card at <code>400px</code>, raised header to <code>z-index: 1000</code>.</p></article>
-        <article class="card c-ink"><span class="card-kicker t-ink">BUG 04 // CUTSCENE OVERLAY SAFETY</span><p>Forced <code>display: none; pointer-events: none;</code> on dismissed cutscene &amp; decorative layers so header clicks always hit buttons directly.</p></article>
-      </div>
-      <article class="card c-absinthe">
-        <span class="card-kicker t-absinthe">BROWSER VERIFICATION MATRIX (0 JS CONSOLE ERRORS &bull; 0 $ SYMBOLS)</span>
-        <div class="qa-row"><span class="badge-tag">1440&times;900 DESKTOP</span><span class="badge-tag b-absinthe">PASS</span><span>Single-row 3-pill header, dead-centered 400&times;448px Google modal (x=520), 5-col waitstaff queue.</span></div>
-        <div class="qa-row"><span class="badge-tag">1366&times;768 LAPTOP</span><span class="badge-tag b-absinthe">PASS</span><span>Zero wrapping or clipping (maxRight 1297px &le; 1366px), instant 3-tab Admin switching.</span></div>
-        <div class="qa-row"><span class="badge-tag">390&times;844 MOBILE</span><span class="badge-tag b-absinthe">PASS</span><span>Single-row header (maxRight 360px &le; 390px), 358px centered auth card with 16px gutters.</span></div>
-      </article>
-    </section>
-
-    <!-- SLIDE 10: DEPLOYMENT, LIVE DEMO & CLOSING -->
-    <section class="slide" data-notes="CLOSING (5:00)
-• End strong: 'Dark-club craft. Instant cash-at-table ordering. Security enforced at the database.'
-• Click '← LIVE APP' in the top bar right after this slide to jump directly into the live ROUGE demo!
-• Key numbers: 4 tables | 12 RLS policies | 3 Admin tabs | Table 1–12 + Bar Counter | Cash at Table | ₱385–₱1,980 | 0 console errors.">
-      <div class="slide-head">
-        <span class="eyebrow">09 // DEPLOYMENT &amp; LIVE DEMO</span>
-        <h2 class="slide-title">Edge Stack, Live Walkthrough &amp; Closing</h2>
-        <p class="slide-sub">Automated Git-to-Edge deployment via GitHub &rarr; Cloudflare Workers paired with managed Supabase PostgreSQL.</p>
-      </div>
-      <div class="grid-4">
-        <div class="card c-ink"><span class="card-kicker t-ink">01 // FRONTEND</span><h3>Single-Site App</h3></div>
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="card c-ink"><span class="card-kicker t-ink">01 // FRONTEND</span><h3>Single-Site + /slides</h3></div>
         <div class="card c-amber"><span class="card-kicker t-amber">02 // SOURCE</span><h3>GitHub (main)</h3></div>
         <div class="card c-crimson"><span class="card-kicker t-crimson">03 // EDGE CDN</span><h3>Cloudflare Workers</h3></div>
         <div class="card c-absinthe"><span class="card-kicker t-absinthe">04 // CLOUD DB</span><h3>Supabase Postgres</h3></div>
       </div>
+      <article class="card c-absinthe">
+        <span class="card-kicker t-absinthe">PRODUCTION HARDENING &amp; BROWSER QA MATRIX (0 CONSOLE ERRORS &bull; 0 4XX/5XX &bull; 0 $)</span>
+        <div class="qa-row"><span class="badge-tag b-absinthe">PASS</span><strong>CROSS-USER RLS</strong><span>Non-admin Gmail inserts orders + order_items (HTTP 201) + RPC stock decrement; Admin sees, accepts &amp; deletes across all users.</span></div>
+        <div class="qa-row"><span class="badge-tag b-absinthe">PASS</span><strong>ATOMIC RESET</strong><span>Checkout immediately clears <code>rouge_cart</code>, resets <code>CART (0)</code> &amp; <code>+ ADD</code> cards, shows <code>&#10005; DISMISS</code>, hides Active badge on Served &amp; Paid.</span></div>
+        <div class="qa-row"><span class="badge-tag b-absinthe">PASS</span><strong>2-TAP DELETE</strong><span><code>DELETE &rarr; CONFIRM?</code> (3.5s auto-revert) restores stock on Pending/Preparing, skips restock on Served &amp; Paid, persists after reload.</span></div>
+        <div class="qa-row"><span class="badge-tag b-absinthe">PASS</span><strong>3 VIEWPORTS</strong><span>Zero horizontal overflow across <code>1440&times;900</code>, <code>1366&times;768</code>, and <code>390&times;844</code> storefront, auth modal, Admin tabs, and <code>/slides.html</code>.</span></div>
+      </article>
+    </section>
+
+    <!-- SLIDE 8: LIVE DEMO & CLOSING -->
+    <section class="slide" data-notes="CLOSING
+• Key numbers: 4 normalized Postgres tables | 14+ non-recursive RLS policies | decrement_product_stock RPC | Supabase Realtime | 3-Tab Admin with 2-tap Delete | Cash at Table (₱385–₱1,980) | 0 console errors.">
+      <div class="slide-head">
+        <span class="eyebrow">07 // LIVE DEMO &amp; CLOSING</span>
+        <h2 class="slide-title">4-Step Live Walkthrough &amp; Project Links</h2>
+        <p class="slide-sub">Demonstrating real-time cross-device in-club beer ordering from phone to waitstaff bar queue.</p>
+      </div>
       <div class="split-60-40">
         <div style="display:flex;flex-direction:column;gap:12px;">
-          <div class="card c-crimson"><span class="card-kicker t-crimson">01 // CUTSCENE</span><p>Enter VIP Door &rarr; Web Audio synthesis, 4.5s Creation of ROUGE reveal, parallax &amp; hover glint.</p></div>
-          <div class="card c-amber"><span class="card-kicker t-amber">02 // ORDER</span><p>Add Obsidian Nitro Stout (&#8369;525), tap <strong>T4</strong> pill, verify <code>CASH AT TABLE</code> badge &amp; send.</p></div>
-          <div class="card c-absinthe"><span class="card-kicker t-absinthe">03 // TICKET</span><p>Show centered 400px Google modal, instant <strong>#RG-014 + TABLE 04</strong> ticket &amp; <strong>My Orders</strong>.</p></div>
-          <div class="card c-crimson"><span class="card-kicker t-crimson">04 // STAFF</span><p>Open <strong>ADMIN</strong>, click <strong>Pending &rarr; Preparing &rarr; Served &amp; Paid</strong> &amp; watch Overview sales jump.</p></div>
+          <div class="card c-crimson"><span class="card-kicker t-crimson">01 // STOREFRONT</span><p><strong>Enter ROUGE &amp; Browse Beers</strong> &mdash; 21+ opening intro &rarr; browse 6 live cold beers loaded from Postgres UUIDs.</p></div>
+          <div class="card c-amber"><span class="card-kicker t-amber">02 // CUSTOMER</span><p><strong>Order Beers to Table 04</strong> &mdash; Sign in with any Gmail, add beers, tap <strong>T4</strong>, confirm <code>CASH AT TABLE</code> &rarr; <strong>#RG-XXXX</strong>.</p></div>
+          <div class="card c-absinthe"><span class="card-kicker t-absinthe">03 // REALTIME</span><p><strong>Live Admin Pop-Up &amp; Accept</strong> &mdash; Admin (<code>&#9679; LIVE SUPABASE</code>): <code>NEW ORDER</code> toast pops &rarr; <strong>Accept Order &rarr; Served &amp; Paid</strong>.</p></div>
+          <div class="card c-crimson"><span class="card-kicker t-crimson">04 // CONTROL</span><p><strong>2-Tap Delete &amp; Smart Restock</strong> &mdash; <code>&#8635; REFRESH</code>, 2-tap <strong>DELETE &rarr; CONFIRM?</strong> restoring Pending stock, &amp; Beers CRUD.</p></div>
         </div>
         <article class="card c-crimson" style="text-align:center;display:flex;flex-direction:column;gap:14px;justify-content:center;">
-          <img class="frame-img" src="./assets/hand-right-man-suit-beer.png" alt="Suited man holding ice-cold craft beer" style="max-height:175px;background:#0A0909;" />
+          <img class="frame-img" src="./assets/hand-right-man-suit-beer.png" alt="Ice-cold craft beer" style="max-height:175px;background:#0A0909;" />
           <p style="font-family:var(--serif);font-size:1.35rem;color:var(--ink);line-height:1.3;">
             &ldquo;Dark-club craft. Instant cash-at-table ordering. Security enforced at the database.&rdquo;
           </p>
